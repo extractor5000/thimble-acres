@@ -15,7 +15,10 @@ A játékos:
 ## Felhasználói visszajelzés szükséges
 
 > [!IMPORTANT]
-> Ez a modul a **Fázis 8 (Városépítő)** szerves része, de tiszta C# architektúrája miatt már a szimulációs réteg bővítésekor előkészíthető. Kérlek nézd át az alábbi adósablonokat és a nyitott kérdéseket.
+> **Rögzített elszámolási szabály:**
+> - Az **adóinformációk és részletes kimutatások havonta** jelennek meg / záródnak le.
+> - A **pénz naponta érkezik be** a kasszába.
+> - Ha a játékos hónap közben (akár napról napra) módosítja az adókulcsokat, a napi adóbevétel **arányosan**, mindig az adott napon érvényes kulcsok alapján számítódik és folyik be.
 
 ## Nyitott kérdések
 
