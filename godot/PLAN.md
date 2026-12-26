@@ -14,6 +14,7 @@ A [reference/](../reference) mappában lévő teljes webes Three.js + makett-lá
 ## Rögzített döntések
 
 > [!IMPORTANT]
+> - **Folyamatosan frissülő referencia (`makett-latvany`):** A `makett-latvany` branch folyamatosan frissül. A `Linux/Windows` branch `reference/` mappáját rendszeresen szinkronizáljuk a `makett-latvany` branchről (`git merge origin/makett-latvany`), és az újításokat fokozatosan átemeljük a `godot/` C# projektbe.
 > - **Hang és zene:** 100%-ban **procedurális, valós idejű C# DSP szintézis** (`AudioStreamGenerator`), hűen az eredeti `reference/js/audio.js` és `music.js` működéséhez. Nincsenek előre renderelt hangfájlok és külső zenei licencelési igények.
 > - **.NET és OS kompatibilitás:** `net8.0` (LTS) célkeretrendszer (újabb Arch Linux .NET SDK-kkal is fordul), self-contained Godot 4 .NET exporttal **Windows 10, Windows 11, Linux és macOS** támogatáshoz.
 
