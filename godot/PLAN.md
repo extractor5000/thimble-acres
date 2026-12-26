@@ -15,20 +15,12 @@ A [reference/](../reference) mappában lévő teljes webes Three.js + makett-lá
 
 > [!IMPORTANT]
 > - **Folyamatosan frissülő referencia (`makett-latvany`):** A `makett-latvany` branch folyamatosan frissül. A `Linux/Windows` branch `reference/` mappáját rendszeresen szinkronizáljuk a `makett-latvany` branchről (`git merge origin/makett-latvany`), és az újításokat fokozatosan átemeljük a `godot/` C# projektbe.
-> - **Hosszú távú irány (SimCity-szerű városépítő):** Az alap farm-dioráma átemelése után a játékot fokozatosan **SimCity-szerű** település-/városépítő játékká bővítjük (zónázás, közművek, úthálózat és forgalom, közszolgáltatások, lakosság és költségvetés). A `godot/src/Sim/` architektúrát már az elejétől úgy tervezzük, hogy skálázható legyen erre.
+> - **Hosszú távú irány (Tanya → Falu → Város):** Az alap farm-dioráma átemelése után a játékot fokozatosan városépítővé bővítjük. Amint kiépül az első **áram ÉS víz** közmű, egyből elindul a **Falu** kialakulása (és megnyílik a teljes adó- és költségvetési panel).
+> - **Fázis 7 új funkciók prioritása:** (1) Több mentési hely + automatikus mentés (`user://saves/`), (2) Natív grafikai/rendszerbeállítások (felbontás, VSync, MSAA, FPS-limit, teljes képernyő), (3) Kontroller + testreszabható billentyűkiosztás *(legalacsonyabb prioritás)*.
+> - **Antigravity IDE integráció:** `.vscode/tasks.json` és `.vscode/launch.json` bekerült a repóba (`F5` build/run/debug).
 > - **Licenc, Copyright és védjegy:** Az eredeti MIT licenc (`Copyright (c) 2026 hariel1985`) megőrzése kötelező az eredetiből származó részeknél; a saját új kódra és bővítésekre saját Copyright sor is felvehető mellette. A játék nevében/márkajelzésében nem szerepelhet más védjegye (pl. *„SimCity”*), csak saját név.
 > - **Hang és zene:** 100%-ban **procedurális, valós idejű C# DSP szintézis** (`AudioStreamGenerator`), hűen az eredeti `reference/js/audio.js` és `music.js` működéséhez. Nincsenek előre renderelt hangfájlok és külső zenei licencelési igények.
 > - **.NET és OS kompatibilitás:** `net8.0` (LTS) célkeretrendszer (újabb Arch Linux .NET SDK-kkal is fordul), self-contained Godot 4 .NET exporttal **Windows 10, Windows 11, Linux és macOS** támogatáshoz.
-
-## Nyitott kérdések
-
-> [!NOTE]
-> 1. **Milyen új funkciókat szeretnél elsőként** az alapjáték átemelése után (vagy közben)? Pl.:
->    - Több mentési hely (save slots) + fájl alapú export/import (`user://saves/`)
->    - Natív grafikai beállítások (felbontás, VSync, MSAA, árnyékminőség, teljes képernyő, FPS-limit)
->    - Kontroller (gamepad) támogatás
->    - Új játékmenet elemek (pl. új növények/állatok/épületek, új tájtípus, modolhatóság JSON/adatfájlokkal)
-> 2. **Antigravity IDE integráció:** Bekerüljön-e a `.vscode/tasks.json` és `.vscode/launch.json` a repóba az egygombos (`F5`) fordítás/futtatás/debug érdekében?
 
 ---
 
@@ -161,6 +153,7 @@ A játék organikus fejlődési ívet követ: **először egy önellátó tanyá
 1. **Kezdeti korszak (Közművek és áram nélküli indulás):**
    - Eleinte **nincs áram, nincs vezetékes víz, nincs aszfaltút**: kézi munka, kút/szélkút, állati/alap gépi erő, egyszerű földutak.
    - A farm termelése és bevétele teremti meg az alapot az első infrastrukturális beruházásokhoz.
+   - **Falu kiváltása:** Amint kiépülnek az első közművek, **egyből elindul a Falu kialakulása** (és megnyílik a teljes önkormányzati adó- és költségvetési panel).
 2. **Átmenet faluból városba (Bővíthető térkép és zónázás):**
    - A 28×28-as tanyarácstól elszakadó, fokozatosan megnyitható/bővíthető térkép (chunk-rendszer).
    - Lakó-, mezőgazdasági/ipari és kereskedelmi zónák kijelölése és organikus beépülése.
