@@ -15,9 +15,10 @@ A [reference/](../reference) mappában lévő teljes webes Three.js + makett-lá
 
 > [!IMPORTANT]
 > - **Folyamatosan frissülő referencia (`makett-latvany`):** A `makett-latvany` branch folyamatosan frissül. A `Linux/Windows` branch `reference/` mappáját rendszeresen szinkronizáljuk a `makett-latvany` branchről (`git merge origin/makett-latvany`), és az újításokat fokozatosan átemeljük a `godot/` C# projektbe.
-> - **Branch-szerepkörök és Upstream PR szabály:**
->   - **`makett-latvany` branch:** Ide kerülnek az eredeti farmjáték koncepciójába illő fejlesztések és hibajavítások (vanilla JS + Three.js, magyar azonosítók), amelyek tiszta **PR**-ként visszaadhatók az eredeti szerzőnek.
->   - **`Linux/Windows` branch:** Itt készül a natív **Godot 4 (.NET / C#)** verzió és a **Tanya → Falu → Város** stratégiai / városépítő játék (adózással, közművekkel, gazdasági modullal). A `reference/` mappát innen rendszeresen szinkronizáljuk a `makett-latvany`-ról.
+> - **Branch-szerepkörök és Git munkafolyamat:**
+>   - **`makett-latvany` branch:** Tiszta upstream tükör (`hariel1985/thimble-acres:makett-latvany`), GitHub *Sync fork*-kal folyamatosan, fast-forwarddal frissítve.
+>   - **`pr/*` branchek (pl. `pr/...`):** Az eredeti webes farmjáték koncepciójába illő javítások és fejlesztések (vanilla JS + Three.js, magyar azonosítók). Frissítéskor **`git rebase origin/makett-latvany`**-nyal tartjuk naprakészen, hogy tiszta PR-ként visszaadhatók legyenek.
+>   - **`Linux/Windows` branch:** Itt készül a natív **Godot 4 (.NET / C#)** verzió és a **Tanya → Falu → Város** stratégiai / városépítő játék (adózással, közművekkel, gazdasági modullal). A `reference/` mappát `git merge origin/makett-latvany`-nyal szinkronizáljuk.
 > - **Hosszú távú irány (Tanya → Falu → Város):** Az alap farm-dioráma átemelése után a játékot fokozatosan városépítővé bővítjük. Amint kiépül az első **áram ÉS víz** közmű, egyből elindul a **Falu** kialakulása (és megnyílik a teljes adó- és költségvetési panel).
 > - **Fázis 7 új funkciók prioritása:** (1) Több mentési hely + automatikus mentés (`user://saves/`), (2) Natív grafikai/rendszerbeállítások (felbontás, VSync, MSAA, FPS-limit, teljes képernyő), (3) Kontroller + testreszabható billentyűkiosztás *(legalacsonyabb prioritás)*.
 > - **Antigravity IDE integráció:** `.vscode/tasks.json` és `.vscode/launch.json` bekerült a repóba (`F5` build/run/debug).
