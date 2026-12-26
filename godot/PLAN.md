@@ -16,6 +16,7 @@ A [reference/](../reference) mappában lévő teljes webes Three.js + makett-lá
 > [!IMPORTANT]
 > - **Folyamatosan frissülő referencia (`makett-latvany`):** A `makett-latvany` branch folyamatosan frissül. A `Linux/Windows` branch `reference/` mappáját rendszeresen szinkronizáljuk a `makett-latvany` branchről (`git merge origin/makett-latvany`), és az újításokat fokozatosan átemeljük a `godot/` C# projektbe.
 > - **Hosszú távú irány (SimCity-szerű városépítő):** Az alap farm-dioráma átemelése után a játékot fokozatosan **SimCity-szerű** település-/városépítő játékká bővítjük (zónázás, közművek, úthálózat és forgalom, közszolgáltatások, lakosság és költségvetés). A `godot/src/Sim/` architektúrát már az elejétől úgy tervezzük, hogy skálázható legyen erre.
+> - **Licenc, Copyright és védjegy:** Az eredeti MIT licenc (`Copyright (c) 2026 hariel1985`) megőrzése kötelező az eredetiből származó részeknél; a saját új kódra és bővítésekre saját Copyright sor is felvehető mellette. A játék nevében/márkajelzésében nem szerepelhet más védjegye (pl. *„SimCity”*), csak saját név.
 > - **Hang és zene:** 100%-ban **procedurális, valós idejű C# DSP szintézis** (`AudioStreamGenerator`), hűen az eredeti `reference/js/audio.js` és `music.js` működéséhez. Nincsenek előre renderelt hangfájlok és külső zenei licencelési igények.
 > - **.NET és OS kompatibilitás:** `net8.0` (LTS) célkeretrendszer (újabb Arch Linux .NET SDK-kkal is fordul), self-contained Godot 4 .NET exporttal **Windows 10, Windows 11, Linux és macOS** támogatáshoz.
 
