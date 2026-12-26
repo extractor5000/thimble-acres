@@ -15,6 +15,7 @@ A [reference/](../reference) mappában lévő teljes webes Three.js + makett-lá
 
 > [!IMPORTANT]
 > - **Folyamatosan frissülő referencia (`makett-latvany`):** A `makett-latvany` branch folyamatosan frissül. A `Linux/Windows` branch `reference/` mappáját rendszeresen szinkronizáljuk a `makett-latvany` branchről (`git merge origin/makett-latvany`), és az újításokat fokozatosan átemeljük a `godot/` C# projektbe.
+> - **Hosszú távú irány (SimCity-szerű városépítő):** Az alap farm-dioráma átemelése után a játékot fokozatosan **SimCity-szerű** település-/városépítő játékká bővítjük (zónázás, közművek, úthálózat és forgalom, közszolgáltatások, lakosság és költségvetés). A `godot/src/Sim/` architektúrát már az elejétől úgy tervezzük, hogy skálázható legyen erre.
 > - **Hang és zene:** 100%-ban **procedurális, valós idejű C# DSP szintézis** (`AudioStreamGenerator`), hűen az eredeti `reference/js/audio.js` és `music.js` működéséhez. Nincsenek előre renderelt hangfájlok és külső zenei licencelési igények.
 > - **.NET és OS kompatibilitás:** `net8.0` (LTS) célkeretrendszer (újabb Arch Linux .NET SDK-kkal is fordul), self-contained Godot 4 .NET exporttal **Windows 10, Windows 11, Linux és macOS** támogatáshoz.
 
@@ -150,6 +151,20 @@ Az alapjáték átemelése után (vagy azzal párhuzamosan) ezeket az új funkci
    - Növények, gépek, épületek paramétereinek opcionális külső JSON betöltése, hogy új tartalmak kód-újrafordítás nélkül is hozzáadhatók legyenek.
 5. **Multiplatform export pipeline:**
    - Linux (`x86_64`), Windows (`x86_64`), macOS (`universal`) export sablonok és automatizálható build script.
+
+---
+
+### Fázis 8 — Hosszú távú bővítés: SimCity-szerű városépítővé faragás
+A stabil, átemelt farm-alapokra építve fokozatosan bővíthető település- és városépítő rendszerré:
+
+1. **Bővíthető térkép és zónázás (RCI):**
+   - A 28×28-as tanyarácstól elszakadó, skálázható rács/chunk-rendszer.
+   - Lakó-, mezőgazdasági/ipari és kereskedelmi zónák kijelölése és organikus beépülése.
+2. **Közművek és infrastruktúra:**
+   - Vízhálózat, áramellátás, szennyvíz/hulladékkezelés és ezek lefedettségi térképe (overlay nézetek).
+   - Fejlett úthálózat (földút → aszfaltút → főút), forgalomszimuláció.
+3. **Lakosság, közszolgáltatások és költségvetés:**
+   - Lakossági elégedettség, igények (iskola, rendelő, tűzoltóság, parkok), adókulcsok és települési költségvetés.
 
 ---
 
