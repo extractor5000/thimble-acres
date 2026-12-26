@@ -1,5 +1,5 @@
 // Kezelőfelület. A panelek szerkezete csak változáskor épül újra, az élő értékek helyben frissülnek.
-import { CROPS, GOODS, BUILDINGS, MACHINES, FIXED, SEASON_DAYS, COST, LOAN, GOALS, BREAK, PIECES, CHAPTERS, FOLK, FRIEND, FAIR } from './data.js';
+import { CROPS, GOODS, BUILDINGS, MACHINES, FIXED, SEASON_DAYS, COST, LOAN, GOALS, BREAK, PIECES, CHAPTERS, FOLK, FRIEND, FAIR, DIFF } from './data.js';
 import { drawMap } from './minimap.js';
 import { cleanName, dailyOpt, isDay, blocks } from './share.js';
 import { PLOT } from './map.js';
@@ -39,7 +39,7 @@ export class UI {
     $('seb').onclick = e => { const b = e.target.closest('button'); if (b) game.setSpeed(+b.dataset.speed); };
     $('menu').onclick = () => this.open(this.panel?.k === 'menu' ? null : 'menu'); $('pzar').onclick = () => this.open(null); $('hang').onclick = () => { game.toggleSound(); this.sound(); };
     $('cel').onclick = () => this.open(this.panel?.k === 'naplo' ? null : 'naplo');
-    $('ptest').onclick = e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled) { game.sound.play('click'); this.act(b.dataset.a, b.dataset.v); } };
+    $('ptest').onclick = e => { const b = e.target.closest('[data-a]:not(select, input)'); if (b && !b.disabled) { game.sound.play('click'); this.act(b.dataset.a, b.dataset.v); } };
     // lenyomott gombnál nem rajzoljuk újra a panelt, különben elveszne a kattintás
     $('ptest').onpointerdown = () => { this.press = true; }; for (const k of ['pointerup', 'pointercancel']) addEventListener(k, () => { if (this.press) setTimeout(() => { this.press = false; }, 0); });
     $('ptest').onchange = e => { const t = e.target; if (t.dataset.a) this.act(t.dataset.a, t.value); };
@@ -225,10 +225,10 @@ export class UI {
     const d = $('ablak'), U = L.ui, roll = () => 1 + Math.floor(Math.random() * 99999); let diff = 'kozepes', land = '', seed = roll(), done = false;
     d.innerHTML = `<div class="fej"><h2>${U.newGame}</h2></div><div class="test gorgo">${warn ? `<p class="baj-t">${U.newGameText}</p>` : ''}<div class="terkep"><canvas id="kisterkep" width="168" height="168" role="img" aria-label="${U.mapPicture}"></canvas><div><h3 id="tajnev"></h3><p class="halk" id="tajleiras"></p><button class="gomb m" id="masik">${U.otherMap}</button></div></div>
       <label for="taj">${U.landscape}<select id="taj"><option value="">${U.anyLand}</option>${Object.entries(U.lands).map(([k, [n]]) => `<option value="${k}">${n}</option>`).join('')}</select></label><div class="ket"><label for="tanyanev">${U.farmName}<input id="tanyanev" maxlength="24" autocomplete="off" placeholder="${U.title}"></label><label for="kodszam">${U.mapCode}<input id="kodszam" inputmode="numeric" maxlength="5"></label></div>
-      <h3>${U.difficulty}</h3><div class="valaszt" role="radiogroup" aria-label="${U.difficulty}">${Object.entries(U.diff).map(([k, [n, t]]) => `<button role="radio" id="d-${k}" data-d="${k}" aria-checked="${k === diff}"><b>${n}</b><small>${t}</small></button>`).join('')}</div><div class="ket ragad" ${must ? 'style="grid-template-columns:1fr"' : ''}>${must ? '' : `<button class="gomb m" id="nem">${U.cancel}</button>`}<button class="gomb" id="indul">${U.begin}</button></div></div>`;
-    const show = () => { const [q, l] = drawMap($('kisterkep'), seed, land || undefined); seed = q; $('tajnev').textContent = U.lands[l][0]; $('tajleiras').textContent = U.lands[l][1]; if (document.activeElement !== $('kodszam')) $('kodszam').value = seed; }; show();
+      <h3>${U.difficulty}</h3><div class="valaszt" role="radiogroup" aria-label="${U.difficulty}">${Object.entries(U.diff).map(([k, [n, t]]) => `<button role="radio" id="d-${k}" data-d="${k}" aria-checked="${k === diff}"><b>${n}</b><small>${t}</small></button>`).join('')}</div><p class="halk" id="indulo" aria-live="polite"></p><div class="ket ragad" ${must ? 'style="grid-template-columns:1fr"' : ''}>${must ? '' : `<button class="gomb m" id="nem">${U.cancel}</button>`}<button class="gomb" id="indul">${U.begin}</button></div></div>`;
+    const show = () => { const [q, l] = drawMap($('kisterkep'), seed, land || undefined, diff); seed = q; $('indulo').textContent = U.startWith(DIFF[diff].start.map(k => BUILDINGS[k].name.toLowerCase()).join(', ')); $('tajnev').textContent = U.lands[l][0]; $('tajleiras').textContent = U.lands[l][1]; if (document.activeElement !== $('kodszam')) $('kodszam').value = seed; }; show();
     $('masik').onclick = () => { this.g.sound.play('click'); seed = roll(); show(); }; $('taj').onchange = e => { land = e.target.value; show(); }; $('kodszam').oninput = e => { const n = parseInt(e.target.value.replace(/\D/g, ''), 10); if (n > 0) { seed = n; show(); } };
-    d.querySelector('.valaszt').onclick = e => { const b = e.target.closest('button'); if (!b) return; diff = b.dataset.d; for (const q of d.querySelectorAll('[data-d]')) q.setAttribute('aria-checked', q === b); this.g.sound.play('click'); };
+    d.querySelector('.valaszt').onclick = e => { const b = e.target.closest('button'); if (!b) return; diff = b.dataset.d; for (const q of d.querySelectorAll('[data-d]')) q.setAttribute('aria-checked', q === b); this.g.sound.play('click'); show(); };
     $('indul').onclick = () => { done = true; const name = cleanName($('tanyanev').value); d.close(); go({ diff, map: seed, land: land || undefined, name }); }; if (!must) $('nem').onclick = () => { done = true; d.close(); };
     d.onclose = () => { if (must && !done && !d.open) d.showModal(); }; d.showModal(); d.querySelector('.gorgo').scrollTop = 0; $('indul').focus({ preventScroll: true });
   }
