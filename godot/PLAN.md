@@ -155,16 +155,19 @@ Az alapjáték átemelése után (vagy azzal párhuzamosan) ezeket az új funkci
 
 ---
 
-### Fázis 8 — Hosszú távú bővítés: SimCity-szerű városépítővé faragás
-A stabil, átemelt farm-alapokra építve fokozatosan bővíthető település- és városépítő rendszerré:
+### Fázis 8 — Játékkoncepció és hosszú távú bővítés: Tanya → Falu → Város (munkacím: *Farm SimVáros*)
+A játék organikus fejlődési ívet követ: **először egy önellátó tanyát/farmot** kell felépíteni, majd ebből nő ki fokozatosan a **falu**, végül a **város**.
 
-1. **Bővíthető térkép és zónázás (RCI):**
-   - A 28×28-as tanyarácstól elszakadó, skálázható rács/chunk-rendszer.
+1. **Kezdeti korszak (Közművek és áram nélküli indulás):**
+   - Eleinte **nincs áram, nincs vezetékes víz, nincs aszfaltút**: kézi munka, kút/szélkút, állati/alap gépi erő, egyszerű földutak.
+   - A farm termelése és bevétele teremti meg az alapot az első infrastrukturális beruházásokhoz.
+2. **Átmenet faluból városba (Bővíthető térkép és zónázás):**
+   - A 28×28-as tanyarácstól elszakadó, fokozatosan megnyitható/bővíthető térkép (chunk-rendszer).
    - Lakó-, mezőgazdasági/ipari és kereskedelmi zónák kijelölése és organikus beépülése.
-2. **Közművek és infrastruktúra:**
-   - Vízhálózat, áramellátás, szennyvíz/hulladékkezelés és ezek lefedettségi térképe (overlay nézetek).
+3. **Közművek és infrastruktúra feloldása:**
+   - Első áramtermelés (pl. szélkerék / aggregátor / erőmű), villanyvezeték-hálózat, vízmű és vízhálózat, szennyvíz/hulladékkezelés + lefedettségi térképek (overlay nézetek).
    - Fejlett úthálózat (földút → aszfaltút → főút), forgalomszimuláció.
-3. **Lakosság, közszolgáltatások és költségvetés:**
+4. **Lakosság, közszolgáltatások és költségvetés:**
    - Lakossági elégedettség, igények (iskola, rendelő, tűzoltóság, parkok), adókulcsok és települési költségvetés.
 
 ---
