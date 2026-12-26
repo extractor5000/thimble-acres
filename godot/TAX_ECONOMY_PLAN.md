@@ -12,20 +12,13 @@ A játékos:
 
 ---
 
-## Felhasználói visszajelzés szükséges
+## Rögzített döntések
 
 > [!IMPORTANT]
-> **Rögzített elszámolási szabály:**
-> - Az **adóinformációk és részletes kimutatások havonta** jelennek meg / záródnak le.
-> - A **pénz naponta érkezik be** a kasszába.
-> - Ha a játékos hónap közben (akár napról napra) módosítja az adókulcsokat, a napi adóbevétel **arányosan**, mindig az adott napon érvényes kulcsok alapján számítódik és folyik be.
-
-## Nyitott kérdések
-
-> [!NOTE]
-> 1. **Kezdeti fázis (Tanya korszak):** A játék legelején (amikor még csak a saját tanyád van, áram és falu nélkül) legyen-e már egyszerűsített adózás (pl. őstermelői adómentesség / alap adó), és csak a **Falu** szint elérésével nyíljon meg a teljes önkormányzati adó- és költségvetési panel?
-> 2. **Pénznem:** Maradjon az eredeti játék **Ft** (és angolban **$ / €**) kijelzése, vagy az adósablonnal (HU / EU / USA) együtt váltson pénznemet is (Ft / € / $)?
-> 3. **Adóváltoztatási sokk:** Ha a játékos naponta össze-vissza ugráltatja az adókulcsokat, csökkenjen-e a *Befektetői bizalom* (realisztikusabb), vagy csak az aktuális adókulcs számítson?
+> - **Elszámolási ritmus:** Az **adóinformációk és részletes kimutatások havonta** záródnak le, a **pénz viszont naponta érkezik be** a kasszába. Hónap közbeni (akár napi) adókulcs-módosításnál a napi bevétel **arányosan**, az adott napon érvényes kulcsok alapján számítódik.
+> - **Fokozatos feloldás (Tanya → Falu):** A Tanya korszakban egyszerűsített őstermelői adómentesség van érvényben; a teljes önkormányzati adó- és költségvetési panel a **Falu** szint elérésével nyílik meg.
+> - **Pénznem:** Az adósablonnal együtt vált a pénznem is (**HU → Ft**, **EU → €**, **USA → \$**).
+> - **Adóváltoztatási sokk:** A túl gyakori napi adóugráltatás csökkenti a **Befektetői bizalom** indexet, ami fékezi az új vállalkozások és lakosok érkezését.
 
 ---
 
