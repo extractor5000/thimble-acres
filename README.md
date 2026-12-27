@@ -1,13 +1,13 @@
-# Thimble Acres · Tenyérnyi Tanya (Native Multiplatform — Godot 4 C#)
+# Thimble Acres · Tenyérnyi Tanya (NextGen — Godot 4 C#)
 
-Ez a `Linux/Windows` branch a **Thimble Acres (Tenyérnyi Tanya)** natív, multiplatform (**Windows / Linux / macOS**) **Godot 4 (.NET / C#)** átírásának tiszta alaprendszere.
+Ez a `Linux/Windows` branch a **Thimble Acres (Tenyérnyi Tanya)** natív, multiplatform (**Windows / Linux / macOS + később Android**) **Godot 4 (.NET / C#)** **NextGen** verziója (a kétvágányú fejlesztés natív ága; a webes ág a `pr/*` brancheken fut).
 
 ## Könyvtárstruktúra
 
 ```text
 .
 ├── godot/                  # Natív Godot 4 (.NET / C#) projekt (ezt nyisd meg Godot-ban)
-│   ├── project.godot       # Multiplatform (GL Compatibility / OpenGL 3.3) konfiguráció
+│   ├── project.godot       # Multiplatform (Mobile / Vulkan + OpenGL 3.3 fallback, Desktop + Android) konfiguráció
 │   ├── ThimbleAcres.csproj # .NET 8 / Godot.NET.Sdk projekt
 │   ├── ThimbleAcres.sln    # Solution fájl (Antigravity IDE / VS Code / Rider)
 │   ├── PORTING.md          # Fokozatos átemelési térkép (reference/ -> godot/)

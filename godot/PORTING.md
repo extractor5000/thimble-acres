@@ -2,9 +2,9 @@
 
 Ez a dokumentum rögzíti a fokozatos átemelés sorrendjét és a fájl-leképezést a webes referenciából (`reference/`) a natív Godot 4 C# projektbe (`godot/`).
 
-## Multiplatform alapelvek (Windows / Linux / macOS)
+## Multiplatform alapelvek (Windows / Linux / macOS / Android)
 
-1. **Renderelő:** `gl_compatibility` (OpenGL 3.3) — garantáltan fut régebbi GPU-kon is (pl. AMD FirePro W5100 Arch Linuxon Vulkan nélkül is), és minden desktop platformon konzisztens.
+1. **Renderelő:** `mobile` (Vulkan) + automatikus `gl_compatibility` (OpenGL 3.3) fallback — kiváló látvány (ACES, Glow, lágy PSSM 2-Splits árnyékok) és 60 FPS a modern/régi NVIDIA/Intel/AMD GPU-kon, iGPU-kon (pl. AMD FirePro W5100 Arch Linuxon `amdgpu`+RADV-val, vagy OpenGL 3.3 fallbackkel) és Android mobilokon egyaránt.
 2. **Útvonalak:** Kizárólag `res://` (projekt fájlok) és `user://` (mentések, beállítások, fotók) használata; soha ne legyen hardcode-olt OS útvonal vagy `\` szeparátor.
 3. **Tiszta szimulációs réteg:** A `godot/src/Sim/` mappa **nem függhet a Godot Engine-től** (`using Godot;` tilos itt). Így a teljes játéklogika függetlenül tesztelhető (`dotnet test`), és összevethető a `reference/test/*.mjs` tesztekkel.
 4. **Külső függőségek:** Minden erőforrás lokálisan a projektben (offline működés, nincs CDN).
