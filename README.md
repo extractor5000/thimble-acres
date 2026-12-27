@@ -10,7 +10,6 @@ Ez a `Linux/Windows` branch a **Thimble Acres (Tenyérnyi Tanya)** natív, multi
 │   ├── project.godot       # Multiplatform (Mobile / Vulkan + OpenGL 3.3 fallback, Desktop + Android) konfiguráció
 │   ├── ThimbleAcres.csproj # .NET 8 / Godot.NET.Sdk projekt
 │   ├── ThimbleAcres.sln    # Solution fájl (Antigravity IDE / VS Code / Rider)
-│   ├── PORTING.md          # Fokozatos átemelési térkép (reference/ -> godot/)
 │   ├── scenes/             # Godot jelenetek (Main.tscn)
 │   ├── shaders/            # Egyedi .gdshader fájlok
 │   ├── assets/             # Lokális betűtípusok, ikonok, hangok
