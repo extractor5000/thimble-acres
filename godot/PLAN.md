@@ -18,6 +18,7 @@ A [reference/](../reference) mappában lévő teljes webes Three.js + makett-lá
 >   - **Fejlesztői gépre hangolva (Arch Linux, i3-4170, 12 GB DDR3, HDD, AMD FirePro W5100 4 GB + Antigravity IDE):** gyors shader-fordítás és stabil 60 FPS (`Mobile` Vulkan `amdgpu`+RADV driverrel, vagy OpenGL 3.3 fallbackkel).
 >   - **Széles GPU-támogatás:** Régi és modern **NVIDIA / Intel / AMD** diszkrét GPU-k és **iGPU**-k, valamint **Android** mobilok (`S3TC/BPTC` + `ETC2/ASTC` textúra-tömörítés, 2x MSAA, 2048-as lágy PSSM 2-Splits árnyékok, ACES tonemapping, finom Glow és légköri köd).
 > - **Könnyű elválaszthatóság:** A városépítő és adózási kód külön `godot/src/City/` névtérbe kerül (`godot/src/Sim/` nem függhet tőle). A `GameMode` (`ClassicFarm` vs `CityStrategy`) kapcsolóval az alap farmjáték önállóan is játszható marad.
+> - **Felület (UI) átemelése:** Egyelőre **az eredeti webes projekt felülete** (`reference/index.html`, `css/style.css`, `js/ui.js`) kerül átemelésre 1:1 elrendezéssel, stílusvilággal és kezelési logikával; minden későbbi bővítés (pl. városépítő, adópanel) is ehhez a vizuális nyelvhez illeszkedik.
 > - **Licenc, Copyright és védjegy:** 100% szabad **MIT licenc** (Godot 4 MIT + eredeti `Copyright (c) 2026 hariel1985` megőrzése; saját bővítésekre saját Copyright sor). Más védjegye (pl. *„SimCity”*) nem használható.
 > - **Hang és zene:** 100%-ban **procedurális, valós idejű C# DSP szintézis** (`AudioStreamGenerator`).
 

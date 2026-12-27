@@ -20,6 +20,7 @@ A játékos:
 > - **Pénznem:** Az adósablonnal együtt vált a pénznem is (**HU → Ft**, **EU → €**, **USA → \$**).
 > - **Adóváltoztatási sokk:** A túl gyakori napi adóugráltatás csökkenti a **Befektetői bizalom** indexet, ami fékezi az új vállalkozások és lakosok érkezését.
 > - **Elkülönítés:** A teljes modul a `godot/src/City/Economy/` névtérben él, így a `ClassicFarm` mód és a `godot/src/Sim/` teljesen független marad tőle.
+> - **Felület (UI) egységessége:** A játék alapfelülete egyelőre **az eredeti webes projekt felületének** (`reference/index.html`, `css/style.css`, `js/ui.js`) hű átemelése; a gazdasági és adópanel (`EconomyPanel`) is pontosan ennek az elrendezéséhez, színpalettájához és vizuális stílusához igazodik.
 
 ---
 
