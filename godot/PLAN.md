@@ -50,7 +50,7 @@ flowchart TD
 
 ---
 
-## Részletes 15 Fázisú Fejlesztési Terv (15 × 5 × 5)
+## Részletes 15 Fázisú Fejlesztési Terv (15 × 10 × 5)
 
 ### 1. Fázis — Fejlesztői környezet, kétvágányú Git és CI/Teszt alapok
 #### 1.1 Kétvágányú Git és branch-munkafolyamat
@@ -65,12 +65,12 @@ flowchart TD
 - **1.2.3** `.vscode/launch.json` konfigurálása Arch Linux + Windows debug profilokkal.
 - **1.2.4** EditorConfig és C# kódformázási szabályok bevezetése.
 - **1.2.5** Gyors build-ellenőrzés i3-4170 + HDD erőforrás-korlátok mellett.
-#### 1.3 Automatizált C# teszt-infrastruktúra (`xUnit`)
-- **1.3.1** `godot/tests/ThimbleAcres.Tests.csproj` létrehozása és solutionhöz adása.
-- **1.3.2** Godot-független `Sim` projekt-hivatkozás beállítása.
-- **1.3.3** Determinisztikus RNG (`SeededRandom`) teszt-segédosztály megírása.
-- **1.3.4** Webes `reference/test/*.mjs` és C# `dotnet test` párhuzamos futtató script.
-- **1.3.5** Alap smoke-tesztek írása a `GameState` és `GameMode` osztályokra.
+#### 1.3 Statikus kódelemzés és fordítási szigor
+- **1.3.1** `<Nullable>enable</Nullable>` és `<TreatWarningsAsErrors>` bekapcsolása a `Sim` és `City` projektekben.
+- **1.3.2** `.NET` Roslyn analizátorok (`AnalysisLevel=latest-recommended`) konfigurálása.
+- **1.3.3** `Sim` → `City` és `Sim` → `Godot` tiltott függőségek fordítási idejű ellenőrzése.
+- **1.3.4** `dotnet format --verify-no-changes` ellenőrző parancs felvétele a lokális fejlesztői ciklusba.
+- **1.3.5** XML dokumentációs megjegyzések elvárása a publikus `Sim` és `City` API-kon.
 #### 1.4 Arch Linux GPU és Vulkan / OpenGL3 tesztkörnyezet
 - **1.4.1** `project.godot` `mobile` (Vulkan) + `fallback_to_opengl3=true` véglegesítése.
 - **1.4.2** FirePro W5100 `amdgpu` + Mesa RADV Vulkan profil dokumentálása.
@@ -83,6 +83,36 @@ flowchart TD
 - **1.5.3** `PR` branch `build()` VRAM geometria/textúra `dispose()` takarításának javítása.
 - **1.5.4** `PR` branch `loadCode()` modern `TextDecoder` alapú Base64 dekódolásra cserélése.
 - **1.5.5** Webes `npm test` 100%-os zöld állapotának visszaigazolása minden PR előtt.
+#### 1.6 Naplózás, diagnosztika és összeomlás-kezelés (`Diagnostics`)
+- **1.6.1** Strukturált, szintezett naplózó (`Trace`, `Info`, `Warn`, `Error`) létrehozása `user://logs/` forgatással.
+- **1.6.2** Nem kezelt C# kivételek (`AppDomain.UnhandledException`) elkapása és crash-dump mentése.
+- **1.6.3** Rendszerinformációk (OS, GPU, Vulkan/GL3 driver, .NET verzió) kiírása indításkor.
+- **1.6.4** Fejlesztői parancssori kapcsolók (`--seed`, `--mode`, `--benchmark`, `--log-level`) feldolgozása.
+- **1.6.5** Determinisztikus reprodukciós napló (seed + parancs-sorozat) hibajelentésekhez.
+#### 1.7 Függőség-injektálás és modul-határok (`Architecture`)
+- **1.7.1** Központi `CompositionRoot` / `GameBootstrap` megtervezése globális singletonok kiváltására.
+- **1.7.2** Interfész-alapú időforrás (`IClock`), fájlrendszer (`IStorage`) és véletlenszám (`IRng`) absztrakció.
+- **1.7.3** `GameMode` (`ClassicFarm` vs `CityStrategy`) feature-flag réteg kialakítása.
+- **1.7.4** Modul-függőségi szabályok rögzítése (`Sim` tiszta C#, `City` csak `Sim`-re támaszkodhat).
+- **1.7.5** Életciklus-kezelés (`Initialize`, `Tick`, `Reset`, `Dispose`) egységesítése minden alrendszerben.
+#### 1.8 CI folyamatok és automatizált minőségkapuk
+- **1.8.1** GitHub Actions workflow létrehozása `dotnet build` és `dotnet test` futtatására.
+- **1.8.2** Webes `reference/` Node tesztek (`npm test`) párhuzamos futtatása a CI-ban.
+- **1.8.3** Kódlefedettségi (code coverage) riport generálása a `Sim` és `City` névterekre.
+- **1.8.4** Automatikus licenc- és védjegy-ellenőrző script (tiltott márkanevek szűrése).
+- **1.8.5** Gyors lokális pre-push ellenőrző script (`scripts/check.sh`) HDD-barát futási idővel.
+#### 1.9 Erőforrás-kezelés és HDD-optimalizált build-folyamat
+- **1.9.1** `.godot/imported` és NuGet cache útvonalak optimalizálása lassú HDD I/O csökkentésére.
+- **1.9.2** Inkrementális C# fordítás és felesleges fájlfigyelők kikapcsolása az IDE-ben.
+- **1.9.3** Memória- és CPU-limit profil dokumentálása 12 GB DDR3 + i3-4170 gépre.
+- **1.9.4** Fejlesztői gyorsindítási jelenet (`DevSandbox.tscn`) egyedi alrendszerek izolált teszteléséhez.
+- **1.9.5** Build-idő mérése és 10 másodperc alatti inkrementális célkitűzés rögzítése.
+#### 1.10 Automatizált C# teszt-infrastruktúra (`xUnit`) és fázis-ellenőrzés
+- **1.10.1** `godot/tests/ThimbleAcres.Tests.csproj` létrehozása és solutionhöz adása.
+- **1.10.2** Godot-független `Sim` projekt-hivatkozás beállítása.
+- **1.10.3** Determinisztikus RNG (`SeededRandom`) teszt-segédosztály megírása.
+- **1.10.4** Webes `reference/test/*.mjs` és C# `dotnet test` párhuzamos futtató script.
+- **1.10.5** Alap smoke-tesztek írása a `GameState`, `GameMode` és `CompositionRoot` osztályokra.
 
 ### 2. Fázis — Tiszta C# szimulációs adatmodell és térképgenerátor (`Sim`)
 #### 2.1 Játékadatok és konstansok (`GameData.cs`)
@@ -109,12 +139,42 @@ flowchart TD
 - **2.4.3** Róka-támadás esemény, kutya-riasztás és időlassítási jelzés.
 - **2.4.4** Jégeső és vihar kár-számítása, védőháló/épület hatása.
 - **2.4.5** Fejezetek (`Chapters`) és küldetések (`Goals`) állapotkövetése.
-#### 2.5 Fázis 2 unit tesztek és paritás-ellenőrzés
-- **2.5.1** `GameData` integritás-tesztek (árak, receptek, hivatkozások).
-- **2.5.2** `FarmMap` seed-determinizmus teszt (azonos seed → azonos térkép).
-- **2.5.3** Híd- és vízszint-ellenőrzés mind az 5 tájtípusra.
-- **2.5.4** Parcella-ütközés és talaj-állapot tesztek.
-- **2.5.5** Összevetés a `reference/test/megosztas.test.mjs` térkép-kimeneteivel.
+#### 2.5 Értéktípusok, azonosítók és típusbiztos modell (`SimTypes.cs`)
+- **2.5.1** Erősen típusos `readonly record struct` koordináták (`TilePos`, `WorldPos`) és azonosítók (`PlotId`, `BuildingId`).
+- **2.5.2** Enum-alapú típusok string-mágia helyett (`CropType`, `Season`, `WeatherType`, `LandscapeType`).
+- **2.5.3** `Money` / fixpontos vagy `decimal` pénzkezelés kerekítési hibák elkerülésére.
+- **2.5.4** Írásvédett nézetek (`IReadOnlyList`, `IReadOnlyDictionary`) a UI és World réteg felé.
+- **2.5.5** Érvénytelen állapotokat kizáró gyári metódusok és tartomány-ellenőrzések (`ArgumentOutOfRangeException`).
+#### 2.6 Térbeli indexelés és gyors lekérdezések (`SpatialGrid.cs`)
+- **2.6.1** O(1) csempe-lekérdezés (foglaltság, tulajdonos parcella, épület, út, víz).
+- **2.6.2** Szomszédsági és sugár-alapú lekérdezések (öntözés, szélkút, védőháló hatótáv).
+- **2.6.3** Összefüggő komponens-vizsgálat (út- és folyó-összeköttetés ellenőrzése).
+- **2.6.4** Dirty-flag nyilvántartás, hogy csak a megváltozott csempék frissüljenek a 3D nézetben.
+- **2.6.5** Allokációmentes (`Span<TilePos>`) segédmetódusok a gyakori rács-bejárásokhoz.
+#### 2.7 Parancs-minta és érvényesítési réteg (`SimCommands.cs`)
+- **2.7.1** Minden játékosi művelet (szántás, vetés, építés, bontás) egységes `ISimCommand` objektumként.
+- **2.7.2** Előfeltétel-ellenőrző (`Validate`) pontos, lokalizálható hibaokokkal (`ValidationResult`).
+- **2.7.3** Költség- és visszatérítés-előnézet (`PreviewCost`) az UI szellem-előnézetéhez.
+- **2.7.4** Parancs-naplózás determinisztikus visszajátszáshoz (replay) és hibakereséshez.
+- **2.7.5** Visszavonható műveletek (`Undo` előkészítés) bontás/elhelyezés tervezéséhez.
+#### 2.8 Adat-integritás és konfiguráció-ellenőrző (`DataValidator.cs`)
+- **2.8.1** Minden `Craft` recept bemeneti és kimeneti termékeinek létezés-ellenőrzése.
+- **2.8.2** Épület-méretek, árak, fenntartási költségek és feloldási feltételek konzisztencia-vizsgálata.
+- **2.8.3** Évszakos vetési/érési ablakok és növekedési idők matematikai ellenőrzése.
+- **2.8.4** Webes `reference/js/data.js` és C# `GameData.cs` automatikus érték-összevetése.
+- **2.8.5** Hibás konfiguráció esetén részletes, fejlesztőbarát diagnosztikai jelentés.
+#### 2.9 Szélsőeset-kezelés a térképgenerálásban (`MapEdgeCases`)
+- **2.9.1** Garantáltan járható induló út és építhető szabad terület minden seednél és tájtípusnál.
+- **2.9.2** Híd-elhelyezés biztonsági fallbackje szokatlan folyókanyarulat esetén.
+- **2.9.3** Extrém seed értékek (`0`, `int.MinValue`, `int.MaxValue`, negatív seed) determinisztikus kezelése.
+- **2.9.4** Halastó és szőlőhegy elhelyezésének ütközésmentessége folyóval és utakkal.
+- **2.9.5** 1000 véletlen seed stressztesztje összeomlás és hibás geometria nélkül.
+#### 2.10 Fázis 2 unit tesztek és paritás-ellenőrzés
+- **2.10.1** `GameData` integritás-tesztek (árak, receptek, hivatkozások).
+- **2.10.2** `FarmMap` seed-determinizmus teszt (azonos seed → azonos térkép).
+- **2.10.3** Híd- és vízszint-ellenőrzés mind az 5 tájtípusra.
+- **2.10.4** Parcella-ütközés, talaj-állapot és `SimCommands` érvényesítési tesztek.
+- **2.10.5** Összevetés a `reference/test/megosztas.test.mjs` térkép-kimeneteivel.
 
 ### 3. Fázis — Géppark, útvonaltervezés és napi/évszakos farmszimuláció
 #### 3.1 Géppark és útvonaltervezés (`Fleet.cs`)
@@ -141,12 +201,42 @@ flowchart TD
 - **3.4.3** Róka, látogató, vásár és cél-teljesítés értesítések.
 - **3.4.4** Toast-üzenet és lebegő szöveg (`FloatText`) esemény-adapter.
 - **3.4.5** Napi zárás (`DayEnded`) esemény automatikus mentéshez.
-#### 3.5 5-stratégiás szimulációs egyensúly-teszt (`SimTests.cs`)
-- **3.5.1** „Semmittevő” stratégia teszt (biztos csőd ellenőrzése).
-- **3.5.2** „Búzás” alap-stratégia többéves nyereségesség-tesztje.
-- **3.5.3** „Paprikás öntözés nélkül” és „Napraforgós” stratégiák tesztje.
-- **3.5.4** „Bővítő” stratégia (új tábla, rendelések, gépek) tesztje.
-- **3.5.5** Gazdasági invariánsok (`gazdasag.test.mjs` C# megfelelője) ellenőrzése.
+#### 3.5 A* útvonaltervező optimalizálás és forgalmi konfliktusok (`Pathfinder.cs`)
+- **3.5.1** Súlyozott A* (földút olcsóbb, szántóföld drágább, víz/épület tiltott) heurisztikával.
+- **3.5.2** Útvonal-gyorsítótár (path cache) és érvénytelenítés építés/bontás esetén.
+- **3.5.3** Több gép egyidejű mozgásakor elakadás- és holtpont-feloldás (deadlock recovery).
+- **3.5.4** Elérhetetlen célpont detektálása és felhasználói figyelmeztetés („Nincs út a táblához”).
+- **3.5.5** Allokációmentes prioritási sor (`PriorityQueue`) újrafelhasználása a GC kímélésére.
+#### 3.6 Fix időlépéses szimulációs óra (`SimClock.cs`)
+- **3.6.1** Fix időlépés (fixed timestep accumulator) a frame-rate-független szimulációért.
+- **3.6.2** Sebesség-szorzók (`0x`, `1x`, `2x`, `4x`) és esemény-alapú időlassítás (róka-támadás).
+- **3.6.3** Maximális delta-korlát (spiral-of-death védelem ablak-befagyás vagy alt-tab után).
+- **3.6.4** Interpolációs faktor (`Alpha`) átadása a 3D gépek sima mozgatásához.
+- **3.6.5** Szüneteltetett állapotban is működő kamera és UI, miközben a `Sim` áll.
+#### 3.7 Statisztikai és pénzügyi főkönyv (`FarmLedger.cs`)
+- **3.7.1** Napi és évszakos bevétel/kiadás bontás kategóriánként (termény, feldolgozás, üzemanyag, hitel).
+- **3.7.2** Gördülő előzmény-tároló grafikonokhoz és évvégi összefoglalóhoz.
+- **3.7.3** Gép-kihasználtság és tábla-hozam metrikák számítása.
+- **3.7.4** Csőd-előrejelzés és korai figyelmeztetés alacsony likviditásnál.
+- **3.7.5** Exportálható CSV/JSON statisztikai pillanatkép balanszoláshoz.
+#### 3.8 Munkakiosztó prioritás-rendszer (`JobScheduler.cs`)
+- **3.8.1** Feladat-prioritások: érett, romlásveszélyes termény aratása előrébb, mint az új szántás.
+- **3.8.2** Távolság- és üzemanyagszint-alapú legközelebbi szabad gép kiválasztása.
+- **3.8.3** Játékos által kézzel kijelölt célpontok elsőbbsége az automatikus sorral szemben.
+- **3.8.4** Részlegesen elvégzett munka folytatása tankolás vagy javítás után.
+- **3.8.5** Feladat-állapot diagnosztika az UI részletező panelhez („Úton”, „Arat”, „Tankol”).
+#### 3.9 Állat- és feldolgozás-ellátási lánc szélsőesetek (`SupplyChainEdgeCases`)
+- **3.9.1** Takarmányhiány fokozatos hatása (termelés csökkenése azonnali elhullás helyett).
+- **3.9.2** Raktár-telítettség kezelése feldolgozó üzemeknél (gyártás szünetelése, nem vész el nyersanyag).
+- **3.9.3** Évszakváltáskor fagyérzékeny vs. áttelelő növények pontos állapotátmenete.
+- **3.9.4** Egyszerre lejáró megrendelések és piaci ár-frissítés determinisztikus sorrendje.
+- **3.9.5** Hitel-törlesztés pontos levonása negatív egyenleg határán.
+#### 3.10 5-stratégiás szimulációs egyensúly-teszt (`SimTests.cs`)
+- **3.10.1** „Semmittevő” stratégia teszt (biztos csőd ellenőrzése).
+- **3.10.2** „Búzás” alap-stratégia többéves nyereségesség-tesztje.
+- **3.10.3** „Paprikás öntözés nélkül” és „Napraforgós” stratégiák tesztje.
+- **3.10.4** „Bővítő” stratégia (új tábla, rendelések, gépek) tesztje.
+- **3.10.5** Gazdasági invariánsok (`gazdasag.test.mjs` C# megfelelője) és útvonaltervező tesztek ellenőrzése.
 
 ### 4. Fázis — Mentésrendszer, kompatibilitás és kétnyelvű lokalizáció (`I18n`)
 #### 4.1 Mentés-szerializáció (`SaveCodec.cs`)
@@ -173,12 +263,42 @@ flowchart TD
 - **4.4.3** Szomszédok párbeszédei, vásár és fejezet-szövegek HU/EN nyelven.
 - **4.4.4** Első lépések útmutató (`Guide`) desktop + érintőképernyős szövegei.
 - **4.4.5** Natív beállítások, mentési helyek és városépítő feliratok előkészítése.
-#### 4.5 Mentés és i18n automatizált tesztek
-- **4.5.1** HU/EN kulcs-paritás teszt (minden kulcs létezik mindkét nyelven).
-- **4.5.2** Round-trip mentés/betöltés teszt (állapot 100%-ban azonos marad).
-- **4.5.3** Webes `regi-mentes.json` betöltési és migrációs teszt.
-- **4.5.4** Sérült JSON / érvénytelen kód hibatűrési teszt.
-- **4.5.5** Napi kihívás determinisztikus seed teszt.
+#### 4.5 Séma-verziózás és migrációs lánc (`SaveMigrator.cs`)
+- **4.5.1** Lépcsőzetes migrációs pipeline (`v1 → v2 → v3`) tiszta, tesztelhető transzformátorokkal.
+- **4.5.2** `ClassicFarm` mentés biztonságos konvertálása `CityStrategy` módra (és fordított védelem).
+- **4.5.3** Ismeretlen jövőbeli verziószám felismerése és érthető felhasználói figyelmeztetés.
+- **4.5.4** Checksum (`SHA256`) integritás-ellenőrzés a mentés fejlécében.
+- **4.5.5** Automatikus visszatérés `.bak` fájlra sérült fő mentés észlelésekor.
+#### 4.6 Aszinkron és HDD-barát I/O kezelés (`AsyncSaveIO.cs`)
+- **4.6.1** Állapot-pillanatkép (DTO snapshot) készítése a fő szálon, fájlírás háttérszálon (`Task.Run`).
+- **4.6.2** Automatikus mentés közbeni akadásmentesség (zero frame drop) HDD-n.
+- **4.6.3** Fájlzárolás és párhuzamos mentés-kérések sorba állítása (race condition védelem).
+- **4.6.4** Lemezterület-ellenőrzés és írási hiba esetén barátságos értesítés a HUD-on.
+- **4.6.5** Mentési előnézeti metaadatok (`meta.json`) gyors olvasása teljes állapot betöltése nélkül.
+#### 4.7 Nyelvtani többes szám, ragozás és formázás (`TextFormatter.cs`)
+- **4.7.1** Magyar és angol többes szám / mennyiség-formázás (`1 nap` / `2 nap`, `1 day` / `2 days`).
+- **4.7.2** Ezres tagolás, rövidített nagy számok (`1,2 M Ft`, `\$1.2M`) és százalékformázás.
+- **4.7.3** Dátum, évszak és napszak lokalizált formátumai (`1. év · Tavasz · 3. nap`).
+- **4.7.4** Biztonságos sablon-helyettesítés hiányzó paraméter esetén (ne dobjon kivételt futásidőben).
+- **4.7.5** RTL / speciális ékezetes karakterek (`ő`, `ű`) betűtípus-ellenőrzése.
+#### 4.8 Webes mentéskód és vágólap-interoperabilitás (`ShareCodeService.cs`)
+- **4.8.1** 100%-os bináris kompatibilitás a webes `reference/js/mentes.js` GZip+Base64 kódolásával.
+- **4.8.2** URL-biztos Base64 és whitespace/sortörés-toleráns beillesztés vágólapról.
+- **4.8.3** Méretkorlát és zip-bomb védelem (maximális kicsomagolt méret ellenőrzése).
+- **4.8.4** Egykattintásos másolás (`DisplayServer.ClipboardSet`) és beillesztés visszajelzéssel.
+- **4.8.5** Hibás vagy csonkolt kód pontos okának jelzése a felhasználónak.
+#### 4.9 Fordítási eszközök és hiányzó kulcs detektálás (`I18nTooling`)
+- **4.9.1** Fejlesztői módban látható jelölés (`[MISSING:key]`) hiányzó fordítás esetén.
+- **4.9.2** Külső JSON nyelvcsomag (`user://lang/*.json`) betöltésének előkészítése közösségi fordításokhoz.
+- **4.9.3** Helykitöltő (`{0}`, `{name}`) egyezőség ellenőrzése HU és EN szövegek között.
+- **4.9.4** Maximális szöveghossz-ellenőrzés a szűk HUD gombokhoz (túlcsordulás megelőzése).
+- **4.9.5** Automatikus kulcs-leltár generálása a forráskódból.
+#### 4.10 Mentés és i18n automatizált tesztek
+- **4.10.1** HU/EN kulcs-paritás és helykitöltő-egyezőség teszt.
+- **4.10.2** Round-trip mentés/betöltés teszt (állapot 100%-ban azonos marad).
+- **4.10.3** Webes `regi-mentes.json` betöltési és migrációs teszt.
+- **4.10.4** Sérült JSON, csonkolt Base64, zip-bomb és `.bak` helyreállítási teszt.
+- **4.10.5** Napi kihívás determinisztikus seed és aszinkron mentés teszt.
 
 ### 5. Fázis — 3D dioráma alapok, renderelő (`Mobile` Vulkan + OpenGL 3.3) és világítás
 #### 5.1 Dioráma terep és fa talapzat (`DioramaWorld.cs`)
@@ -205,12 +325,42 @@ flowchart TD
 - **5.4.3** Árnyék-felbontás (1024 / 2048 / 4096) és frissítési gyakoriság szabályozása.
 - **5.4.4** Automatikus OpenGL 3.3 fallback detektálása és biztonságos shader-útvonal.
 - **5.4.5** Beépített FPS / frametime / draw-call számláló.
-#### 5.5 Fázis 5 vizuális és teljesítmény-ellenőrzés
-- **5.5.1** 60 FPS mérés Arch Linuxon (FirePro W5100, `Mobile` Vulkan módban).
-- **5.5.2** OpenGL 3.3 fallback vizuális és FPS ellenőrzés (`--rendering-driver opengl3`).
-- **5.5.3** Napszak- és évszak-átmenetek simaságának ellenőrzése.
-- **5.5.4** Árnyék-akne és bias finomhangolása közelről és távolról.
-- **5.5.5** VRAM-használat ellenőrzése (cél: < 512 MB az alap diorámánál).
+#### 5.5 Terep-geometria minőség és normál-számítás (`TerrainMeshBuilder.cs`)
+- **5.5.1** Sima és éles normálok kombinálása (lankás dombok simák, partfal/talapzat éles).
+- **5.5.2** Ambient occlusion közelítés vertex-színekben völgyeknél és vízpartnál.
+- **5.5.3** Részleges terep-újraépítés (csak a módosított csempe-blokkok frissítése).
+- **5.5.4** Z-fighting elkerülése utak, parcellák és vízfelület rétegezésénél.
+- **5.5.5** Ütközési forma (`ConcavePolygonShape3D` / magasságmező) pontos szinkronja a 3D mesh-sel.
+#### 5.6 3D kijelölés, rács-overlay és interakciós visszajelzés (`TilePicker.cs`)
+- **5.6.1** Sub-pixel pontos raycast a terep-magasságmezőre (UI fölött automatikusan tiltva).
+- **5.6.2** Húzásos terület-kijelölés (drag-select) szántóföldek és utak rajzolásához.
+- **5.6.3** Színkódolt szellem-előnézet: zöld (építhető), piros (ütközés), sárga (nincs elég pénz).
+- **5.6.4** Hatótáv-gyűrűk megjelenítése (szélkút öntözési sugara, védőháló zónája).
+- **5.6.5** Halvány, csak építés közben megjelenő csemperács a pontos igazításhoz.
+#### 5.7 Éjszakai világítás és fényforrás-költségvetés (`NightLights.cs`)
+- **5.7.1** Házablakok, utcai lámpák és traktor-fényszórók automatikus kapcsolása alkonyatkor.
+- **5.7.2** Maximum aktív `OmniLight3D`/`SpotLight3D` korlát (8–16 fény) W5100/mobile teljesítményért.
+- **5.7.3** Távolság-alapú fény-prioritizálás és sima elhalványítás (fade-out).
+- **5.7.4** Emissziós anyagok használata valós fények helyett távoli épületeknél.
+- **5.7.5** Holdfény-árnyék finom átmenete napnyugtakor, ugrás és villogás nélkül.
+#### 5.8 Színkezelés, tónus-paletta és vizuális egység (`ArtDirection.cs`)
+- **5.8.1** Központi szín-paletta erőforrás a webes makett-látvány hű visszaadásához.
+- **5.8.2** Évszakos LUT / színgörbe-átmenetek sima interpolációval (nincs hirtelen színváltás).
+- **5.8.3** Sötét és világos felületek PBR roughness/metallic tartományainak egységesítése.
+- **5.8.4** Színvak-barát opcionális kontraszt-mód kijelölő keretekhez és overlay-ekhez.
+- **5.8.5** Kalibrációs teszt-jelenet (szürkeskála, évszakok, napszakok egymás mellett).
+#### 5.9 VRAM- és erőforrás-életciklus kezelés (`WorldResourcePool.cs`)
+- **5.9.1** Új játék / térképváltás esetén minden generált `ArrayMesh` és `ImageTexture` azonnali felszabadítása.
+- **5.9.2** Megosztott anyag-példányok számlálása és szivárgás-ellenőrzés debug módban.
+- **5.9.3** `RenderingServer` memória-statisztikák kiolvasása a debug overlay-be.
+- **5.9.4** Ablak-átméretezés és minimalizálás alatti biztonságos viewport-kezelés.
+- **5.9.5** `OpenGL 3.3` és `Vulkan` render-utak egységes anyag-kompatibilitási ellenőrzése.
+#### 5.10 Fázis 5 vizuális és teljesítmény-ellenőrzés
+- **5.10.1** 60 FPS mérés Arch Linuxon (FirePro W5100, `Mobile` Vulkan módban).
+- **5.10.2** OpenGL 3.3 fallback vizuális és FPS ellenőrzés (`--rendering-driver opengl3`).
+- **5.10.3** Napszak- és évszak-átmenetek simaságának ellenőrzése.
+- **5.10.4** Árnyék-akne és bias finomhangolása közelről és távolról.
+- **5.10.5** VRAM-használat ellenőrzése (cél: < 512 MB az alap diorámánál).
 
 ### 6. Fázis — Procedurális makett-modellek és holtsávos LOD-rendszer
 #### 6.1 Geometriai alap-eszköztár (`MakettCraft.cs`)
@@ -237,12 +387,42 @@ flowchart TD
 - **6.4.3** Emberi figurák (gazda, szomszédok) egyszerű végtag-animációval.
 - **6.4.4** Gép-fejlesztések látható vizuális változásai.
 - **6.4.5** Lerobbanásnál füstölő motor és javítási ikon.
-#### 6.5 Holtsávos LOD-rendszer (`LodController.cs`)
-- **6.5.1** 3 részletességi szint (közeli / közepes / távoli) a kameratávolság alapján.
-- **6.5.2** Holtsáv (hiszterézis) a villogó LOD-ugrálás elkerülésére.
-- **6.5.3** Távoli épületek egyszerűsített, azonos sziluettű generálása.
-- **6.5.4** Pontmintás (dither) áttűnés LOD-váltáskor.
-- **6.5.5** CPU-kímélő, szétosztott (staggered) LOD-frissítés i3-4170-re.
+#### 6.5 Procedurális textúra- és felület-generátor (`MakettTextures.cs`)
+- **6.5.1** Finom fa-, kő-, vakolat- és cserép-mintázatok kódból generált kis textúrákkal (64–256px).
+- **6.5.2** Textúra-atlasz összefűzés a draw-callok és állapotváltások minimalizálásához.
+- **6.5.3** Mipmap-generálás és anizotróp szűrés távoli recésedés (aliasing) ellen.
+- **6.5.4** Évszakos variáns-színek (tavaszi rügy, őszi lomb, téli zúzmara) uniform-paraméterekkel.
+- **6.5.5** Gyorsítótárazás memóriában, hogy új játék indításakor ne kelljen újragenerálni.
+#### 6.6 Mesh-gyorsítótár és aszinkron építés (`MakettCache.cs`)
+- **6.6.1** Épület- és fa-variánsok kulcs-alapú gyorsítótárazása (azonos típus → közös `ArrayMesh`).
+- **6.6.2** Nehéz procedurális mesh-ek háttérszálon történő csúcspont-számítása (`SurfaceTool` fő szálon).
+- **6.6.3** Képkocka-költségvetés (max. 2–3 ms/frame) új épületek/táblák fokozatos beépítésére.
+- **6.6.4** Referencia-számlált felszabadítás, hogy nem használt variánsok ne foglaljanak VRAM-ot.
+- **6.6.5** Determinisztikus variáns-választás csempe-koordináta hash alapján.
+#### 6.7 Dinamikus animációk és makett-élet (`MakettAnim.cs`)
+- **6.7.1** Malomlapát, szélkút és vízikerekek szélsebességtől/áramlástól függő forgása.
+- **6.7.2** Aratáskor fokozatosan ritkuló gabonatábla és megjelenő szénabálák.
+- **6.7.3** Gépek rugózása, kerékfordulása és csatolt munkaeszközök (eke, vágóasztal) animációja.
+- **6.7.4** Ajtók, kapuk, zászlók és vásári sátrak finom mozgása.
+- **6.7.5** Animációk távolság-alapú lassítása/leállítása (animation LOD) CPU-kíméléshez.
+#### 6.8 Holtsávos LOD-rendszer (`LodController.cs`)
+- **6.8.1** 3 részletességi szint (közeli / közepes / távoli) a kameratávolság alapján.
+- **6.8.2** Holtsáv (hiszterézis) a villogó LOD-ugrálás elkerülésére.
+- **6.8.3** Távoli épületek egyszerűsített, azonos sziluettű generálása.
+- **6.8.4** Pontmintás (dither) áttűnés LOD-váltáskor.
+- **6.8.5** CPU-kímélő, szétosztott (staggered) LOD-frissítés i3-4170-re.
+#### 6.9 Híd-, kerítés- és út-illesztés domborzathoz (`TerrainSnap.cs`)
+- **6.9.1** Épületek alatti automatikus kőlábazat-nyújtás lejtős terepen (ne lebegjenek a sarkok).
+- **6.9.2** Kerítések és szőlősorok pontos terep-követése csempehatárokon is.
+- **6.9.3** Földutak és hidak zökkenőmentes csatlakozása magasságkülönbségnél.
+- **6.9.4** Növénytövek enyhe véletlen dőlése és méret-variációja természetes makett-hatásért.
+- **6.9.5** Ütközés- és kilógás-ellenőrzés a 28×28-as talapzat szélén.
+#### 6.10 Makett-rendszer teljesítmény- és vizuális tesztje
+- **6.10.1** Teljesen beépített 28×28-as tanya draw-call és háromszögszám mérése (cél: < 400 draw-call).
+- **6.10.2** LOD-átmenetek vizuális ellenőrzése zoom közben (nincs ugrás vagy villogás).
+- **6.10.3** Minden épület, gép, állat és növény áttekintő teszt-jelenete (`MakettShowcase.tscn`).
+- **6.10.4** Memóriaszivárgás-teszt 10 egymás utáni térkép-újragenerálással.
+- **6.10.5** 60 FPS igazolása FirePro W5100-on és i3-4170 CPU-n teljes makett-részletességgel.
 
 ### 7. Fázis — Egyedi Godot shaderek, időjárás és vizuális effektek (`FX`)
 #### 7.1 Víz- és tó-shader (`water.gdshader`)
@@ -275,6 +455,36 @@ flowchart TD
 - **7.5.3** Fotó mód tónus-szűrői (természetes, meleg, retro, fekete-fehér).
 - **7.5.4** Teljesítmény-kapcsoló: DOF/Glow kikapcsolható gyenge iGPU-n/mobilon.
 - **7.5.5** Vizuális teszt minden évszakban és napszakban.
+#### 7.6 Globális szél- és évszak-uniform rendszer (`ShaderGlobals.cs`)
+- **7.6.1** Godot `RenderingServer.GlobalShaderParameterSet` alapú szélirány, szélerő, hó-faktor és idő.
+- **7.6.2** Sima átmenet (lerp) viharos széllökések és szélcsend között.
+- **7.6.3** Eső utáni nedves felület-csillogás (`wetness` globális paraméter) tetőkön és utakon.
+- **7.6.4** Hőmérséklet-függő hóolvadás és jégképződés szinkronja a `FarmSim` időjárással.
+- **7.6.5** Szüneteltetett szimulációnál opcionális idő-megállítás a shaderekben (Fotó módhoz).
+#### 7.7 Részecske-pool és GPU/CPU költségvetés (`ParticleBudget.cs`)
+- **7.7.1** Előre allokált `MultiMesh`/részecske pool (nincs futásidejű node-létrehozás aratáskor).
+- **7.7.2** Grafikai profil szerinti maximális részecskeszám (Alacsony: 25%, Közepes: 60%, Magas: 100%).
+- **7.7.3** Kamera-frustumon kívüli effektek automatikus szüneteltetése.
+- **7.7.4** Eső/hó részecskék kamera-követő dobozban (kis területen sűrű, nagy térképen is olcsó).
+- **7.7.5** Automatikus effekt-skálázás, ha a frametime tartósan 16,6 ms fölé emelkedik.
+#### 7.8 Légköri jelenségek, felhők és égbolt-részletek (`AtmosphereFx.cs`)
+- **7.8.1** Lassan úszó, stilizált makett-felhők és puha felhőárnyék-vetítés a terepre.
+- **7.8.2** Reggeli völgyi pára és folyó menti ködfoltok.
+- **7.8.3** Csillagos éjszakai égbolt és halvány holdudvar derült időben.
+- **7.8.4** Szivárvány megjelenése tavaszi/nyári zápor után.
+- **7.8.5** Naplemente és napkelte aranyóra (golden hour) fény-hangolása.
+#### 7.9 Shader-kompatibilitás és fallback ellenőrzés (`ShaderCompatibility`)
+- **7.9.1** Minden `.gdshader` fájl ellenőrzése `Mobile` (Vulkan) és `Compatibility` (OpenGL 3.3) módban.
+- **7.9.2** `DEPTH_TEXTURE` / `SCREEN_TEXTURE` biztonságos használata vagy kiváltása OpenGL3-on.
+- **7.9.3** Shader-fordítási hibák és figyelmeztetések automatikus gyűjtése indításkor.
+- **7.9.4** Android mobil GPU (Adreno / Mali) `mediump` precíziós szempontok figyelembevétele.
+- **7.9.5** Pre-warm képernyő (összes shader 1 képkockás előrenderelése) akadásmentes első találkozásért.
+#### 7.10 Fázis 7 vizuális, shader- és teljesítmény-teszt
+- **7.10.1** Vihar + eső + villámlás + aratás egyidejű stressztesztje 60 FPS célra W5100-on.
+- **7.10.2** Téli hótakaró és befagyott folyó átmenet ellenőrzése mindkét renderelőn.
+- **7.10.3** `prefers-reduced-motion` opció ellenőrzése (villámlás és erős rezgés tompítása).
+- **7.10.4** Shader pre-warm idejének mérése hideg indításnál (HDD-n).
+- **7.10.5** Képernyőképes vizuális összevetés a webes makett-látvánnyal.
 
 ### 8. Fázis — Élővilág, szomszédok, vásár és 4 kameramód + Fotó mód
 #### 8.1 Állatok és vadon élővilág (`LifeSystem.cs`, `WildSystem.cs`)
@@ -301,12 +511,42 @@ flowchart TD
 - **8.4.3** Színtónus-választó gombok és vaku-effekt.
 - **8.4.4** PNG mentés közvetlenül `user://photos/thimble_YYYYMMDD_HHMMSS.png` mappába.
 - **8.4.5** Galéria / mappa megnyitása gomb asztali rendszereken.
-#### 8.5 Fázis 8 integrációs teszt
-- **8.5.1** Mind a 4 kameramód közötti hibamentes váltás tesztelése.
-- **8.5.2** Séta mód + gépvezetés + kiszállás teljes folyamat ellenőrzése.
-- **8.5.3** Róka-esemény időlassítás és kutya-reakció ellenőrzése.
-- **8.5.4** Fotó mód PNG export ellenőrzése Linux/Windows útvonalakon.
-- **8.5.5** CPU-terhelés mérése teljes élővilággal i3-4170-en.
+#### 8.5 Kamera-ütközésvédelem és sima átmenetek (`CameraTransitions.cs`)
+- **8.5.1** Sima spline/damped interpoláció a 4 kameramód közötti váltáskor (nincs hirtelen vágás).
+- **8.5.2** Terep- és épület-átlátás (clipping) megelőzése alacsony kameraállásnál.
+- **8.5.3** Intelligens fókusz-ugrás értesítésre kattintva (pl. lerobbant gép, róka, látogató).
+- **8.5.4** Egér-érzékenység, görgő-inverzió és perem-görgetés (edge scrolling) opciók.
+- **8.5.5** Kamera-állapot mentése és visszaállítása mentés betöltésekor.
+#### 8.6 Séta mód és kézi gépvezetés fizika (`WalkAndDrive.cs`)
+- **8.6.1** Pontos terep-magasság követés, híd-átkelés és víz/épület ütközéshatárok séta módban.
+- **8.6.2** Traktor/kombájn kézi vezetési modell (gyorsítás, fékezés, fordulókör, tolatás).
+- **8.6.3** Kézi munkavégzés visszajelzése (haladási csík, aratási sáv, locsolási sugár).
+- **8.6.4** Biztonságos kiszállás (ne ragadjon épületbe vagy folyóba a karakter).
+- **8.6.5** Visszaadás automatikus AI-nak kiszállás után zökkenőmentesen.
+#### 8.7 Vásári tér és évszakos esemény-rendezés (`FairShowcase.cs`)
+- **8.7.1** Vásári sátrak, zászlófüzérek és látogató tömeg megjelenése vásár napján.
+- **8.7.2** Nevezett termények/termékek kiállítása az asztalokon.
+- **8.7.3** Eredményhirdetés ünnepi animációval, konfettivel és trófea-átadással.
+- **8.7.4** Szezonális díszítések (tavaszi virágok, őszi töklámpás, téli fenyő/fények).
+- **8.7.5** Vásár utáni tiszta lebontás és terület-felszabadítás.
+#### 8.8 Élővilág AI állapotgép és tömeg-optimalizálás (`AmbientAI.cs`)
+- **8.8.1** Egyszerű, könnyűsúlyú állapotgép (legel, sétál, pihen, menekül, alszik éjszaka).
+- **8.8.2** Eső/vihar elől behúzódó állatok az istállóba/ólba.
+- **8.8.3** Csoportos viselkedés (boids) madárrajokhoz és halrajokhoz minimális CPU-val.
+- **8.8.4** Frissítési frekvencia csökkentése távoli állatoknál (AI LOD).
+- **8.8.5** Determinisztikus ütemezés, hogy az élővilág ne okozzon frametime-tüskéket.
+#### 8.9 Fotó mód extra kompozíciós eszközök (`PhotoTools.cs`)
+- **8.9.1** Harmadolási rács (rule-of-thirds) és aranymetszés segédvonal kapcsoló.
+- **8.9.2** Döntés (roll) és kamera-szintezés gomb makett-fotókhoz.
+- **8.9.3** Opcionális kis „Thimble Acres” vízjel / évszak-bélyegző kapcsoló.
+- **8.9.4** Nagy felbontású pillanatkép (viewport skálázás) opció tiszta mentéshez.
+- **8.9.5** Fotó mód billentyűparancsok (`P` belépés, `Space` exponálás, `H` UI elrejtés).
+#### 8.10 Fázis 8 integrációs teszt
+- **8.10.1** Mind a 4 kameramód közötti hibamentes váltás és ütközésvédelem tesztelése.
+- **8.10.2** Séta mód + gépvezetés + kiszállás teljes folyamat ellenőrzése.
+- **8.10.3** Róka-esemény időlassítás, kutya-reakció és vásár-életciklus ellenőrzése.
+- **8.10.4** Fotó mód PNG export ellenőrzése Linux/Windows útvonalakon.
+- **8.10.5** CPU-terhelés mérése teljes élővilággal i3-4170-en.
 
 ### 9. Fázis — Procedurális C# DSP hang- és évszakos zeneszintézis (`Audio`)
 #### 9.1 DSP szintetizátor mag (`SynthEngine.cs`)
@@ -333,12 +573,42 @@ flowchart TD
 - **9.4.3** Folyó csobogása kamera-távolságtól függő hangerővel.
 - **9.4.4** Traktor/kombájn halk, nem zavaró motorhangja követő/séta módban.
 - **9.4.5** Audio busz-struktúra (`Master`, `Music`, `SFX`, `Ambience`).
-#### 9.5 Hangrendszer tesztelése
-- **9.5.1** `zene.test.mjs` C# megfelelője (hangjegyek, skálák, ütemek ellenőrzése).
-- **9.5.2** Buffer-underrun (akadozás) mérés i3-4170-en 60 FPS mellett.
-- **9.5.3** Némítás és hangerő-mentés ellenőrzése újraindítás után.
-- **9.5.4** Linux (PipeWire/PulseAudio) és Windows (WASAPI) hangkimenet teszt.
-- **9.5.5** Több egyidejű effekt keverésének (clipping-mentes) ellenőrzése.
+#### 9.5 Hangszál-biztonság és allokációmentes DSP (`DspRealtime.cs`)
+- **9.5.1** Lock-free parancssor (ring-buffer) a fő szál és a hang-generáló ciklus között.
+- **9.5.2** Nulla heap-allokáció a hangminta-számító belső ciklusban (előre foglalt `Voice[]` tömb).
+- **9.5.3** Poli-fónia korlát (voice stealing) a legrégebbi/leghalkabb hangok elengedésével.
+- **9.5.4** Denormalizált lebegőpontos számok és NaN/Inf védelem a szűrőkben.
+- **9.5.5** DC-offset szűrő és sima gain-ramping kattanások (zipper noise) ellen.
+#### 9.6 3D térbeli hangzás és távolság-csillapítás (`SpatialAudio.cs`)
+- **9.6.1** Kamera-pozícióhoz és orientációhoz kötött sztereó panorámázás (panning).
+- **9.6.2** Távolság-függő hangerő- és magasfrekvenciás szűrés (távoli hangok tompábbak).
+- **9.6.3** Egyidejű azonos effektek (pl. 5 gép arat) összevonása/korlátozása (cooldown).
+- **9.6.4** Enyhe véletlen hangmagasság-variáció (±5%) ismétlődő effekteknél a természetességért.
+- **9.6.5** Vízpart, erdő és faluközpont eltérő akusztikai hangtere.
+#### 9.7 Dinamikus játékmeneti zene-reakciók (`AdaptiveMusic.cs`)
+- **9.7.1** Vásár és cél-teljesítés rövid ünnepi motívuma a fő dallamhoz igazított hangnemben.
+- **9.7.2** Róka-támadás alatti finom feszültség-réteg, majd megnyugvás.
+- **9.7.3** Éjszakai, lassabb tempójú, visszafogottabb hangszerelés.
+- **9.7.4** Városépítő (`CityStrategy`) mód bővített zenei rétegei Falu/Város szinten.
+- **9.7.5** Szüneteltetett játéknál opcionális finom aluláteresztő szűrő (muffled pause).
+#### 9.8 Audio-beállítások és rendszer-események (`AudioLifecycle.cs`)
+- **9.8.1** Ablak-fókusz elvesztésekor opcionális némítás/halkítás („Hang a háttérben” opció).
+- **9.8.2** Hangkimenet-eszköz váltásának (fejhallgató csatlakoztatása) hibamentes kezelése.
+- **9.8.3** Master / Music / SFX / Ambience hangerők dB-skálás (logaritmikus) görbéje.
+- **9.8.4** Hang-előnézet lejátszása az SFX csúszka húzásakor.
+- **9.8.5** Beállítások azonnali mentése `user://settings.cfg`-be.
+#### 9.9 DSP hangtervező és diagnosztikai eszközök (`AudioDebug.cs`)
+- **9.9.1** Fejlesztői hangteszt-panel minden effekt és évszakos skála egykattintásos meghallgatásához.
+- **9.9.2** Valós idejű aktív hangszám (voices), buffer-telítettség és csúcsszint (peak meter) kijelző.
+- **9.9.3** Offline WAV-export segédprogram hangminták és zenei frázisok gyors ellenőrzéséhez.
+- **9.9.4** CPU-idő mérése a DSP ciklusra (cél: < 1 ms / frame).
+- **9.9.5** Automatikus clipping-detektor tesztfutásokhoz.
+#### 9.10 Hangrendszer tesztelése
+- **9.10.1** `zene.test.mjs` C# megfelelője (hangjegyek, skálák, ütemek ellenőrzése).
+- **9.10.2** Buffer-underrun (akadozás) mérés i3-4170-en 60 FPS mellett.
+- **9.10.3** Némítás, fókusz-váltás és hangerő-mentés ellenőrzése újraindítás után.
+- **9.10.4** Linux (PipeWire/PulseAudio) és Windows (WASAPI) hangkimenet teszt.
+- **9.10.5** Több egyidejű effekt keverésének (clipping- és NaN-mentes) ellenőrzése.
 
 ### 10. Fázis — Felhasználói felület (UI), HUD, minimap és első lépések
 #### 10.1 Főképernyő és új játék varázsló (`TitleScreen.tscn`)
@@ -365,12 +635,42 @@ flowchart TD
 - **10.4.3** Lépésről lépésre haladó kezdő útmutató (`GuideOverlay`) kihagyás gombbal.
 - **10.4.4** Irányjelző nyíl (`mutato`) a releváns gombhoz/területhez.
 - **10.4.5** Context-érzékeny súgó-buborékok.
-#### 10.5 UI használhatósági és skálázási teszt
-- **10.5.1** 1280×720, 1920×1080 és 4K felbontású UI skálázás ellenőrzése.
-- **10.5.2** Dinamikus HU/EN nyelvváltás ellenőrzése nyitott panelekkel (ne csússzon szét szöveg).
-- **10.5.3** Billentyűparancsok (`Space`, `1-4`, `Esc`, `WASD`, `F/G/R`) működése.
-- **10.5.4** Modal ablakok (`Dialog`) fókusz-kezelése és `Esc` bezárás.
-- **10.5.5** Akadálymentesítés: olvasható kontraszt és `prefers-reduced-motion` opció.
+#### 10.5 Webes UI stílus-paritás és Godot `Theme` rendszer (`UiTheme.tres`)
+- **10.5.1** A `reference/css/style.css` színpalettájának, kereteinek és tipográfiájának 1:1 átültetése.
+- **10.5.2** `StyleBoxFlat` panelek, lekerekítések, lágy árnyékok és hover/active/disabled állapotok.
+- **10.5.3** Éles, magyar ékezeteket teljes mértékben támogató betűtípus-család (MSDF / dinamikus skálázás).
+- **10.5.4** Egységes komponens-könyvtár (`PrimaryButton`, `StatBadge`, `CostTag`, `ProgressBar`).
+- **10.5.5** Jövőbeli városépítő és adópanel elemek vizuális illesztése ugyanahhoz a stílushoz.
+#### 10.6 Reaktív adatkötés és UI teljesítmény (`UiViewModel.cs`)
+- **10.6.1** Esemény-vezérelt UI frissítés (csak változáskor rajzol újra, nem minden `_Process` hívásban).
+- **10.6.2** Lebegő 3D szövegek (`FloatText`) és jelzőikonok objektum-poolozása.
+- **10.6.3** Animált számlálók (pénz, készlet) sima interpolációval, zöld/piros kiemeléssel.
+- **10.6.4** Hosszú listák (napló, piac, rendelések) hatékony újrahasznosítása.
+- **10.6.5** UI bemenet-elnyelés (`MouseFilter`) pontos beállítása, hogy ne szivárogjon át a 3D pályára.
+#### 10.7 Gazdag tooltip-rendszer és kontextuális visszajelzés (`TooltipManager.cs`)
+- **10.7.1** Késleltetett, képernyőhatárt figyelő okos tooltip-ek minden gombhoz és ikonhoz.
+- **10.7.2** Költség- és megtérülés-bontás épületekhez, növényekhez és gépekhez.
+- **10.7.3** Letiltott gomboknál pontos ok-megjelenítés („Nincs elég pénz”, „Télen nem vethető”).
+- **10.7.4** Gyorsbillentyűk megjelenítése a tooltip sarkában (`[1]`, `[Space]`, `[B]`).
+- **10.7.5** Kattintható értesítési napló (toast-előzmények visszanézése).
+#### 10.8 Modal ablakok, párbeszédek és megerősítések (`DialogManager.cs`)
+- **10.8.1** Egységes modal-verem (stack): `Esc` mindig a legfelső ablakot zárja be.
+- **10.8.2** Destruktív műveletek (bontás, mentés törlése, új játék) megerősítő ablakkal.
+- **10.8.3** Szomszéd-párbeszéd és vásári nevezés átlátható kártyás elrendezése.
+- **10.8.4** Csőd / játék vége és évvégi összefoglaló eredmény-képernyő.
+- **10.8.5** Automatikus szimuláció-szüneteltetés fontos döntési ablakoknál (opcionálisan kikapcsolható).
+#### 10.9 Akadálymentesítés és skálázhatóság (`AccessibilityUi.cs`)
+- **10.9.1** Állítható UI-skála (80% – 150%) kis laptopokhoz és 4K monitorokhoz.
+- **10.9.2** `prefers-reduced-motion` opció (panel-animációk és lebegő effektek egyszerűsítése).
+- **10.9.3** Magas kontrasztú szöveg és ikon-színek ellenőrzése (WCAG AA irányelv).
+- **10.9.4** Teljes billentyűzet-navigáció (`Tab`, nyilak, `Enter`, `Esc`) a menükben.
+- **10.9.5** Színvak-barát ikon-jelölések (nem csak színnel különböztetjük meg a státuszokat).
+#### 10.10 UI használhatósági és skálázási teszt
+- **10.10.1** 1280×720, 1920×1080 és 4K felbontású UI skálázás ellenőrzése.
+- **10.10.2** Dinamikus HU/EN nyelvváltás ellenőrzése nyitott panelekkel (ne csússzon szét szöveg).
+- **10.10.3** Billentyűparancsok (`Space`, `1-4`, `Esc`, `WASD`, `F/G/R`) működése.
+- **10.10.4** Modal ablakok (`Dialog`) fókusz-kezelése és egér-átszivárgás teszt.
+- **10.10.5** Akadálymentesítés, kontraszt és `prefers-reduced-motion` teljes ellenőrzése.
 
 ### 11. Fázis — Natív asztali extrák, grafikai/rendszerbeállítások és mod-barát JSON
 #### 11.1 Natív grafikai és ablakbeállítások (`SettingsManager.cs`)
@@ -397,12 +697,42 @@ flowchart TD
 - **11.4.3** Új növények és feldolgozási receptek betöltése JSON-ból.
 - **11.4.4** Mod-kezelő ki/be kapcsoló a beállításokban.
 - **11.4.5** Dokumentált példa-mod sablon.
-#### 11.5 Klasszikus mód (`ClassicFarm`) véglegesítése
-- **11.5.1** Teljes paritás-ellenőrzés a webes verzióval (`ClassicFarm` módban).
-- **11.5.2** `ClassicFarm` önálló játszhatóságának ellenőrzése `City/` modul nélkül.
-- **11.5.3** Hosszú (10+ játékéves) stabilitási és memóriaszivárgás-teszt.
-- **11.5.4** Export-teszt Arch Linuxon és Windowson.
-- **11.5.5** Kiadási mérföldkő: **v1.0 ClassicFarm NextGen**.
+#### 11.5 Asztali operációs rendszer integráció (`DesktopIntegration.cs`)
+- **11.5.1** Több monitoros támogatás: cél-monitor választás és ablak-pozíció megjegyzése.
+- **11.5.2** `OS.ShellOpen` biztonságos használata fotók, mentések és naplók mappájának megnyitásához.
+- **11.5.3** Ablak-bezárás (`WM_CLOSE_REQUEST`) kezelése nem mentett állapot figyelmeztetéssel.
+- **11.5.4** Wayland / X11 (Linux) és HiDPI (Windows/macOS) skálázási eltérések kezelése.
+- **11.5.5** Parancssori gyors-betöltés (`--load slot_1`) fejlesztéshez és teszteléshez.
+#### 11.6 Mod-betöltési sorrend, izoláció és diagnosztika (`ModLoader.cs`)
+- **11.6.1** `mod.json` metaadat-leíró (név, verzió, szerző, kompatibilis játékverzió, függőségek).
+- **11.6.2** Determinisztikus betöltési sorrend és ütközés-jelzés két mod azonos kulcsa esetén.
+- **11.6.3** Szigorú biztonsági korlát: csak adat-JSON és fordítás, tetszőleges kód-végrehajtás nélkül.
+- **11.6.4** Mentés-metaadatban rögzített aktív mod-lista és figyelmeztetés hiányzó modnál.
+- **11.6.5** Mod-hiba napló közvetlenül megtekinthető a Mod-kezelő panelen.
+#### 11.7 Képernyőkép-előnézet és mentés-kezelési extrák (`SaveThumbnails.cs`)
+- **11.7.1** Kis felbontású dioráma-előnézeti kép (thumbnail) mentése minden mentési helyhez.
+- **11.7.2** Keresés, rendezés (dátum, pénz, év) és szűrés (`ClassicFarm` / `CityStrategy`) a mentések között.
+- **11.7.3** Mentés exportálása/importálása külső `.json` fájlból fájlválasztóval.
+- **11.7.4** Automatikus mentések körforgása (utolsó 3–5 autosave megőrzése).
+- **11.7.5** Sérült mentés jelzése a listában és egykattintásos `.bak` helyreállítás.
+#### 11.8 Bemeneti finomhangolás és hozzáférhetőség (`InputPolish.cs`)
+- **11.8.1** Ütköző billentyűkiosztás detektálása és azonnali figyelmeztetés átkötéskor.
+- **11.8.2** Kontroller holtzóna (deadzone) és kamera-érzékenység külön csúszkái.
+- **11.8.3** Egykezes / csak egérrel játszható mód ellenőrzése a teljes `ClassicFarm` meneten.
+- **11.8.4** Gyorsgomb-súgó áttekintő ablak (`F1`) a játék közben.
+- **11.8.5** Kontroller-csatlakoztatás/leválasztás kezelése futásidőben.
+#### 11.9 Teljesítmény- és stabilitási benchmark (`ClassicBenchmark.cs`)
+- **11.9.1** Automatizált 10 játékéves „headless” szimulációs stabilitási futás.
+- **11.9.2** 3D kamera-pályás FPS benchmark jelenet fix seeddel (előtte/utána összehasonlításhoz).
+- **11.9.3** Memória- és GC-profil ellenőrzése hosszú futás alatt (nincs növekvő heap).
+- **11.9.4** Beállítások visszaállításának tesztje (érvénytelen felbontás / driver-váltás esetén).
+- **11.9.5** `ClassicFarm` teljes feature-ellenőrző lista lezárása.
+#### 11.10 Klasszikus mód (`ClassicFarm`) véglegesítése
+- **11.10.1** Teljes paritás-ellenőrzés a webes verzióval (`ClassicFarm` módban).
+- **11.10.2** `ClassicFarm` önálló játszhatóságának ellenőrzése `City/` modul nélkül.
+- **11.10.3** Hosszú (10+ játékéves) stabilitási és memóriaszivárgás-teszt.
+- **11.10.4** Export-teszt Arch Linuxon és Windowson.
+- **11.10.5** Kiadási mérföldkő: **v1.0 ClassicFarm NextGen**.
 
 ### 12. Fázis — Tanya → Falu átmenet, közművek (áram, víz) és chunk-bővítés (`City`)
 #### 12.1 Elkülönített `City` modul alapjai (`godot/src/City/`)
@@ -429,12 +759,42 @@ flowchart TD
 - **12.4.3** Chunk-alapú LOD és láthatósági vágás (frustum culling) a 60 FPS megőrzéséhez.
 - **12.4.4** Új nyersanyagok és tájelemek a külső chunkokon.
 - **12.4.5** Chunk-határok sima összedolgozása (magasságmező és folyó folytatása).
-#### 12.5 Falu mérföldkő tesztelése
-- **12.5.1** Tanya → Falu átmenet teljes szimulációs tesztje (`CityTests.cs`).
-- **12.5.2** Áram- és vízhálózat gráf-tesztek (szakadás, túlterhelés).
-- **12.5.3** Chunk-bővítés memória- és FPS-mérése W5100-on.
-- **12.5.4** Overlay nézetek olvashatóságának ellenőrzése.
-- **12.5.5** `ClassicFarm` mód érintetlenségének visszaigazolása.
+#### 12.5 Közmű-gráf optimalizálás és hiba-terjedés (`UtilityGraph.cs`)
+- **12.5.1** Összefüggő komponensek (szigetek) gyors újraszámítása csak hálózat-változáskor.
+- **12.5.2** Prioritásos terhelés-ledobás áramhiánynál (kórház/vízmű utoljára áll le).
+- **12.5.3** Vihar és jégeső okozta vezetékszakadás + automatikus/kézi javítási költség.
+- **12.5.4** Szennyvíz-túlcsordulás hatása a folyóvíz minőségére és a közeli farmokra.
+- **12.5.5** Időjárás-függő megújuló termelés (napelem borús időben/éjjel, szélkerék szélcsendben).
+#### 12.6 Közművek 3D makett-megjelenítése (`MakettUtilities.cs`)
+- **12.6.1** Villanyoszlopok és belógó (catenary) vezetékek automatikus kifeszítése.
+- **12.6.2** Forgó szélkerék, napot követő napelempark, víztorony és szennyvíztisztító makettek.
+- **12.6.3** Föld alatti vízcsövek röntgen-szerű (áttetsző terep) megjelenítése víz-overlay módban.
+- **12.6.4** Áram- és vízhiány figyelmeztető ikonok az érintett épületek felett.
+- **12.6.5** Éjszakai közvilágítás automatikus felkapcsolása, ahol van áramellátás.
+#### 12.7 Tanya → Falu átmenet élmény és mérföldkő-rendszer (`SettlementMilestones.cs`)
+- **12.7.1** Mérföldkő-követő sáv: feltételek teljesülése (áram + víz → Falu; népesség → Kisváros).
+- **12.7.2** Ünnepélyes Falu-alapítási esemény: település elnevezése, címer/tábla a talapzaton.
+- **12.7.3** Új építési kategóriák és panelek fokozatos feloldása (ne zúdítson mindent egyszerre a játékosra).
+- **12.7.4** Visszajelzés a farm-épületek bónuszáról (árammal gyorsabb feldolgozás, vízzel jobb öntözés).
+- **12.7.5** Mérföldkő-előzmények rögzítése a település krónikájában.
+#### 12.8 Chunk-vásárlás, kamera-határok és térkép-kezelés (`ChunkExpansionUi.cs`)
+- **12.8.1** Megvásárolható szomszédos chunkok 3D előnézeti kerete és árcédulája.
+- **12.8.2** Kamera-határok és minimap dinamikus kiterjesztése új chunk megnyitásakor.
+- **12.8.3** Chunk-specifikus adottságok kijelzése (termékeny síkság, erdő, folyószakasz, dombvidék).
+- **12.8.4** Aszinkron chunk-generálás, hogy a bővítés ne fagyassza meg a képet.
+- **12.8.5** Maximális chunk-szám teljesítmény-korlátja hardver-profilhoz igazítva.
+#### 12.9 `City` mentés-integráció és modul-határ ellenőrzés (`CitySaveCodec.cs`)
+- **12.9.1** `CityState` külön JSON szekcióban a mentésfájlban (a `Sim` szekció változatlan marad).
+- **12.9.2** `PowerGrid`, `WaterGrid` és `ChunkManager` állapotának tömör, gyors szerializációja.
+- **12.9.3** `City` modul nélküli indítás tesztje (a `ClassicFarm` kód nem hivatkozhat `City`-re).
+- **12.9.4** Visszafelé kompatibilis betöltés: régi `ClassicFarm` mentés megnyitható `CityStrategy`-ban is.
+- **12.9.5** Automatikus közmű-gráf újraépítés betöltés után.
+#### 12.10 Falu mérföldkő tesztelése
+- **12.10.1** Tanya → Falu átmenet teljes szimulációs tesztje (`CityTests.cs`).
+- **12.10.2** Áram- és vízhálózat gráf-tesztek (szakadás, túlterhelés, prioritásos ledobás).
+- **12.10.3** Chunk-bővítés memória- és FPS-mérése W5100-on.
+- **12.10.4** Overlay nézetek olvashatóságának és röntgen-módjának ellenőrzése.
+- **12.10.5** `ClassicFarm` mód érintetlenségének visszaigazolása.
 
 ### 13. Fázis — Városépítés, zónázás, közszolgáltatások és forgalom (`City`)
 #### 13.1 Zónázási rendszer (`ZoneSystem.cs`)
@@ -461,12 +821,42 @@ flowchart TD
 - **13.4.3** Lakossági elégedettség részletes bontása (miért boldogok vagy elégedetlenek).
 - **13.4.4** Fogyasztás: a városi lakosság felvásárolja a helyi farmtermékeket.
 - **13.4.5** Városi statisztikai grafikonok (népesség, munkanélküliség, boldogság).
-#### 13.5 Városépítő fázis tesztelése
-- **13.5.1** Zónázás és organikus növekedés unit tesztjei.
-- **13.5.2** Úthálózat és forgalom teljesítmény-tesztje nagy térképen.
-- **13.5.3** Közszolgáltatás-lefedettség és költség-egyensúly ellenőrzése.
-- **13.5.4** Farm + Város ellátási lánc (termelés → városi fogyasztás) teszt.
-- **13.5.5** 60 FPS tartása kisváros/város méretnél is W5100-on.
+#### 13.5 Farm–Város gazdasági szimbiózis (`FarmCityBridge.cs`)
+- **13.5.1** Helyi farmtermékek (kenyér, sajt, bor, zöldség) közvetlen szállítása a városi boltokba.
+- **13.5.2** Friss helyi élelmiszer-ellátottság bónusza a lakossági boldogságra és egészségre.
+- **13.5.3** Városi növekedés dinamikusan növeli a helyi keresletet és a megrendeléseket.
+- **13.5.4** Városi munkaerő csökkenti a farm-üzemek működési költségét / növeli a hatékonyságot.
+- **13.5.5** Terület-versengés: termőföld beépítése csökkenti a helyi élelmiszer-önellátást.
+#### 13.6 Városi overlay nézetek és hőtérképek (`CityOverlays.cs`)
+- **13.6.1** Telekérték, boldogság, zaj- és környezetszennyezés színkódolt hőtérképek.
+- **13.6.2** Közszolgáltatás-lefedettség (iskola, egészségügy, tűzoltóság, rendőrség) nézetek.
+- **13.6.3** Zóna-kereslet (RCI) sávok a HUD-on gyors visszajelzéssel.
+- **13.6.4** Forgalmi terhelés és áruszállítási útvonalak vizualizációja.
+- **13.6.5** Egykattintásos overlay-váltó sáv színvak-barát palettával.
+#### 13.7 Városi események és katasztrófák (`CityEvents.cs`)
+- **13.7.1** Kisebb épülettűz (tűzoltóság eloltja, hiányában kár keletkezik).
+- **13.7.2** Járvány / egészségügyi hullám (rendelő/kórház lefedettség csökkenti a hatást).
+- **13.7.3** Helyi fesztivál / aratóünnep: ideiglenes turizmus és kereskedelmi bevétel-bónusz.
+- **13.7.4** Munkaerő-hiány vagy lakhatási válság figyelmeztetések konkrét megoldási javaslattal.
+- **13.7.5** Katasztrófák opcionális ki/be kapcsolása „Nyugodt építés” (Sandbox) játékstílushoz.
+#### 13.8 Környezetvédelem, hulladék és fenntarthatóság (`EcologySim.cs`)
+- **13.8.1** Ipar és nagy forgalom okozta légszennyezés/zaj terjedése rács-diffúzióval.
+- **13.8.2** Erdősávok, parkok és zöld területek szennyezés-elnyelő hatása.
+- **13.8.3** Hulladékgyűjtés és újrahasznosító telep bevezetése Kisváros szinttől.
+- **13.8.4** Talajszennyezés megelőzése a farmok és az ipari zóna között.
+- **13.8.5** Ökológiai mutató megjelenítése a városi áttekintőben.
+#### 13.9 Nagyvárosi teljesítmény- és tömeg-optimalizálás (`CityPerf.cs`)
+- **13.9.1** Városi járművek és gyalogosok `MultiMeshInstance3D` alapú renderelése.
+- **13.9.2** Zóna- és szolgáltatás-frissítések időben elosztva (nem minden csempe egyszerre).
+- **13.9.3** Statikus városi blokkok chunk-szintű mesh-egyesítése (draw-call kordában tartása).
+- **13.9.4** Forgalom-szimuláció egyszerűsített áramlási modellje CPU-tüskék nélkül.
+- **13.9.5** Dinamikus járókelő/jármű sűrűség a grafikai profilhoz igazítva.
+#### 13.10 Városépítő fázis tesztelése
+- **13.10.1** Zónázás és organikus növekedés unit tesztjei.
+- **13.10.2** Úthálózat és forgalom teljesítmény-tesztje nagy térképen.
+- **13.10.3** Közszolgáltatás-lefedettség, ökológia és költség-egyensúly ellenőrzése.
+- **13.10.4** Farm + Város ellátási lánc (termelés → városi fogyasztás) teszt.
+- **13.10.5** 60 FPS tartása kisváros/város méretnél is W5100-on.
 
 ### 14. Fázis — Adózási és gazdasági modul integráció (`TAX_ECONOMY_PLAN.md`)
 #### 14.1 Adórendszer-sablonok és politika bekötése
@@ -493,12 +883,42 @@ flowchart TD
 - **14.4.3** Havi bevétel/kiadás és infláció/bizalom grafikonok.
 - **14.4.4** Sablonváltó (HU / EU / USA / Egyedi) azonnali előnézettel.
 - **14.4.5** Teljes HU/EN lokalizáció az összes adózási kifejezésre.
-#### 14.5 Integrált gazdasági tesztek
-- **14.5.1** `TAX_ECONOMY_PLAN.md` összes xUnit tesztjének futtatása a fő solutionben.
-- **14.5.2** Napi adóugráltatás → bizalomcsökkenés integrációs teszt.
-- **14.5.3** Többéves város-költségvetés egyensúly-szimuláció (HU, EU, USA sablonnal).
-- **14.5.4** Mentés/betöltés teljes adópolitikával és havi előzményekkel.
-- **14.5.5** Kiadási mérföldkő: **v2.0 Tanya → Falu → Város**.
+#### 14.5 Többkulcsos progresszív adó- és sáv-motor (`TaxBracketEngine.cs`)
+- **14.5.1** Tetszőleges számú jövedelmi sáv (alsó határ, felső határ, kulcs %) tiszta matematikai számítása.
+- **14.5.2** Marginális vs. effektív adókulcs élő kiszámítása és megjelenítése a játékosnak.
+- **14.5.3** Sáv-validátor (átfedés, rés, negatív kulcs vagy 100% feletti érték megakadályozása).
+- **14.5.4** Adókedvezmények (családi, mezőgazdasági, kisvállalkozói) moduláris kezelése.
+- **14.5.5** Sablon-összehasonlító előnézet: „Mi történne, ha most EU-ról HU-ra váltanék?”.
+#### 14.6 Havi elszámolási napló és audit-nyomkövetés (`FiscalLedger.cs`)
+- **14.6.1** Napi arányos beszedések és havi elszámolás pontos, kerekítés-biztos egyeztetése.
+- **14.6.2** Részletes havi mérleg-előzmények (legalább 24–60 hónap) visszanézhető formában.
+- **14.6.3** Költségvetési riasztások (tartós deficit, adósságplafon közeledése, csökkenő bizalom).
+- **14.6.4** Adósságszolgálati mutató és hitelminősítés (AAA–C) hatása a kötvénykamatokra.
+- **14.6.5** Pénzügyi mutatók exportja CSV/JSON formátumba egyensúly-elemzéshez.
+#### 14.7 Gazdasági tanácsadó és érthető magyarázó UI (`EconomyAdvisor.cs`)
+- **14.7.1** Közérthető, rövid magyarázatok minden adónemhez (mi az a HIPA, TAO, ÁFA, SZJA).
+- **14.7.2** Változtatás előtti becsült hatás-előnézet („+12% bevétel, −6% boldogság, −4 bizalom”).
+- **14.7.3** Szöveges ok-okozati visszajelzés („A magas ÁFA miatt nőtt az infláció és csökkent a fogyasztás”).
+- **14.7.4** Kezdőbarát „Ajánlott egyensúlyi” előbeállítás azoknak, akik nem akarnak mikromenedzselni.
+- **14.7.5** Szimulációs sebesség-független, áttekinthető grafikon-skálázás.
+#### 14.8 Gazdasági ciklusok és külső piaci hatások (`MacroCycles.cs`)
+- **14.8.1** Konjunktúra és enyhe recessziós hullámok többéves távlatban.
+- **14.8.2** Regionális export-kereslet változása a farmtermékekre és ipari cikkekre.
+- **14.8.3** Infláció hosszú távú hatása a bér- és fenntartási költségekre (stabilizáló mechanizmussal).
+- **14.8.4** Zöld támogatások és karbonadó hatása az erőmű-választásra (dízel vs. napelem/szél).
+- **14.8.5** Önkormányzati tartalékalap kezelése recesszió átvészeléséhez.
+#### 14.9 Mentés-kompatibilitás és adópolitika-migráció (`TaxSaveCodec.cs`)
+- **14.9.1** Teljes `TaxPolicy`, sávok, havi mérleg-előzmények és aktív kötvények JSON mentése.
+- **14.9.2** `Falu` előtti mentések tiszta inicializálása alapértelmezett sablonnal Falu elérésekor.
+- **14.9.3** Sérült vagy kézzel módosított adókulcsok biztonságos korlátozása betöltéskor.
+- **14.9.4** Egyedi adó-sablon mentése és megosztása külön JSON fájlként (`user://tax_presets/`).
+- **14.9.5** `ClassicFarm` mód teljes függetlenségének ellenőrzése (nulla adó-terhelés).
+#### 14.10 Integrált gazdasági tesztek
+- **14.10.1** `TAX_ECONOMY_PLAN.md` összes xUnit tesztjének futtatása a fő solutionben.
+- **14.10.2** Napi adóugráltatás → bizalomcsökkenés integrációs teszt.
+- **14.10.3** Többéves város-költségvetés egyensúly-szimuláció (HU, EU, USA sablonnal).
+- **14.10.4** Mentés/betöltés teljes adópolitikával, kötvényekkel és havi előzményekkel.
+- **14.10.5** Kiadási mérföldkő: **v2.0 Tanya → Falu → Város**.
 
 ### 15. Fázis — Multiplatform optimalizálás, Android mobil támogatás és kiadás
 #### 15.1 Teljesítmény-profilozás (i3-4170 + FirePro W5100 + iGPU)
@@ -525,9 +945,39 @@ flowchart TD
 - **15.4.3** Védjegy-ellenőrzés minden szövegben, kódban és képernyőképen.
 - **15.4.4** Felhasználói kézikönyv és `README.md` véglegesítése HU/EN nyelven.
 - **15.4.5** Változásnapló (`CHANGELOG.md`) összeállítása.
-#### 15.5 Végső QA és nyilvános kiadás
-- **15.5.1** Összes automatizált teszt (`dotnet test` + `npm test`) 100%-os sikeres futása.
-- **15.5.2** Teljes végigjátszás-teszt mindkét módban (`ClassicFarm` és `CityStrategy`).
-- **15.5.3** Tiszta telepítés teszt Linuxon, Windowson és Androidon.
-- **15.5.4** GitHub Release létrehozása a binárisokkal és ellenőrző összegekkel (SHA256).
-- **15.5.5** Kiadás utáni hibajelentés-gyűjtés és következő frissítési ciklus előkészítése.
+#### 15.5 Mobil érintés-UX, haptika és hőmérséklet-kezelés (`MobileUx.cs`)
+- **15.5.1** Hosszú érintés (long-press) tooltip-megjelenítéshez egér-hover helyett.
+- **15.5.2** Finom haptikus visszajelzés (`Input.VibrateHandheld`) építésnél, aratásnál és hibánál (kikapcsolható).
+- **15.5.3** Android `Back` gomb kezelése (modal bezárás → menü → kilépés megerősítés).
+- **15.5.4** Automatikus render-skála csökkentés túlmelegedés / tartós FPS-esés esetén mobilon.
+- **15.5.5** Fekvő (landscape) orientáció rögzítése és biztonságos bevágás (DisplayCutout) margók.
+#### 15.6 Csomagméret-csökkentés és indítási idő optimalizálás (`BuildSlimming`)
+- **15.6.1** Nem használt Godot modulok, teszt-jelenetek és fejlesztői eszközök kizárása a kiadási exportból.
+- **15.6.2** `.NET` trimmelés / ReadyToRun (R2R) vizsgálata gyorsabb indulásért és kisebb méretért.
+- **15.6.3** Textúra-tömörítés ellenőrzése platformonként (`BPTC` desktopon, `ASTC` Androidon).
+- **15.6.4** Hideg indítási idő mérése (cél: < 5 mp HDD-n, < 3 mp SSD-n és Androidon).
+- **15.6.5** Kiadási binárisok méret-ellenőrzése és tömörítési arány optimalizálása.
+#### 15.7 Frissítés-kompatibilitás és mentés-biztonság kiadások között (`ReleaseSafety`)
+- **15.7.1** Verziószám-kezelés (SemVer: `MAJOR.MINOR.PATCH`) beégetése a binárisba és a főképernyőre.
+- **15.7.2** Kiadás előtti mentés-migrációs teszt korábbi verziók mentésfájljaival.
+- **15.7.3** Hordozható (portable) mód támogatása (`portable.flag` mellett a játék mappájába ment).
+- **15.7.4** Offline működés 100%-os garantálása (nincs telemetria, nincs kötelező internetkapcsolat).
+- **15.7.5** Hiba-jelentő csomag (napló + rendszerinfó + mentés) összegyűjtése egy gombra.
+#### 15.8 Cross-platform kompatibilitási mátrix teszt (`PlatformMatrix`)
+- **15.8.1** Arch Linux (X11 + Wayland, Vulkan + OpenGL 3.3, FirePro W5100) teljes teszt.
+- **15.8.2** Windows 10/11 (Vulkan + OpenGL 3.3, NVIDIA/AMD/Intel GPU) teljes teszt.
+- **15.8.3** macOS (Metal/MoltenVK vagy OpenGL) alap export és futtatási ellenőrzés.
+- **15.8.4** Android (Vulkan + OpenGL ES 3.0 fallback) érintőképernyős teszt.
+- **15.8.5** Mentésfájlok és megosztási kódok platformok közötti átjárhatóságának ellenőrzése.
+#### 15.9 Kiadási csomagolás, integritás és közösségi anyagok (`ReleasePackaging`)
+- **15.9.1** `SHA256SUMS.txt` ellenőrző összegek generálása minden kiadási archívumhoz.
+- **15.9.2** Reprodukálható build-lépések dokumentálása (`Docs/godot/BUILD.md`).
+- **15.9.3** Képernyőképek és rövid bemutató GIF/videó készítése a Fotó móddal (HU és EN).
+- **15.9.4** GitHub Release jegyzetek (kiadási újdonságok, rendszerkövetelmények, ismert korlátok).
+- **15.9.5** Nyílt forráskódú közreműködői útmutató (`CONTRIBUTING.md`) és hibajelentő sablonok.
+#### 15.10 Végső QA és nyilvános kiadás
+- **15.10.1** Összes automatizált teszt (`dotnet test` + `npm test`) 100%-os sikeres futása.
+- **15.10.2** Teljes végigjátszás-teszt mindkét módban (`ClassicFarm` és `CityStrategy`).
+- **15.10.3** Tiszta telepítés teszt Linuxon, Windowson és Androidon.
+- **15.10.4** GitHub Release létrehozása a binárisokkal és ellenőrző összegekkel (SHA256).
+- **15.10.5** Kiadás utáni hibajelentés-gyűjtés és következő frissítési ciklus előkészítése.
