@@ -37,6 +37,7 @@ public partial class Main : Node3D
     private HudController? _hud;
     private Label? _statusLabel;
     private bool _playing;
+    private string _aktivEszkoz = "Vetés";
     private double _napAkkumulator = GameData.NapMasodperc * 0.42;
 
     /// <inheritdoc />
@@ -136,7 +137,8 @@ public partial class Main : Node3D
             }
             else
             {
-                _hud.MutatToast($"Eszköz: {t}");
+                _aktivEszkoz = t;
+                _hud.MutatToast($"Aktív eszköz: {t} (bal kattintás a pályán)");
             }
         };
         _hud.OnSellAllRequested += () =>
@@ -205,6 +207,85 @@ public partial class Main : Node3D
             if (_sky is not null && _nightLights is not null)
             {
                 _nightLights.Frissit(_sky.EjszakaE, cam.GlobalPosition);
+            }
+        }
+    }
+
+    /// <inheritdoc />
+    public override void _UnhandledInput(InputEvent @event)
+    {
+        if (!_playing || _sim is null || (_photoMode?.Aktiv ?? false)) return;
+        if (@event is not InputEventMouseButton { ButtonIndex: MouseButton.Left, Pressed: true } mb) return;
+
+        Camera3D? cam = GetViewport().GetCamera3D();
+        if (cam is null) return;
+
+        CsempePoz? talalat = TilePicker.ValasztCsempe(cam, mb.Position);
+        if (talalat is null) return;
+
+        CsempePoz c = talalat.Value;
+        VilagPoz vp = c.VilagKozepe;
+        Vector3 fxPoz = new((float)vp.X, 0.4f, (float)vp.Z);
+
+        // Először megnézzük, létező táblára kattintott-e
+        Szantofold? tabla = _sim.Parcellak.Tablak.FirstOrDefault(t => t.Tartalmazza(c));
+
+        if (tabla is not null)
+        {
+            if (tabla.Erett)
+            {
+                int hozam = _sim.AratTabla(tabla);
+                _plots?.FrissitTablak(_sim.Parcellak);
+                _hud?.Frissit(_sim);
+                _hud?.MutatToast($"Aratás kész: +{hozam} egység a raktárba!");
+                _audio?.Effekt("coin");
+                _fx?.Indit(FxTipus.Pelyva, fxPoz);
+                return;
+            }
+
+            if (_aktivEszkoz == "Locsolás")
+            {
+                tabla.Ontozott = true;
+                _plots?.FrissitTablak(_sim.Parcellak);
+                _hud?.MutatToast("Öntözés bekapcsolva a táblán!");
+                _audio?.Effekt("click");
+                return;
+            }
+
+            if (_aktivEszkoz == "Vetés" && tabla.Noveny is null)
+            {
+                AruTipus noveny = _sim.Evszak is Evszak.Tavasz or Evszak.Osz ? AruTipus.Buza : AruTipus.Napraforgo;
+                if (_sim.VetTabla(tabla, noveny))
+                {
+                    _plots?.FrissitTablak(_sim.Parcellak);
+                    _hud?.Frissit(_sim);
+                    _hud?.MutatToast($"Elvetve: {noveny}!");
+                    _audio?.Effekt("build");
+                    _fx?.Indit(FxTipus.Por, fxPoz);
+                }
+                else
+                {
+                    _hud?.MutatToast("Nem vethető (nincs elég pénz vagy tél van).");
+                }
+
+                return;
+            }
+        }
+
+        if (_aktivEszkoz == "Szántás")
+        {
+            Szantofold? uj = _sim.Parcellak.TablaNyitas(c, 3, 3);
+            if (uj is not null)
+            {
+                _sim.Racs.BeallitTabla(uj.Poz, uj.Szelesseg, uj.Melyseg, uj.Id);
+                _plots?.FrissitTablak(_sim.Parcellak);
+                _hud?.MutatToast("Új 3×3 szántóföld felszántva!");
+                _audio?.Effekt("build");
+                _fx?.Indit(FxTipus.Por, fxPoz);
+            }
+            else
+            {
+                _hud?.MutatToast("Ide nem nyitható 3×3 tábla (foglalt / víz / domb).");
             }
         }
     }
