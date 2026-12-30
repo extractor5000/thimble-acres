@@ -277,6 +277,15 @@ public partial class Main : Node3D
                 return;
             }
 
+            if (_aktivEszkoz == "Aratás")
+            {
+                string allapot = tabla.Noveny is null
+                    ? "Üres tábla — előbb vess bele!"
+                    : $"Még nem érett ({tabla.Novekedes * 100:0}%) — várd meg, míg beérik!";
+                _hud?.MutatToast(allapot);
+                return;
+            }
+
             if (_aktivEszkoz == "Locsolás")
             {
                 KuldTraktor(c, () =>

@@ -76,7 +76,7 @@ public partial class HudController : CanvasLayer
 
         alsoBox.AddChild(new VSeparator());
 
-        foreach (string eszkoz in new[] { "Szántás", "Vetés", "Locsolás", "Építés", "Piac", "Bank" })
+        foreach (string eszkoz in new[] { "Szántás", "Vetés", "Locsolás", "Aratás", "Építés", "Piac", "Bank" })
         {
             var g = new Button { Text = eszkoz };
             string e = eszkoz;
