@@ -679,7 +679,7 @@ flowchart TD
 > **Pont:** a **10. Fázis** lezárása után (11. Fázis előtt).
 > - A játék itt **először indítható és játszható végig natívan** Godot 4 (.NET / C#) alatt Linuxon (Vulkan / OpenGL 3.3) és Windowson.
 > - Minden alaprendszer össze van kötve: `Sim` + 3D dioráma + makett-modellek + shaderek/FX + élővilág/kamerák + procedurális DSP hang/zene + teljes HUD és panelek.
-> - **Próbakapu:** mielőtt a 11. Fázis asztali extráira lépünk, itt érdemes egy teljes kézi végigjátszással kipróbálni a natív játékélményt.
+> - **Próbakapu (KÖTELEZŐ MEGÁLLÁS):** amint ezt a mérföldkövet elérjük, **azonnal leállunk a fejlesztéssel**, és jelezzük a felhasználónak, hogy megérkeztünk — tovább csak kifejezett jóváhagyással lépünk a 11. Fázisra.
 
 ---
 
@@ -752,7 +752,7 @@ flowchart TD
 > **Pont:** a **11. Fázis** lezárása után, a **12. Fázis (Tanya → Falu → Város)** megkezdése előtt.
 > - Ezen a ponton a **natív Godot 4 C# verzió 1:1-ben megegyezik a webes játékkal** (`ClassicFarm` mód), kiegészítve a natív asztali beállításokkal, több mentési hellyel és teljesítmény-ellenőrzéssel.
 > - A `ClassicFarm` mód innen kezdve **véglegesen önállóan játszható és kiadható** (`v1.0 ClassicFarm NextGen`), teljesen függetlenül a városépítő és adózási modultól.
-> - **Szigorú elválasztó kapu:** csak ennek a paritási mérföldkőnek a lezárása és jóváhagyása után indul a **12–14. Fázis** (közművek, chunk-bővítés, városépítés, adózás és gazdasági modul a külön `src/City/` névtérben).
+> - **Szigorú elválasztó kapu (KÖTELEZŐ MEGÁLLÁS):** amint ezt a mérföldkövet elérjük, **azonnal leállunk a fejlesztéssel**, és jelezzük a felhasználónak, hogy megérkeztünk — a **12–14. Fázis** (közművek, chunk-bővítés, városépítés, adózás és gazdasági modul a külön `src/City/` névtérben) csak kifejezett jóváhagyás után indulhat.
 
 ---
 
