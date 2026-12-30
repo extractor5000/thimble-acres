@@ -1,14 +1,18 @@
 using Godot;
 using ThimbleAcres.Sim;
+using ThimbleAcres.World.Makett;
 
 namespace ThimbleAcres.World;
 
 /// <summary>
-/// A 28×28-as 3D dioráma világ gyökere: terep, faragott fa talapzat, vízfelület és gyaloghíd (PLAN 5.1).
+/// A 28×28-as 3D dioráma világ gyökere: terep, faragott fa talapzat, vízfelület, gyaloghíd,
+/// induló makett-épületek, fák, MultiMesh fűcsomók és holtsávos LOD-kezelő (PLAN 5.1, 6.1–6.9).
 /// </summary>
 public partial class DioramaWorld : Node3D
 {
     private readonly WorldResourcePool _pool = new();
+    private readonly MakettCraft _craft = new();
+    private readonly LodController _lod = new();
     private MeshInstance3D? _terepMesh;
     private MeshInstance3D? _vizMesh;
     private MeshInstance3D? _talapzatMesh;
@@ -80,10 +84,34 @@ public partial class DioramaWorld : Node3D
             MaterialOverride = faMat
         };
         AddChild(_hidMesh);
+
+        // Induló makett-épületek (6.2, 6.9)
+        Node3D haz = MakettHouses.EpitsEpulet(_craft, map, "Tanyahaz", new CsempePoz(11, 11), 3, 2, new Color(0.93f, 0.90f, 0.82f), new Color(0.72f, 0.28f, 0.18f), 1.35f);
+        AddChild(haz);
+        _lod.Regisztral(haz);
+
+        Node3D gepszin = MakettHouses.EpitsEpulet(_craft, map, "Gepszin", new CsempePoz(16, 12), 5, 2, new Color(0.56f, 0.42f, 0.28f), new Color(0.45f, 0.24f, 0.16f), 1.15f);
+        AddChild(gepszin);
+        _lod.Regisztral(gepszin);
+
+        Node3D tyukol = MakettHouses.EpitsEpulet(_craft, map, "Tyukol", map.Indulo.Tyuk, 3, 3, new Color(0.82f, 0.72f, 0.54f), new Color(0.62f, 0.30f, 0.18f), 0.90f);
+        AddChild(tyukol);
+        _lod.Regisztral(tyukol);
+
+        // Induló traktor a parkolóban (6.4)
+        VilagPoz park = new CsempePoz(FarmMap.ParkI, FarmMap.ParkJ).VilagKozepe;
+        AddChild(MakettEntities.EpitsGep(_craft, GepTipus.Traktor, new Vector3((float)park.X, (float)map.Magassag(park.X, park.Z), (float)park.Z)));
+
+        // Grafikai profilhoz skálázott MultiMesh fűcsomók (6.3.3)
+        AddChild(MakettFlora.EpitsFuCsomok(_craft, map, evszak, RenderQualityManager.Aktualis));
     }
+
+    /// <summary>Frissíti a holtsávos LOD-vezérlőt a kamera pozíciója alapján (6.8).</summary>
+    public void FrissitLod(Vector3 kameraPoz) => _lod.Frissit(kameraPoz);
 
     private void Tisztit()
     {
+        _lod.Torol();
         foreach (Node child in GetChildren())
         {
             RemoveChild(child);
@@ -96,6 +124,7 @@ public partial class DioramaWorld : Node3D
     /// <inheritdoc />
     public override void _ExitTree()
     {
+        _craft.Dispose();
         _pool.Dispose();
     }
 }
