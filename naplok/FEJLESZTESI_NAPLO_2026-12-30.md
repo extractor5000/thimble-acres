@@ -81,11 +81,15 @@
   - `FarmSim.cs`: teljes napi és évszakos farmszimuláció (időjárás-sorsolás, parcellák, fix költségek, földadó, hitelkamat, csőd-ellenőrzés, évszakváltás).
   - `SimBalanceTests.cs`: 5-stratégiás szimulációs egyensúly-teszt (Semmittevő → csőd, Búzás → nyereséges, Paprikás öntözés nélkül → túlél, Napraforgós → nyereséges, Bővítő → nyereséges).
   - Ellenőrzés: `Linux-Windows/scripts/check.sh` — **46/46 xUnit teszt sikeres**, 0 hiba, 0 figyelmeztetés.
-- **08:34–08:36 CET — 4. Fázis (4.1–4.2, 4.5–4.6, 4.8) teljesítve (`Linux/Windows`):**
+- **08:34–08:36 CET — 4. Fázis (4.1–4.2, 4.5–4.6, 4.8) teljesítve (`Linux/Windows` `705df6a`):**
   - `SaveCodec.cs`: JSON DTO, `SchemaVersion`, SHA-256 integritás-ellenőrzés és adat-szanálás.
   - `SaveManager.cs`: atomi `.tmp` → átnevezés írás és automatikus `.bak` helyreállítás sérült fő mentésnél.
   - `ShareCodeService.cs`: GZip + URL-biztos Base64 megosztási kód, whitespace-toleráns, 1 MB zip-bomb védelemmel.
   - `SaveTests.cs`: **49/49 xUnit teszt sikeres**, 0 hiba, 0 figyelmeztetés.
+- **08:36–08:38 CET — 4. Fázis (4.3–4.4, 4.7, 4.9–4.10) lezárva (`Linux/Windows`):**
+  - `LocaleEngine.cs`: dinamikus HU/EN nyelvváltás (`OnLanguageChanged`), `TextFormatter` (pénznem `Ft`/`€`/`$`, többes szám, dátum), `[MISSING:key]` fejlesztői jelölés.
+  - `I18nTests.cs`: 100%-os HU/EN kulcs- és helykitöltő-paritás teszt.
+  - Ellenőrzés: `Linux-Windows/scripts/check.sh` — **51/51 xUnit teszt sikeres**, 0 hiba, 0 figyelmeztetés.
 
 ### Webes `PR` ág (`PR` / `makett-latvany`)
 
