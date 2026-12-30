@@ -99,8 +99,14 @@
   - `RenderQualityManager.cs`: Alacsony / Közepes (W5100 alapértelmezett) / Magas profil, OpenGL 3.3 fallback detektálás (`GetRenderingDevice() is null`).
   - `PlotRenderer.cs`, `TilePicker.cs`, `NightLights.cs` (max. 12 aktív fényforrás távolság-prioritizálással) és `Main.cs` bekötés.
   - Ellenőrzés: teljes `ThimbleAcres.sln` build (mind a 4 projekt, Godot 4.3 C#) **0 hiba, 0 figyelmeztetés**; `check.sh` **51/51 xUnit teszt sikeres**.
-- **13:09 CET — Godot 4.8 (.NET 10) projekt-frissítés (`Linux/Windows`):**
-  - `project.godot`, `ThimbleAcres.csproj` és Godot 4.8 `.uid` fájlok frissítve (`godot-mono` + `.NET 10 SDK` alatt megnyitva).
+- **13:09 CET — Godot 4.8 (.NET 10) projekt-frissítés (`Linux/Windows` `4d4d525`):**
+  - `project.godot`, `ThimbleAcres.csproj` és Godot 4.8 `.uid` fájlok frissítve (`godot-mono` + `.NET 10/11 SDK` alatt megnyitva).
+- **13:10–13:13 CET — 6. Fázis (6.1–6.10) lezárva (`Linux/Windows`):**
+  - `MakettCraft.cs`: `SurfaceTool` doboz/nyeregtető segédek, kulcs-alapú `ArrayMesh` és PBR anyag gyorsítótár (`vertex_pbr`).
+  - `MakettHouses.cs`: darabonként épített házak (tanyaház, gépszín, tyúkól) automatikus terep-illesztett kőlábazattal (lejtőn sem lebegnek).
+  - `MakettFlora.cs`: évszakos fák és grafikai profilhoz skálázott `MultiMesh` fűcsomók (Alacsony: 25%, Közepes: 60%, Magas: 100%).
+  - `MakettEntities.cs`: procedurális traktor/kombájn makettek; `LodController.cs`: 3-szintű, ±2.0 m holtsávos LOD (14 m / 28 m) szétosztott CPU-kímélő frissítéssel; bekötve `DioramaWorld.cs`-be.
+  - Ellenőrzés: teljes `ThimbleAcres.sln` build (Godot 4.8, mind a 4 projekt) **0 hiba, 0 figyelmeztetés**; `check.sh` **51/51 xUnit teszt sikeres**.
 
 ### Webes `PR` ág (`PR` / `makett-latvany`)
 
