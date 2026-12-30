@@ -131,6 +131,12 @@
   - `ClassicStabilityTests.cs`: 10 játékéves (480 napos) headless stabilitási teszt + 10 év utáni mentés/visszatöltés ellenőrzés.
   - Ellenőrzés: teljes `ThimbleAcres.sln` build **0 hiba, 0 figyelmeztetés**; `check.sh` **52/52 xUnit teszt sikeres**.
   - **KÖTELEZŐ MEGÁLLÁS:** Megérkeztünk az **ELVÁLASZTÓ MÉRFÖLDKŐ 1 (`v1.0 ClassicFarm NextGen`)** kapuhoz. Tovább (12. Fázis + `TAX_ECONOMY_PLAN.md` 2 párhuzamos alügynökkel) csak kifejezett jóváhagyás után lépünk.
+- **13:24–13:26 CET — 1–11. Fázis teljességi audit és hiánypótlás (`Linux/Windows`):**
+  - `DioramaWorld.cs`: `water.gdshader` bekötve a vízfelületre téli jég paraméterrel (`u_ice`).
+  - `Main.cs`: `WeatherFx`, `FxSystem`, `AudioManager.AktualisEvszak` szinkron és Piac/Bank akciók bekötve.
+  - `HudController.cs`: interaktív oldalsó panel (Piac eladás, Bank hitelfelvétel), `F1` gyorsgomb-súgó, `Esc` panel-bezárás, `H` HUD elrejtés.
+  - `ModLoader.cs` + `ModLoaderTests.cs`: biztonságos, adatvezérelt `user://mods/` JSON mod-betöltő (11.4, 11.6).
+  - Ellenőrzés: teljes `ThimbleAcres.sln` build **0 hiba, 0 figyelmeztetés**; `check.sh` **53/53 xUnit teszt sikeres**.
 
 ### Webes `PR` ág (`PR` / `makett-latvany`)
 
