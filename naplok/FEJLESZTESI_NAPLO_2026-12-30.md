@@ -117,6 +117,10 @@
   - `water.gdshader`, `foliage.gdshader`, `dither_lod.gdshader`: 100% Mobile Vulkan + OpenGL 3.3 + Android kompatibilis shaderek (hullámzás/jég, szél/hó, 4×4 Bayer dither LOD).
   - `WeatherFx.cs` (kamera-követő eső/hó doboz profil-skálázott költségvetéssel) és `FxSystem.cs` (előre allokált `por`/`erme`/`sziv`/`korom`/`pelyva` pool).
   - Ellenőrzés: teljes `ThimbleAcres.sln` build **0 hiba, 0 figyelmeztetés**; `check.sh` **51/51 xUnit teszt sikeres**.
+- **13:17–13:19 CET — 8. Fázis (8.1–8.10) kamerák, Fotó mód és élővilág lezárva (`Linux/Windows`):**
+  - `CameraRig.cs`: 4 kameramód (`Szabad`, `GepKoveto`, `Filmes`, `Seta`), jobb-gomb forgatás, görgő zoom, WASD/középső gomb pásztázás, `1`–`4` váltás, terep-clipping védelem, `CsokkentettMozgas`-barát rázkódás.
+  - `PhotoMode.cs` (`P` belépés, `Space` PNG mentés `user://photos/`-ba), `AmbientLife.cs` (köröző madarak eső/vihar elrejtőzéssel), bekötve `Main.cs`-be.
+  - Ellenőrzés: teljes `ThimbleAcres.sln` build **0 hiba, 0 figyelmeztetés**; `check.sh` **51/51 xUnit teszt sikeres**.
 
 ### Webes `PR` ág (`PR` / `makett-latvany`)
 
