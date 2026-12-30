@@ -34,14 +34,16 @@ public partial class SkyLighting : Node3D
         {
             BackgroundMode = Godot.Environment.BGMode.Sky,
             Sky = new Sky { SkyMaterial = _egboltAnyag },
+            AmbientLightSource = Godot.Environment.AmbientSource.Sky,
+            AmbientLightSkyContribution = 0.42f,
             TonemapMode = Godot.Environment.ToneMapper.Aces,
-            TonemapExposure = 1.0f,
+            TonemapExposure = 0.82f,
             GlowEnabled = true,
-            GlowIntensity = 0.35f,
-            GlowBloom = 0.12f,
+            GlowIntensity = 0.20f,
+            GlowBloom = 0.02f,
             FogEnabled = true,
-            FogDensity = 0.0045f,
-            FogLightColor = new Color(0.80f, 0.86f, 0.92f)
+            FogDensity = 0.003f,
+            FogLightColor = new Color(0.76f, 0.82f, 0.88f)
         };
 
         _kornyezet = new WorldEnvironment { Name = "WorldEnvironment", Environment = env };

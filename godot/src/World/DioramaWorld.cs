@@ -115,6 +115,29 @@ public partial class DioramaWorld : Node3D
 
         // Grafikai profilhoz skálázott MultiMesh fűcsomók (6.3.3)
         AddChild(MakettFlora.EpitsFuCsomok(_craft, map, evszak, RenderQualityManager.Aktualis));
+
+        // 35 procedurális évszakos fa a dombokon és a pálya szélén (6.3.1)
+        CsempeTipus[] racs = map.AlapRacs();
+        int fak = 0;
+        for (int idx = 0; idx < 220 && fak < 35; idx++)
+        {
+            int ci = (int)(FarmMap.Mix(map.Seed + idx, 101) % (uint)FarmMap.Meret);
+            int cj = (int)(FarmMap.Mix(map.Seed + idx, 103) % (uint)FarmMap.Meret);
+            CsempeTipus c = racs[cj * FarmMap.Meret + ci];
+            if (c != CsempeTipus.Domb && !(c == CsempeTipus.Szabad && (ci < 4 || ci > 23 || cj < 4 || cj > 23)))
+            {
+                continue;
+            }
+
+            float fx = ci - FarmMap.Fel + 0.5f;
+            float fz = cj - FarmMap.Fel + 0.5f;
+            float fy = (float)map.Magassag(fx, fz);
+            float sk = 0.85f + (FarmMap.Mix(idx, 107) % 45u) / 100f;
+            MeshInstance3D fa = MakettFlora.EpitsFa(_craft, new Vector3(fx, fy, fz), evszak, sk);
+            AddChild(fa);
+            _lod.Regisztral(fa);
+            fak++;
+        }
     }
 
     /// <summary>Frissíti a holtsávos LOD-vezérlőt a kamera pozíciója alapján (6.8).</summary>

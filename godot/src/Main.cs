@@ -83,6 +83,11 @@ public partial class Main : Node3D
         dioramaRoot.AddChild(_diorama);
         _diorama.Epits(_sim.Map, _sim.Evszak);
 
+        // A Main.tscn statikus Sun / WorldEnvironment / Camera3D eltávolítása, hogy ne duplázódjon a fény (túlexponálás javítása)
+        GetNodeOrNull<Node>("Sun")?.QueueFree();
+        GetNodeOrNull<Node>("WorldEnvironment")?.QueueFree();
+        GetNodeOrNull<Node>("Camera3D")?.QueueFree();
+
         _sky = new SkyLighting { Name = "SkyLighting" };
         AddChild(_sky);
 

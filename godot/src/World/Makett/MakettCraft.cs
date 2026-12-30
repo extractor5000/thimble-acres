@@ -101,9 +101,10 @@ public sealed class MakettCraft : IDisposable
 
     private static void Tri(SurfaceTool st, Vector3 a, Vector3 b, Vector3 c, Color szin)
     {
+        // Godot 4 SurfaceTool: óramutató járásával megegyező (CW) sorrend a kifelé néző felületekhez
         st.SetColor(szin); st.AddVertex(a);
-        st.SetColor(szin); st.AddVertex(b);
         st.SetColor(szin); st.AddVertex(c);
+        st.SetColor(szin); st.AddVertex(b);
     }
 
     /// <inheritdoc />

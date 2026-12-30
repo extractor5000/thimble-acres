@@ -11,20 +11,20 @@ public static class ArtDirection
     /// <summary>Színvak-barát kijelölő kontraszt mód (5.8.4).</summary>
     public static bool SzinvakMod { get; set; }
 
-    /// <summary>Évszakos fű alapszín.</summary>
+    /// <summary>Évszakos fű alapszín (mély, természetes makett-tónus).</summary>
     public static Color FuSzin(Evszak evszak) => evszak switch
     {
-        Evszak.Tavasz => new Color(0.41f, 0.62f, 0.29f),
-        Evszak.Nyar => new Color(0.46f, 0.59f, 0.26f),
-        Evszak.Osz => new Color(0.56f, 0.50f, 0.25f),
-        Evszak.Tel => new Color(0.84f, 0.88f, 0.92f),
-        _ => new Color(0.41f, 0.62f, 0.29f)
+        Evszak.Tavasz => new Color(0.26f, 0.44f, 0.18f),
+        Evszak.Nyar => new Color(0.30f, 0.43f, 0.17f),
+        Evszak.Osz => new Color(0.44f, 0.37f, 0.17f),
+        Evszak.Tel => new Color(0.76f, 0.81f, 0.86f),
+        _ => new Color(0.26f, 0.44f, 0.18f)
     };
 
     /// <summary>Földút színe évszak szerint.</summary>
     public static Color UtSzin(Evszak evszak) => evszak == Evszak.Tel
-        ? new Color(0.68f, 0.66f, 0.64f)
-        : new Color(0.63f, 0.52f, 0.36f);
+        ? new Color(0.58f, 0.56f, 0.54f)
+        : new Color(0.48f, 0.38f, 0.25f);
 
     /// <summary>Vízpart / meder színe.</summary>
     public static Color MederSzin => new(0.32f, 0.26f, 0.19f);

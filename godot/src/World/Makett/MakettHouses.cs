@@ -55,8 +55,18 @@ public static class MakettHouses
             // Falak
             MakettCraft.HozzaadDoboz(st, new Vector3(0, falMagassag * 0.5f + 0.1f, 0), new Vector3(w, falMagassag, d), falSzin);
 
+            // Ajtó és ablakok az elülső falon (+Z)
+            Color ajtoSzin = new(0.36f, 0.22f, 0.12f);
+            Color ablakSzin = new(0.20f, 0.28f, 0.36f);
+            MakettCraft.HozzaadDoboz(st, new Vector3(0, 0.42f, d * 0.5f + 0.02f), new Vector3(0.34f, 0.64f, 0.06f), ajtoSzin);
+            if (w >= 1.6f)
+            {
+                MakettCraft.HozzaadDoboz(st, new Vector3(-w * 0.28f, falMagassag * 0.55f + 0.1f, d * 0.5f + 0.02f), new Vector3(0.30f, 0.30f, 0.06f), ablakSzin);
+                MakettCraft.HozzaadDoboz(st, new Vector3(w * 0.28f, falMagassag * 0.55f + 0.1f, d * 0.5f + 0.02f), new Vector3(0.30f, 0.30f, 0.06f), ablakSzin);
+            }
+
             // Nyeregtető
-            MakettCraft.HozzaadNyeregTeto(st, new Vector3(0, falMagassag + 0.1f, 0), w + 0.16f, d + 0.16f, falMagassag * 0.65f, tetoSzin);
+            MakettCraft.HozzaadNyeregTeto(st, new Vector3(0, falMagassag + 0.1f, 0), w + 0.24f, d + 0.24f, falMagassag * 0.65f, tetoSzin);
 
             // Kémény (6.2.2)
             MakettCraft.HozzaadDoboz(st, new Vector3(w * 0.25f, falMagassag + 0.55f, -d * 0.15f), new Vector3(0.22f, 0.55f, 0.22f), new Color(0.58f, 0.30f, 0.22f));
