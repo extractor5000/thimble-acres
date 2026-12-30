@@ -14,7 +14,9 @@ public enum FxTipus
     /// <summary>Lerobbant gép koromfüstje.</summary>
     Korom,
     /// <summary>Aratási pelyva.</summary>
-    Pelyva
+    Pelyva,
+    /// <summary>Locsolási kék vízcsepp-permet.</summary>
+    VizPermet
 }
 
 /// <summary>
@@ -70,6 +72,7 @@ public partial class FxSystem : Node3D
             FxTipus.Sziv => new Color(0.92f, 0.28f, 0.36f),
             FxTipus.Korom => new Color(0.18f, 0.18f, 0.20f),
             FxTipus.Pelyva => new Color(0.88f, 0.76f, 0.34f),
+            FxTipus.VizPermet => new Color(0.28f, 0.68f, 0.96f),
             _ => new Color(0.76f, 0.68f, 0.56f)
         };
 

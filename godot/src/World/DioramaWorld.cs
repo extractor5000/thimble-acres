@@ -109,9 +109,15 @@ public partial class DioramaWorld : Node3D
         AddChild(tyukol);
         _lod.Regisztral(tyukol);
 
-        // Induló traktor a parkolóban (6.4)
+        // Induló traktor a parkolóban (6.4) — MachineActor-ba csomagolva, hogy A* útvonalon mozogjon
         VilagPoz park = new CsempePoz(FarmMap.ParkI, FarmMap.ParkJ).VilagKozepe;
-        AddChild(MakettEntities.EpitsGep(_craft, GepTipus.Traktor, new Vector3((float)park.X, (float)map.Magassag(park.X, park.Z), (float)park.Z)));
+        Traktor = new MachineActor
+        {
+            Name = "TraktorActor",
+            Position = new Vector3((float)park.X, (float)map.Magassag(park.X, park.Z), (float)park.Z)
+        };
+        Traktor.AddChild(MakettEntities.EpitsGep(_craft, GepTipus.Traktor, Vector3.Zero));
+        AddChild(Traktor);
 
         // Grafikai profilhoz skálázott MultiMesh fűcsomók (6.3.3)
         AddChild(MakettFlora.EpitsFuCsomok(_craft, map, evszak, RenderQualityManager.Aktualis));
@@ -138,6 +144,17 @@ public partial class DioramaWorld : Node3D
             _lod.Regisztral(fa);
             fak++;
         }
+    }
+
+    /// <summary>A fő mozgatható traktor szereplő.</summary>
+    public MachineActor? Traktor { get; private set; }
+
+    /// <summary>Új épület 3D makettjének lerakása a pályára.</summary>
+    public void HozzaadEpulet(FarmMap map, string nev, CsempePoz poz, int szelesseg, int melyseg)
+    {
+        Node3D ep = MakettHouses.EpitsEpulet(_craft, map, nev, poz, szelesseg, melyseg, new Color(0.86f, 0.78f, 0.64f), new Color(0.68f, 0.28f, 0.18f), 1.15f);
+        AddChild(ep);
+        _lod.Regisztral(ep);
     }
 
     /// <summary>Frissíti a holtsávos LOD-vezérlőt a kamera pozíciója alapján (6.8).</summary>

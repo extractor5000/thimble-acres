@@ -215,78 +215,158 @@ public partial class Main : Node3D
     public override void _UnhandledInput(InputEvent @event)
     {
         if (!_playing || _sim is null || (_photoMode?.Aktiv ?? false)) return;
-        if (@event is not InputEventMouseButton { ButtonIndex: MouseButton.Left, Pressed: true } mb) return;
 
         Camera3D? cam = GetViewport().GetCamera3D();
         if (cam is null) return;
+
+        // Élő szellem-előnézet egérmozgáskor (zöld / piros / sárga)
+        if (@event is InputEventMouseMotion mm)
+        {
+            if (_aktivEszkoz is "Szántás" or "Építés")
+            {
+                CsempePoz? hover = TilePicker.ValasztCsempe(cam, mm.Position);
+                if (hover is not null)
+                {
+                    int w = _aktivEszkoz == "Építés" ? 3 : 3;
+                    int d = _aktivEszkoz == "Építés" ? 2 : 3;
+                    bool szabad = _sim.Parcellak.NyithatoE(hover.Value, w, d);
+                    Money ar = _aktivEszkoz == "Építés" ? new Money(38000) : GameData.Koltsegek.TablaCsempe * (w * d);
+                    bool nincsPenz = _sim.Penz < ar;
+                    _plots?.MutatSzellem(hover.Value, w, d, szabad && !nincsPenz, szabad && nincsPenz);
+                }
+                else
+                {
+                    _plots?.ElrejtSzellem();
+                }
+            }
+            else
+            {
+                _plots?.ElrejtSzellem();
+            }
+
+            return;
+        }
+
+        if (@event is not InputEventMouseButton { ButtonIndex: MouseButton.Left, Pressed: true } mb) return;
 
         CsempePoz? talalat = TilePicker.ValasztCsempe(cam, mb.Position);
         if (talalat is null) return;
 
         CsempePoz c = talalat.Value;
         VilagPoz vp = c.VilagKozepe;
-        Vector3 fxPoz = new((float)vp.X, 0.4f, (float)vp.Z);
+        Vector3 fxPoz = new((float)vp.X, 0.45f, (float)vp.Z);
 
-        // Először megnézzük, létező táblára kattintott-e
+        // Először megnézzük, létező táblára kattintott-e (kijelölés + művelet)
         Szantofold? tabla = _sim.Parcellak.Tablak.FirstOrDefault(t => t.Tartalmazza(c));
+        _plots?.Kijelol(tabla);
 
         if (tabla is not null)
         {
             if (tabla.Erett)
             {
-                int hozam = _sim.AratTabla(tabla);
-                _plots?.FrissitTablak(_sim.Parcellak);
-                _hud?.Frissit(_sim);
-                _hud?.MutatToast($"Aratás kész: +{hozam} egység a raktárba!");
-                _audio?.Effekt("coin");
-                _fx?.Indit(FxTipus.Pelyva, fxPoz);
+                KuldTraktor(c, () =>
+                {
+                    int hozam = _sim.AratTabla(tabla);
+                    _plots?.FrissitTablak(_sim.Parcellak);
+                    _hud?.Frissit(_sim);
+                    _hud?.MutatToast($"Aratás kész: +{hozam} egység a raktárba!");
+                    _audio?.Effekt("coin");
+                    _fx?.Indit(FxTipus.Pelyva, fxPoz);
+                    _fx?.Indit(FxTipus.Erme, fxPoz + new Vector3(0, 0.3f, 0));
+                });
                 return;
             }
 
             if (_aktivEszkoz == "Locsolás")
             {
-                tabla.Ontozott = true;
-                _plots?.FrissitTablak(_sim.Parcellak);
-                _hud?.MutatToast("Öntözés bekapcsolva a táblán!");
-                _audio?.Effekt("click");
+                KuldTraktor(c, () =>
+                {
+                    tabla.Ontozott = true;
+                    _plots?.FrissitTablak(_sim.Parcellak);
+                    _hud?.MutatToast("Locsolás kész — öntözés aktív a táblán!");
+                    _audio?.Effekt("click");
+                    _fx?.Indit(FxTipus.VizPermet, fxPoz);
+                });
                 return;
             }
 
             if (_aktivEszkoz == "Vetés" && tabla.Noveny is null)
             {
                 AruTipus noveny = _sim.Evszak is Evszak.Tavasz or Evszak.Osz ? AruTipus.Buza : AruTipus.Napraforgo;
-                if (_sim.VetTabla(tabla, noveny))
+                KuldTraktor(c, () =>
                 {
-                    _plots?.FrissitTablak(_sim.Parcellak);
-                    _hud?.Frissit(_sim);
-                    _hud?.MutatToast($"Elvetve: {noveny}!");
-                    _audio?.Effekt("build");
-                    _fx?.Indit(FxTipus.Por, fxPoz);
-                }
-                else
-                {
-                    _hud?.MutatToast("Nem vethető (nincs elég pénz vagy tél van).");
-                }
-
+                    if (_sim.VetTabla(tabla, noveny))
+                    {
+                        _plots?.FrissitTablak(_sim.Parcellak);
+                        _hud?.Frissit(_sim);
+                        _hud?.MutatToast($"Elvetve: {noveny}!");
+                        _audio?.Effekt("build");
+                        _fx?.Indit(FxTipus.Por, fxPoz);
+                    }
+                    else
+                    {
+                        _hud?.MutatToast("Nem vethető (nincs elég pénz vagy tél van).");
+                    }
+                });
                 return;
             }
         }
 
         if (_aktivEszkoz == "Szántás")
         {
-            Szantofold? uj = _sim.Parcellak.TablaNyitas(c, 3, 3);
-            if (uj is not null)
+            KuldTraktor(c, () =>
             {
-                _sim.Racs.BeallitTabla(uj.Poz, uj.Szelesseg, uj.Melyseg, uj.Id);
-                _plots?.FrissitTablak(_sim.Parcellak);
-                _hud?.MutatToast("Új 3×3 szántóföld felszántva!");
+                Szantofold? uj = _sim.Parcellak.TablaNyitas(c, 3, 3);
+                if (uj is not null)
+                {
+                    _sim.Racs.BeallitTabla(uj.Poz, uj.Szelesseg, uj.Melyseg, uj.Id);
+                    _plots?.FrissitTablak(_sim.Parcellak);
+                    _plots?.Kijelol(uj);
+                    _hud?.MutatToast("Új 3×3 szántóföld felszántva!");
+                    _audio?.Effekt("build");
+                    _fx?.Indit(FxTipus.Por, fxPoz);
+                }
+                else
+                {
+                    _hud?.MutatToast("Ide nem nyitható 3×3 tábla (foglalt / víz / domb).");
+                }
+            });
+        }
+        else if (_aktivEszkoz == "Építés")
+        {
+            if (_sim.Parcellak.NyithatoE(c, 3, 2))
+            {
+                _sim.Racs.BeallitEpulet(c, 3, 2, new EpuletId(c.Index));
+                _diorama?.HozzaadEpulet(_sim.Map, $"Epulet_{c.I}_{c.J}", c, 3, 2);
+                _hud?.MutatToast("Új épület felépítve!");
                 _audio?.Effekt("build");
                 _fx?.Indit(FxTipus.Por, fxPoz);
             }
             else
             {
-                _hud?.MutatToast("Ide nem nyitható 3×3 tábla (foglalt / víz / domb).");
+                _hud?.MutatToast("Ide nem építhető (foglalt / víz / domb).");
             }
+        }
+    }
+
+    private void KuldTraktor(CsempePoz cel, Action munka)
+    {
+        if (_sim is null || _diorama?.Traktor is null)
+        {
+            munka();
+            return;
+        }
+
+        CsempePoz start = new VilagPoz(_diorama.Traktor.Position.X, _diorama.Traktor.Position.Z).Csempere;
+        CsempePoz[] ut = _sim.Utkereso.KeresUt(start, cel);
+        if (ut.Length > 0)
+        {
+            _hud?.MutatToast("Traktor úton a táblához...");
+            _diorama.Traktor.InditUtvonal(_sim.Map, ut, munka);
+        }
+        else
+        {
+            munka();
         }
     }
 
