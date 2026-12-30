@@ -67,10 +67,16 @@
   - Ellenőrzés: `Linux-Windows/scripts/check.sh` — **36/36 xUnit teszt sikeres**, 0 hiba, 0 figyelmeztetés.
 - **08:22–08:23 CET — Sablonok átemelése (`Docs` `f0d8724`):**
   - `ExtrSystemDocs/templates/` 1:1 átemelése `Docs/templates/` alá (`FEJLESZTESI_NAPLO_MINTA.md`, `NAPINDITO_NAPZARO_PROMPT_MINTA.md`, `GOAL_PROMPT_MINTA.md`).
-- **08:28–08:30 CET — 3. Fázis (3.1, 3.5, 3.8) teljesítve (`Linux/Windows`):**
+- **08:28–08:30 CET — 3. Fázis (3.1, 3.5, 3.8) teljesítve (`Linux/Windows` `a033710`):**
   - `Pathfinder.cs`: 8-irányú súlyozott A* (átlós `√2`, földút `1.0`, fű/szántó `3.5`, víz/domb/épület tiltott), útvonal-cache, újrafelhasznált `PriorityQueue`.
   - `Fleet.cs`: `Gep`, `Fleet`, prioritásos munkakiosztás (kézi > aratás > vetés, legközelebbi szabad gép), üzemanyag/kopás/fejlesztés/tankolás/javítás.
   - `FleetTests.cs`: **38/38 xUnit teszt sikeres**, 0 hiba, 0 figyelmeztetés.
+- **08:30–08:32 CET — 3. Fázis (3.3, 3.4, 3.6, 3.7) teljesítve (`Linux/Windows`):**
+  - `SimClock.cs`: 60 Hz fix időlépés (`1/60 s`), `0x/1x/2x/4x`, spiral-of-death védelem, `Alpha` interpoláció, esemény-lassítás.
+  - `SimEvents.cs`: erősen típusos C# eseménybusz (`Eladas`, `Erett`, `Aratas`, `Termek`, `EpuletKesz`, `Lerobbanas`, `Idojaras`, `Evszak`, `Toast`, `LebegoSzoveg`, `NapVege`).
+  - `MarketSim.cs`: 1:1 piaci telítődés (`depth`), `SAT = 0.1` napi regeneráció, raktárkapacitás, banki hitel és napi kamat.
+  - `FarmLedger.cs`: napi/kategóriás főkönyv, gördülő előzmény, alacsony likviditás figyelmeztetés.
+  - `MarketAndClockTests.cs`: **41/41 xUnit teszt sikeres**, 0 hiba, 0 figyelmeztetés.
 
 ### Webes `PR` ág (`PR` / `makett-latvany`)
 
