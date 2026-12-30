@@ -1,5 +1,6 @@
 using System.Runtime.InteropServices;
 using Godot;
+using ThimbleAcres.Audio;
 using ThimbleAcres.I18n;
 using ThimbleAcres.Sim;
 using ThimbleAcres.Sim.Architecture;
@@ -25,6 +26,7 @@ public partial class Main : Node3D
     private CameraRig? _cameraRig;
     private PhotoMode? _photoMode;
     private AmbientLife? _ambientLife;
+    private AudioManager? _audio;
     private TitleScreen? _titleScreen;
     private HudController? _hud;
     private Label? _statusLabel;
@@ -101,9 +103,12 @@ public partial class Main : Node3D
         _statusLabel = GetNodeOrNull<Label>("Hud/StatusLabel");
         AddChild(new DebugOverlay { Name = "DebugOverlay" });
 
+        _audio = new AudioManager { Name = "AudioManager" };
+        AddChild(_audio);
+
         _hud = new HudController { Name = "HudController", Visible = false };
-        _hud.OnSpeedSelected += s => _clock.BeallitSebesseg(s);
-        _hud.OnToolSelected += t => _hud.MutatToast($"Eszköz: {t}");
+        _hud.OnSpeedSelected += s => { _clock.BeallitSebesseg(s); _audio?.Effekt("click"); };
+        _hud.OnToolSelected += t => { _hud.MutatToast($"Eszköz: {t}"); _audio?.Effekt("click"); };
         AddChild(_hud);
 
         _titleScreen = new TitleScreen { Name = "TitleScreen" };
