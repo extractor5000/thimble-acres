@@ -281,12 +281,12 @@ public sealed class PlotSystem
                 continue;
             }
 
-            // Növekedés
+            // Növekedés (gyorsított: ~2 nap alatt 50%, ~4 nap alatt 100% érés)
             double evszakSzorzo = adat.Novekedes[(int)evszak];
-            double nedvessegSzorzo = 0.4 + 0.6 * (f.Nedvesseg / 100.0);
-            double talajSzorzo = 0.6 + 0.4 * (f.Talajero / 100.0);
-            double gyomBuntetes = 1.0 - (f.Gyom / 250.0);
-            double lepes = (1.0 / adat.Napok) * evszakSzorzo * nedvessegSzorzo * talajSzorzo * gyomBuntetes;
+            double nedvessegSzorzo = 0.75 + 0.25 * (f.Nedvesseg / 100.0);
+            double talajSzorzo = 0.85 + 0.15 * (f.Talajero / 100.0);
+            double gyomBuntetes = 1.0 - (f.Gyom / 400.0);
+            double lepes = 0.27 * evszakSzorzo * nedvessegSzorzo * talajSzorzo * gyomBuntetes;
 
             f.Novekedes = Math.Min(1.0, f.Novekedes + Math.Max(0.0, lepes));
             f.Gyom = Math.Clamp(f.Gyom + (evszak == Evszak.Tel ? 0.0 : 0.8), 0.0, 100.0);

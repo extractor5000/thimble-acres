@@ -264,15 +264,35 @@ public partial class Main : Node3D
         {
             if (tabla.Erett)
             {
-                KuldTraktor(c, () =>
+                // Aratási animáció: a traktor végigmegy a tábla sorain pelyva-effekttel
+                CsempePoz[] sorkor =
+                [
+                    tabla.Poz,
+                    new(tabla.Poz.I + tabla.Szelesseg - 1, tabla.Poz.J),
+                    new(tabla.Poz.I + tabla.Szelesseg - 1, tabla.Poz.J + tabla.Melyseg - 1),
+                    new(tabla.Poz.I, tabla.Poz.J + tabla.Melyseg - 1)
+                ];
+
+                KuldTraktor(tabla.Poz, () =>
                 {
-                    int hozam = _sim.AratTabla(tabla);
-                    _plots?.FrissitTablak(_sim.Parcellak);
-                    _hud?.Frissit(_sim);
-                    _hud?.MutatToast($"Aratás kész: +{hozam} egység a raktárba!");
-                    _audio?.Effekt("coin");
-                    _fx?.Indit(FxTipus.Pelyva, fxPoz);
-                    _fx?.Indit(FxTipus.Erme, fxPoz + new Vector3(0, 0.3f, 0));
+                    _hud?.MutatToast("Aratás folyamatban...");
+                    _diorama?.Traktor?.InditUtvonal(
+                        _sim.Map,
+                        sorkor,
+                        erkezeskor: () =>
+                        {
+                            int hozam = _sim.AratTabla(tabla);
+                            _plots?.FrissitTablak(_sim.Parcellak);
+                            _hud?.Frissit(_sim);
+                            _hud?.MutatToast($"Aratás kész: +{hozam} egység a raktárba!");
+                            _audio?.Effekt("coin");
+                            _fx?.Indit(FxTipus.Erme, fxPoz + new Vector3(0, 0.3f, 0));
+                        },
+                        pontErintve: p =>
+                        {
+                            _fx?.Indit(FxTipus.Pelyva, p + new Vector3(0, 0.35f, 0));
+                            _audio?.Effekt("build");
+                        });
                 });
                 return;
             }

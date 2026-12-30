@@ -11,17 +11,19 @@ public partial class MachineActor : Node3D
 {
     private readonly Queue<Vector3> _celPontok = new();
     private Action? _munkaKesz;
-    private float _sebesseg = 4.2f;
+    private Action<Vector3>? _pontErintve;
+    private float _sebesseg = 4.5f;
 
     /// <summary>Igaz, ha a gép éppen úton van.</summary>
     public bool Mozog => _celPontok.Count > 0;
 
-    /// <summary>Elindítja a gépet az A* csempe-útvonalon, és érkezéskor lefuttatja a <paramref name="erkezeskor"/> akciót.</summary>
-    public void InditUtvonal(FarmMap map, CsempePoz[] ut, Action? erkezeskor = null)
+    /// <summary>Elindítja a gépet az A* csempe-útvonalon, opcionális pontonkénti és érkezéskori visszahívással.</summary>
+    public void InditUtvonal(FarmMap map, CsempePoz[] ut, Action? erkezeskor = null, Action<Vector3>? pontErintve = null)
     {
         ArgumentNullException.ThrowIfNull(map);
         _celPontok.Clear();
         _munkaKesz = erkezeskor;
+        _pontErintve = pontErintve;
 
         foreach (CsempePoz c in ut)
         {
@@ -60,10 +62,12 @@ public partial class MachineActor : Node3D
         {
             Position = cel;
             _celPontok.Dequeue();
+            _pontErintve?.Invoke(cel);
             if (_celPontok.Count == 0)
             {
                 Action? cb = _munkaKesz;
                 _munkaKesz = null;
+                _pontErintve = null;
                 cb?.Invoke();
             }
         }
