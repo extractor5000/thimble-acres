@@ -107,6 +107,12 @@
   - `MakettFlora.cs`: évszakos fák és grafikai profilhoz skálázott `MultiMesh` fűcsomók (Alacsony: 25%, Közepes: 60%, Magas: 100%).
   - `MakettEntities.cs`: procedurális traktor/kombájn makettek; `LodController.cs`: 3-szintű, ±2.0 m holtsávos LOD (14 m / 28 m) szétosztott CPU-kímélő frissítéssel; bekötve `DioramaWorld.cs`-be.
   - Ellenőrzés: teljes `ThimbleAcres.sln` build (Godot 4.8, mind a 4 projekt) **0 hiba, 0 figyelmeztetés**; `check.sh` **51/51 xUnit teszt sikeres**.
+- **13:13–13:16 CET — 10. Fázis (10.1–10.10) alap UI, HUD, Minimap és játékciklus bekötve (`Linux/Windows`):**
+  - `UiThemeBuilder.cs`: 1:1 meleg papír/fa makett Godot `Theme` (`StyleBoxFlat`, hover/pressed állapotok).
+  - `MinimapControl.cs`: procedurális 2D `ImageTexture` előnézet `FarmMap`-ből.
+  - `TitleScreen.cs`: HU/EN nyelvváltó, Folytatás / Új játék (`ClassicFarm` / `CityStrategy`), Minimap előnézet.
+  - `HudController.cs`: bal felső pénz/dátum tábla, alsó sebesség (`||`, `1x`, `2x`, `4x`) és eszköztár, toast-értesítés; `Main.cs`-ben bekötve a `SimClock` + `FarmSim` + `SkyLighting` + `DioramaWorld` ciklus.
+  - Ellenőrzés: teljes `ThimbleAcres.sln` build **0 hiba, 0 figyelmeztetés**; `check.sh` **51/51 xUnit teszt sikeres**.
 
 ### Webes `PR` ág (`PR` / `makett-latvany`)
 
