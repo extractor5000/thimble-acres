@@ -137,6 +137,10 @@
   - `HudController.cs`: interaktív oldalsó panel (Piac eladás, Bank hitelfelvétel), `F1` gyorsgomb-súgó, `Esc` panel-bezárás, `H` HUD elrejtés.
   - `ModLoader.cs` + `ModLoaderTests.cs`: biztonságos, adatvezérelt `user://mods/` JSON mod-betöltő (11.4, 11.6).
   - Ellenőrzés: teljes `ThimbleAcres.sln` build **0 hiba, 0 figyelmeztetés**; `check.sh` **53/53 xUnit teszt sikeres**.
+- **13:29–13:42 CET — 3D látvány- és játékmenet-frissítés (`Linux/Windows`):**
+  - Duplikált `Sun`/`WorldEnvironment` túlexponálás és kifordított házfalak javítása, zsalugáteres ablakok, sarokgerendák, organikus gömbölyű fák, részletes traktor kerek gumikkal és sárga felnivel.
+  - `PlotRenderer.cs`: 3D növekvő növénysorok (búza/napraforgó/paprika/levendula), kijelölő keret, élő egérkövető szellem-előnézet (zöld/piros/sárga).
+  - `MachineActor.cs` + `Main.cs` + `FxSystem.cs`: A* útvonalon odaguruló traktor szántáshoz, vetéshez, locsoláshoz (`VizPermet`) és aratáshoz (`Pelyva` + `Erme`), plusz élő épület-elhelyezés.
 
 ### Webes `PR` ág (`PR` / `makett-latvany`)
 
