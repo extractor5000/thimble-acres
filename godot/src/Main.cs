@@ -22,6 +22,9 @@ public partial class Main : Node3D
     private SkyLighting? _sky;
     private PlotRenderer? _plots;
     private NightLights? _nightLights;
+    private CameraRig? _cameraRig;
+    private PhotoMode? _photoMode;
+    private AmbientLife? _ambientLife;
     private TitleScreen? _titleScreen;
     private HudController? _hud;
     private Label? _statusLabel;
@@ -81,6 +84,20 @@ public partial class Main : Node3D
         dioramaRoot.AddChild(_nightLights);
         _nightLights.HozzaadFeny(new Vector3(0.5f, 1.2f, -1.5f), new Color(1.0f, 0.82f, 0.48f));
 
+        _cameraRig = new CameraRig { Name = "CameraRig", Map = _sim.Map };
+        AddChild(_cameraRig);
+
+        _ambientLife = new AmbientLife { Name = "AmbientLife" };
+        dioramaRoot.AddChild(_ambientLife);
+
+        _photoMode = new PhotoMode { Name = "PhotoMode" };
+        _photoMode.OnPhotoModeChanged += aktiv =>
+        {
+            if (_hud is not null) _hud.Visible = !aktiv && _playing;
+        };
+        _photoMode.OnPhotoSaved += ut => _hud?.MutatToast($"Fotó elmentve: {Path.GetFileName(ut)}");
+        AddChild(_photoMode);
+
         _statusLabel = GetNodeOrNull<Label>("Hud/StatusLabel");
         AddChild(new DebugOverlay { Name = "DebugOverlay" });
 
@@ -108,8 +125,9 @@ public partial class Main : Node3D
     {
         _root?.Tick(delta);
 
-        if (_playing && _sim is not null)
+        if (_playing && _sim is not null && !(_photoMode?.Aktiv ?? false))
         {
+            _ambientLife?.Frissit((float)delta, _sim.Idojaras);
             int lepesek = _clock.Frissit(delta);
             if (lepesek > 0)
             {
