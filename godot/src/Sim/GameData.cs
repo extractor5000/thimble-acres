@@ -73,6 +73,8 @@ public enum AruTipus
     Levendula,
     /// <summary>Lucerna.</summary>
     Lucerna,
+    /// <summary>Zab.</summary>
+    Zab,
     /// <summary>Tojás.</summary>
     Tojas,
     /// <summary>Tej.</summary>
@@ -300,6 +302,7 @@ public static class GameData
         [AruTipus.Paprika] = new(AruTipus.Paprika, 900, 12, 5, 690, 1.5, [Evszak.Tavasz, Evszak.Nyar], [0.85, 1.15, 0.5, 0], "zoldseg", 14, 260, "#d8281e", MehBeporzas: true),
         [AruTipus.Levendula] = new(AruTipus.Levendula, 1600, 13, 2, 1080, 0.5, [Evszak.Tavasz, Evszak.Osz], [1, 1, 0.5, 0], "evelo", 7, 170, "#8a63c9", Fagyturo: true, MehBeporzas: true, Ujrasarjas: 0.12, VagasokSzama: 5),
         [AruTipus.Lucerna] = new(AruTipus.Lucerna, 300, 9, 3, 270, 0.7, [Evszak.Tavasz, Evszak.Nyar, Evszak.Osz], [1, 1, 0.8, 0.1], "here", -16, 420, "#5aa05a", Fagyturo: true, MehBeporzas: true, Ujrasarjas: 0.2, VagasokSzama: 4),
+        [AruTipus.Zab] = new(AruTipus.Zab, 320, 10, 4, 380, 0.7, [Evszak.Tavasz, Evszak.Nyar, Evszak.Osz], [1, 1, 0.85, 0.1], "gabona", 8, 450, "#d8c47a", Fagyturo: true),
     };
 
     /// <summary>Állati termékek adattáblája (2.1.2).</summary>

@@ -17,6 +17,7 @@ public partial class HudController : CanvasLayer
     private PanelContainer? _oldalPanel;
     private Label? _oldalCim;
     private Label? _oldalSzoveg;
+    private Button? _magGomb;
     private double _toastIdo;
 
     /// <summary>Esemény, amikor a játékos sebességet vált (0, 1, 2, 4).</summary>
@@ -24,6 +25,9 @@ public partial class HudController : CanvasLayer
 
     /// <summary>Esemény, amikor a játékos eszközt választ.</summary>
     public event Action<string>? OnToolSelected;
+
+    /// <summary>Esemény, amikor a játékos vetőmagot vált (Búza / Kukorica / Zab / Napraforgó / Paprika).</summary>
+    public event Action<AruTipus>? OnSeedSelected;
 
     /// <summary>Esemény, amikor a játékos a Piac panelről mindent elad.</summary>
     public event Action? OnSellAllRequested;
@@ -83,6 +87,21 @@ public partial class HudController : CanvasLayer
             g.Pressed += () => OnToolSelected?.Invoke(e);
             alsoBox.AddChild(g);
         }
+
+        alsoBox.AddChild(new VSeparator());
+
+        AruTipus[] magok = [AruTipus.Buza, AruTipus.Kukorica, AruTipus.Zab, AruTipus.Napraforgo, AruTipus.Paprika];
+        int magIdx = 0;
+        _magGomb = new Button { Text = "Mag: Búza" };
+        _magGomb.Pressed += () =>
+        {
+            magIdx = (magIdx + 1) % magok.Length;
+            AruTipus kovetkezo = magok[magIdx];
+            string nev = LocaleEngine.Szoveg($"crop.{kovetkezo.ToString().ToLowerInvariant()}");
+            _magGomb.Text = $"Mag: {nev}";
+            OnSeedSelected?.Invoke(kovetkezo);
+        };
+        alsoBox.AddChild(_magGomb);
 
         // Toast értesítés (10.2.4)
         _toastPanel = new PanelContainer { Position = new Vector2(12, 86), Visible = false };

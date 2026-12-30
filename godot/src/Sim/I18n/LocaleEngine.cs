@@ -100,6 +100,7 @@ public static class LocaleEngine
         ["crop.paprika"] = "Paprika",
         ["crop.levendula"] = "Levendula",
         ["crop.lucerna"] = "Lucerna",
+        ["crop.zab"] = "Zab",
         ["err.no_money"] = "Nincs elég pénz ({0}).",
         ["err.occupied"] = "A kijelölt terület foglalt.",
         ["err.wrong_season"] = "Ez a növény ebben az évszakban nem vethető."
@@ -127,6 +128,7 @@ public static class LocaleEngine
         ["crop.paprika"] = "Paprika",
         ["crop.levendula"] = "Lavender",
         ["crop.lucerna"] = "Alfalfa",
+        ["crop.zab"] = "Oats",
         ["err.no_money"] = "Not enough money ({0}).",
         ["err.occupied"] = "The selected area is occupied.",
         ["err.wrong_season"] = "This crop cannot be sown in this season."

@@ -38,6 +38,7 @@ public partial class Main : Node3D
     private Label? _statusLabel;
     private bool _playing;
     private string _aktivEszkoz = "Vetés";
+    private AruTipus _kivalasztottMag = AruTipus.Buza;
     private double _napAkkumulator = GameData.NapMasodperc * 0.42;
 
     /// <inheritdoc />
@@ -128,6 +129,13 @@ public partial class Main : Node3D
 
         _hud = new HudController { Name = "HudController", Visible = false };
         _hud.OnSpeedSelected += s => { _clock.BeallitSebesseg(s); _audio?.Effekt("click"); };
+        _hud.OnSeedSelected += mag =>
+        {
+            _kivalasztottMag = mag;
+            _aktivEszkoz = "Vetés";
+            _audio?.Effekt("click");
+            _hud.MutatToast($"Vetőmag kiválasztva: {mag}");
+        };
         _hud.OnToolSelected += t =>
         {
             _audio?.Effekt("click");
@@ -321,7 +329,7 @@ public partial class Main : Node3D
 
             if (_aktivEszkoz == "Vetés" && tabla.Noveny is null)
             {
-                AruTipus noveny = _sim.Evszak is Evszak.Tavasz or Evszak.Osz ? AruTipus.Buza : AruTipus.Napraforgo;
+                AruTipus noveny = _kivalasztottMag;
                 KuldTraktor(c, () =>
                 {
                     if (_sim.VetTabla(tabla, noveny))

@@ -19,7 +19,7 @@ public sealed class GameDataTests
     [Fact]
     public void CropsMatchReferenceDataParity()
     {
-        Assert.Equal(8, GameData.Novenyek.Count);
+        Assert.Equal(9, GameData.Novenyek.Count);
 
         NovenyAdat buza = GameData.Novenyek[AruTipus.Buza];
         Assert.Equal(new Money(350), buza.VetomagAr);
