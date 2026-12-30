@@ -672,17 +672,6 @@ flowchart TD
 - **10.10.4** Modal ablakok (`Dialog`) fókusz-kezelése és egér-átszivárgás teszt.
 - **10.10.5** Akadálymentesítés, kontraszt és `prefers-reduced-motion` teljes ellenőrzése.
 
----
-
-> [!IMPORTANT]
-> ## ELVÁLASZTÓ MÉRFÖLDKŐ 1 — Natívan kipróbálható játszható verzió (Playable Native Alpha)
-> **Pont:** a **10. Fázis** lezárása után (11. Fázis előtt).
-> - A játék itt **először indítható és játszható végig natívan** Godot 4 (.NET / C#) alatt Linuxon (Vulkan / OpenGL 3.3) és Windowson.
-> - Minden alaprendszer össze van kötve: `Sim` + 3D dioráma + makett-modellek + shaderek/FX + élővilág/kamerák + procedurális DSP hang/zene + teljes HUD és panelek.
-> - **Próbakapu (KÖTELEZŐ MEGÁLLÁS):** amint ezt a mérföldkövet elérjük, **azonnal leállunk a fejlesztéssel**, és jelezzük a felhasználónak, hogy megérkeztünk — tovább csak kifejezett jóváhagyással lépünk a 11. Fázisra.
-
----
-
 ### 11. Fázis — Natív asztali extrák, grafikai/rendszerbeállítások és mod-barát JSON
 #### 11.1 Natív grafikai és ablakbeállítások (`SettingsManager.cs`)
 - **11.1.1** `user://settings.cfg` (`ConfigFile`) tartós tárolása.
@@ -748,10 +737,10 @@ flowchart TD
 ---
 
 > [!IMPORTANT]
-> ## ELVÁLASZTÓ MÉRFÖLDKŐ 2 — 1:1 Web–Natív Paritás Kapu (`v1.0 ClassicFarm NextGen` — Tanya → Város előtt)
+> ## ELVÁLASZTÓ MÉRFÖLDKŐ 1 — Natívan kipróbálható, 1:1 Web–Natív Paritás Kapu (`v1.0 ClassicFarm NextGen` — Tanya → Város előtt)
 > **Pont:** a **11. Fázis** lezárása után, a **12. Fázis (Tanya → Falu → Város)** megkezdése előtt.
-> - Ezen a ponton a **natív Godot 4 C# verzió 1:1-ben megegyezik a webes játékkal** (`ClassicFarm` mód), kiegészítve a natív asztali beállításokkal, több mentési hellyel és teljesítmény-ellenőrzéssel.
-> - A `ClassicFarm` mód innen kezdve **véglegesen önállóan játszható és kiadható** (`v1.0 ClassicFarm NextGen`), teljesen függetlenül a városépítő és adózási modultól.
+> - A játék itt **teljes egészében kipróbálható és végigjátszható natívan** Godot 4 (.NET / C#) alatt Linuxon (Vulkan / OpenGL 3.3) és Windowson (beállításokkal, több mentési hellyel, teljes HUD/UI-val és DSP hanggal).
+> - Ezen a ponton a **natív verzió 1:1-ben megegyezik a webes játékkal** (`ClassicFarm` mód), teljesen függetlenül a városépítő és adózási modultól.
 > - **Szigorú elválasztó kapu (KÖTELEZŐ MEGÁLLÁS):** amint ezt a mérföldkövet elérjük, **azonnal leállunk a fejlesztéssel**, és jelezzük a felhasználónak, hogy megérkeztünk — a **12–14. Fázis** (közművek, chunk-bővítés, városépítés, adózás és gazdasági modul a külön `src/City/` névtérben) csak kifejezett jóváhagyás után indulhat.
 
 ---
