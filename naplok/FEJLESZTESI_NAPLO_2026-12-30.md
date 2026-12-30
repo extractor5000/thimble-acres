@@ -90,9 +90,15 @@
   - `LocaleEngine.cs`: dinamikus HU/EN nyelvváltás (`OnLanguageChanged`), `TextFormatter` (pénznem `Ft`/`€`/`$`, többes szám, dátum), `[MISSING:key]` fejlesztői jelölés.
   - `I18nTests.cs`: 100%-os HU/EN kulcs- és helykitöltő-paritás teszt.
   - Ellenőrzés: `Linux-Windows/scripts/check.sh` — **51/51 xUnit teszt sikeres**, 0 hiba, 0 figyelmeztetés.
-- **08:48 CET — `PLAN.md` elválasztó mérföldkövek hozzáadva (`Docs`):**
-  - **Elválasztó mérföldkő 1** (10. Fázis után): Natívan kipróbálható játszható verzió (Playable Native Alpha).
-  - **Elválasztó mérföldkő 2** (11. Fázis után, 12. Fázis előtt): 1:1 Web–Natív Paritás Kapu (`v1.0 ClassicFarm NextGen` — Tanya → Város előtt).
+- **08:48 CET — `PLAN.md` elválasztó mérföldkövek hozzáadva (`Docs` `2b5debd`..`6f87e41`):**
+  - **ELVÁLASZTÓ MÉRFÖLDKŐ 1** (11. Fázis után, 12. Fázis előtt): Natívan kipróbálható, 1:1 Web–Natív Paritás Kapu (`v1.0 ClassicFarm NextGen` — kötelező megállás).
+  - 12. Fázistól `TAX_ECONOMY_PLAN.md` párhuzamos élesítése 2 alügynökkel, fő ablakos kérdés-továbbítással.
+- **13:02–13:05 CET — 5. Fázis (5.1–5.10) lezárva (`Linux/Windows`):**
+  - `ArtDirection.cs`, `WorldResourcePool.cs`, `TerrainMeshBuilder.cs`, `DioramaWorld.cs`: 1:1 méretarányú (28×28 m) procedurális terep-mesh vertex-színekkel + AO közelítéssel, faragott fa talapzat, vízfelület, gyaloghíd, VRAM életciklus-kezelés.
+  - `SkyLighting.cs`: `ProceduralSkyMaterial`, napszak/évszak világítás, PSSM 2-Splits árnyék, ACES tonemapping, Glow, köd.
+  - `RenderQualityManager.cs`: Alacsony / Közepes (W5100 alapértelmezett) / Magas profil, OpenGL 3.3 fallback detektálás (`GetRenderingDevice() is null`).
+  - `PlotRenderer.cs`, `TilePicker.cs`, `NightLights.cs` (max. 12 aktív fényforrás távolság-prioritizálással) és `Main.cs` bekötés.
+  - Ellenőrzés: teljes `ThimbleAcres.sln` build (mind a 4 projekt, Godot 4.3 C#) **0 hiba, 0 figyelmeztetés**; `check.sh` **51/51 xUnit teszt sikeres**.
 
 ### Webes `PR` ág (`PR` / `makett-latvany`)
 
