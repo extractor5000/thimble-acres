@@ -3,9 +3,9 @@
 **Dátum:** 2026-12-30  
 **Kezdés:** 2026-12-30 08:24:27 CET  
 **Tényleges kezdés időpontja:** 2026-12-30 08:05:18 CET  
-**Napzárás dátuma:** nincs rögzítve  
-**Tényleges zárás dátuma:** nincs rögzítve  
-**Lezárás:** folyamatban  
+**Napzárás dátuma:** 2026-12-30 18:04:58 CET  
+**Tényleges zárás dátuma:** 2026-12-30 18:04:58 CET  
+**Lezárás:** lezárva  
 **Projekt:** Thimble Acres · Tenyérnyi Tanya (NextGen Godot 4 C# `Linux/Windows` + Webes `PR` ág)
 
 ---
@@ -141,6 +141,11 @@
   - Duplikált `Sun`/`WorldEnvironment` túlexponálás és kifordított házfalak javítása, zsalugáteres ablakok, sarokgerendák, organikus gömbölyű fák, részletes traktor kerek gumikkal és sárga felnivel.
   - `PlotRenderer.cs`: 3D növekvő növénysorok (búza/napraforgó/paprika/levendula), kijelölő keret, élő egérkövető szellem-előnézet (zöld/piros/sárga).
   - `MachineActor.cs` + `Main.cs` + `FxSystem.cs`: A* útvonalon odaguruló traktor szántáshoz, vetéshez, locsoláshoz (`VizPermet`) és aratáshoz (`Pelyva` + `Erme`), plusz élő épület-elhelyezés.
+- **17:48–18:05 CET — Memóriaszivárgás-javítás, aratás gomb, 9 élethű növény, 2026-os AKI árak és tételes UI (`Linux/Windows` `22a4a65`..`0a3b4da`):**
+  - `LodController.cs` sima C# osztályra alakítva + `MinimapControl._ExitTree()` takarítás → 0 `ObjectDB` szivárgás kilépéskor.
+  - Explicit `Aratás` gomb, 2 nap 50% / 4 nap 100% növekedés, animált aratási sorkör (`Pelyva` + `Erme`).
+  - Mind a 9 növény (`Buza`, `Kukorica`, `Zab`, `Napraforgo`, `Krumpli`, `Tok`, `Paprika`, `Levendula`, `Lucerna`) saját 3D makettel, HUD vetőmag-választóval, 2026-os magyar AKI PÁIR / nagybani piaci árarányokra hangolva, tételes levonás- és eladás-kiírással.
+  - Döntés: a webes projektet (`PR` / `reference/`) a továbbiakban nem módosítjuk.
 
 ### Webes `PR` ág (`PR` / `makett-latvany`)
 
@@ -156,21 +161,72 @@
 
 ### Mai eredmények területenként és áganként
 
+- **NextGen Godot 4.8 C# (`Linux-Windows`, `d2ca192` → `0a3b4da`):**
+  - **1–4. Fázis (`Sim` + `Tests` + CI):** Külön pure `.NET 8` `ThimbleAcres.Sim` és `ThimbleAcres.City` projektek (`TreatWarningsAsErrors`, `AnalysisLevel=latest-recommended`), `GameData` (9 növény, 2026-os AKI árarányok), `FarmMap` (1:1 28×28, 5 táj, 1000-seed stresszteszt), `PlotSystem`, `EventsSim`, `SpatialGrid`, `SimCommands`, `DataValidator`, `Pathfinder` (8-irányú A*), `Fleet`, `SimClock` (60 Hz), `SimEvents`, `MarketSim`, `FarmLedger`, `FarmSim` (5-stratégiás + 10 éves stabilitási teszt), `SaveCodec`/`SaveManager`/`ShareCodeService` (SHA-256, atomi írás, `.bak`, GZip+Base64), `LocaleEngine` (HU/EN paritás), `ModLoader`.
+  - **5–11. Fázis (`World`, `Makett`, `Fx`, `Audio`, `Ui`, `SettingsManager`):** 3D dioráma terep, fa talapzat, `water.gdshader`/`foliage.gdshader`/`dither_lod.gdshader`, `SkyLighting`, `RenderQualityManager` (W5100 Közepes profil), `MakettHouses` (zsalugáteres ablakok, sarokgerendák), `MakettFlora` (organikus gömbölyű fák, profil-skálázott `MultiMesh` fű), `MakettEntities` (kerek gumis, sárga felnis traktor), `MachineActor` (A* mozgás + animált aratási sorkör), 9 fajta 3D növénycsomó, `CameraRig` (4 mód), `PhotoMode`, `SynthEngine` (44,1 kHz, 16 hangcsatorna, 0 GC) + `AudioManager`, 1:1 meleg papír/fa Godot `Theme`, `TitleScreen`, `MinimapControl`, `HudController` (tételes levonás/eladás, `F1`/`F3`/`F5`/`F9`/`H`/`Esc`), `SettingsManager`.
+  - **Godot 4.8 + .NET 11 SDK** éles próba Arch Linuxon (FirePro W5100 Vulkan 1.3.363 és OpenGL 3.3 Compatibility), 0 `ObjectDB` szivárgás.
+- **Dokumentáció (`Docs`, `520db1f` → `4ab277f`+záró commit):**
+  - `GIT_WORKFLOW.md`, `godot/DEV_ENV.md`, `templates/` (3 minta 1:1 átemelve `ExtrSystemDocs`-ból), `PLAN.md` (ELVÁLASZTÓ MÉRFÖLDKŐ 1 a 11. Fázis végén + 12. Fázis 2 párhuzamos alügynök szabály), `naplok/FEJLESZTESI_NAPLO_2026-12-30.md`.
+
 ### Webes `PR` ág és Upstream tükör (`PR` / `makett-latvany`)
+
+- `PR` (`dfbb4b9` → `e23b67d`): PLAN 1.5 webes javítások (`ui.js` listener `dispose()`, `main.js` `webglcontextlost`/`restored`, VRAM `dispose()`, `TextEncoder`/`TextDecoder` `saveCode`/`loadCode`).
+- `makett-latvany` (`dfbb4b9`): 100% szinkronban az `upstream/makett-latvany`-nyal (`pull.ff = only`).
+- Felhasználói döntés: a webes projektet a továbbiakban nem módosítjuk.
 
 ### Validációs, teszt- és kódminőségi összesítő
 
+| Ág / Projekt | Formázás / `check.sh` | Fordítás / Roslyn (`TreatWarningsAsErrors`) | Tesztek (sikeres / összes) | `git diff --check` | Megjegyzés / korlát |
+|---|---|---|---|---|---|
+| `Linux-Windows` (`ThimbleAcres.sln` — 4 projekt) | ok (`scripts/check.sh`) | 0 hiba, 0 figyelmeztetés | 53 / 53 xUnit | ok | Godot 4.8 + .NET 11 SDK, soros futtatás |
+| `PR` (Web JS) | n/a | n/a | SKIP (`npm` nincs PATH-ban) | ok | CI-ban futtatható; webes ág lezárva |
+| `Docs` | — | — | — | ok | Dokumentációs ág |
+| **Összesen** | — | **4 / 4 projekt hibamentes** | **53 / 53 xUnit** | — | Export-build, APK, release, tag nem történt |
+
 ### Napi teljesítmény és készültségi változás
+
+| Terület / fázis / alfázis | Előző zárás | Mai zárás | Mai változás (százalékpont) | Implementáció | Validáció | Állapot / bizonyíték |
+|---|---:|---:|---:|---:|---:|---|
+| 1. Fázis (Környezet, Git, CI, Diagnostics, Architecture) | 0% | 100% | +100 pp | 100% | 100% | `5f71f10`, `e23b67d`, `f0d8724`, `check.sh` |
+| 2. Fázis (`Sim` adatmodell, térkép, parcellák, parancsok) | 0% | 100% | +100 pp | 100% | 100% | `11b5872`, 1000-seed stresszteszt, `DataValidator` |
+| 3. Fázis (`Pathfinder`, `Fleet`, `MarketSim`, `FarmSim`) | 0% | 100% | +100 pp | 100% | 100% | `60864d7`, 5-stratégiás egyensúly-teszt |
+| 4. Fázis (Mentésrendszer, SHA-256, GZip+Base64, `I18n`) | 0% | 100% | +100 pp | 100% | 100% | `cc609a5`, `SaveTests`, `I18nTests` |
+| 5–11. Fázis (3D dioráma, makett, shaderek, kamera, DSP, UI, beállítások) | 0% | 100% (v1.0 prototípus / Mérföldkő 1) | +100 pp | 100% | 100% | `bfebb37`..`0a3b4da`, 53/53 xUnit, élő Godot 4.8 próba |
 
 ### Munkafolyamatok és végleges lezárások
 
+| Munkafolyamat | Mai eredmény | Véglegesen kész? | Hátralék / függőség | Igazolás |
+|---|---|---|---|---|
+| 1–4. Fázis (Tiszta C# `Sim` mag + mentés + `I18n`) | Teljes implementáció és 53/53 zöld xUnit teszt | igen | nincs | `cc609a5`, `1caf28c`, `scripts/check.sh` |
+| 5–11. Fázis (ELVÁLASZTÓ MÉRFÖLDKŐ 1 — `v1.0 ClassicFarm NextGen`) | Játszható natív Godot 4.8 verzió (9 élethű növény, mozgó traktor, szellem-előnézet, DSP hang, HUD) | igen (Mérföldkő 1 elérve) | opcionális további vizuális csiszolás / 12. Fázis jóváhagyás | `7c9df66`..`0a3b4da`, élő OpenGL3/Vulkan futás |
+| 12–15. Fázis (Tanya → Falu → Város + `TAX_ECONOMY_PLAN.md`) | Terv előkészítve 2 párhuzamos alügynökre | nem (még nem indult) | Felhasználói jóváhagyás a Mérföldkő 1 kapun | `Docs` `6f87e41` |
+
 ### Commit-, push- és sorszintű statisztika
+
+**Napi összehasonlítás alapja:** tegnapi záró statisztika nem készült, ezért a százalékos változásoknál `n/a — nincs értelmezhető nevező` szerepel.
+
+| Ág / Munkakönyvtár | Nyitáskori commit | Záráskori commit | Mai commitok | Pushok | Hozzáadott sorok | Törölt sorok | Nettó sorváltozás | Commitváltozás % | Sorváltozás % |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| `Linux-Windows` | `d2ca192` | `0a3b4da` | 28 | 28 | 8865 | 54 | +8811 | n/a — nincs értelmezhető nevező | n/a — nincs értelmezhető nevező |
+| `PR` | `dfbb4b9` | `e23b67d` | 1 | 1 | 35 | 6 | +29 | n/a — nincs értelmezhető nevező | n/a — nincs értelmezhető nevező |
+| `Docs` | `520db1f` | `4ab277f` (+záró) | 24 | 24 | 675 | 1 | +674 | n/a — nincs értelmezhető nevező | n/a — nincs értelmezhető nevező |
+| `makett-latvany` | `dfbb4b9` | `dfbb4b9` | 0 | 0 | 0 | 0 | 0 | n/a — nincs értelmezhető nevező | n/a — nincs értelmezhető nevező |
+| **Összesen** | — | — | **53** | **53** | **9575** | **61** | **+9514** | n/a — nincs értelmezhető nevező | n/a — nincs értelmezhető nevező |
 
 ### Fagyásvédelmi, erőforrás- és munkamenet-megjegyzések
 
+- **Soros végrehajtás:** Minden `dotnet build`, `scripts/check.sh` és Git-művelet sorosan futott.
+- **Megszakított vagy elakadt folyamatok:** Nincs.
+- **Tiltott műveletek:** Export-build, APK, release, publish és tag nem történt.
+- **Környezeti változás:** A rendszeren telepítésre került a `godot-mono` (Godot 4.8) és a `.NET 11.0.101 SDK`; az AMD FirePro W5100 kártyán mind a Vulkan 1.3.363, mind az OpenGL 3.3 Compatibility driver igazoltan működik.
+
 ### Nyitott pontok, platformkapuk és következő végrehajtható lépés
+
+- **Nyitott pontok:** A Godot 4.8 GLES3 kilépéskori belső `CubemapFilterShaderGLES3` figyelmeztetés ártalmatlan; `npm test` lokálisan nem futott (webes ág lezárva).
+- **Platformkapu:** **ELVÁLASZTÓ MÉRFÖLDKŐ 1** elérve — felhasználói jóváhagyás szükséges a **12. Fázis** megkezdéséhez.
+- **Következő végrehajtható lépés:** Jóváhagyás után **12. Fázis (Tanya → Falu, közművek, chunkok)** + **`TAX_ECONOMY_PLAN.md` 1. Fázis** elindítása **2 párhuzamos alügynökkel** (fő ablakos tisztázó kérdésekkel).
 
 ---
 
-**Napzárás dátuma:** nincs rögzítve  
-**Tényleges zárás dátuma:** nincs rögzítve
+**Napzárás dátuma:** 2026-12-30 18:04:58 CET  
+**Tényleges zárás dátuma:** 2026-12-30 18:04:58 CET
