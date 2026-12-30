@@ -17,11 +17,16 @@ public partial class Main : Node3D
 {
     private CompositionRoot? _root;
     private FarmSim? _sim;
+    private SimClock _clock = new();
     private DioramaWorld? _diorama;
     private SkyLighting? _sky;
     private PlotRenderer? _plots;
     private NightLights? _nightLights;
+    private TitleScreen? _titleScreen;
+    private HudController? _hud;
     private Label? _statusLabel;
+    private bool _playing;
+    private double _napAkkumulator;
 
     /// <inheritdoc />
     public override void _Ready()
@@ -79,6 +84,22 @@ public partial class Main : Node3D
         _statusLabel = GetNodeOrNull<Label>("Hud/StatusLabel");
         AddChild(new DebugOverlay { Name = "DebugOverlay" });
 
+        _hud = new HudController { Name = "HudController", Visible = false };
+        _hud.OnSpeedSelected += s => _clock.BeallitSebesseg(s);
+        _hud.OnToolSelected += t => _hud.MutatToast($"Eszköz: {t}");
+        AddChild(_hud);
+
+        _titleScreen = new TitleScreen { Name = "TitleScreen" };
+        _titleScreen.OnStartRequested += _ =>
+        {
+            _playing = true;
+            _titleScreen.Visible = false;
+            _hud.Visible = true;
+            if (_sim is not null) _hud.Frissit(_sim);
+        };
+        AddChild(_titleScreen);
+        _titleScreen.FrissitElonezet(_sim.Map);
+
         UpdateHud();
     }
 
@@ -86,10 +107,33 @@ public partial class Main : Node3D
     public override void _Process(double delta)
     {
         _root?.Tick(delta);
-        if (_sky is not null && _nightLights is not null)
+
+        if (_playing && _sim is not null)
         {
-            Camera3D? cam = GetViewport().GetCamera3D();
-            _nightLights.Frissit(_sky.EjszakaE, cam?.GlobalPosition ?? Vector3.Zero);
+            int lepesek = _clock.Frissit(delta);
+            if (lepesek > 0)
+            {
+                _napAkkumulator += lepesek * SimClock.FixLepes;
+                if (_napAkkumulator >= GameData.NapMasodperc)
+                {
+                    _napAkkumulator -= GameData.NapMasodperc;
+                    _sim.NapLepes();
+                    _plots?.FrissitTablak(_sim.Parcellak);
+                    _hud?.Frissit(_sim);
+                }
+
+                _sky?.Frissit((float)(_napAkkumulator / GameData.NapMasodperc), _sim.Evszak);
+            }
+        }
+
+        Camera3D? cam = GetViewport().GetCamera3D();
+        if (cam is not null)
+        {
+            _diorama?.FrissitLod(cam.GlobalPosition);
+            if (_sky is not null && _nightLights is not null)
+            {
+                _nightLights.Frissit(_sky.EjszakaE, cam.GlobalPosition);
+            }
         }
     }
 
