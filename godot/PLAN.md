@@ -745,7 +745,10 @@ flowchart TD
 
 ---
 
-### 12. Fázis — Tanya → Falu átmenet, közművek (áram, víz) és chunk-bővítés (`City`)
+### 12. Fázis — Tanya → Falu átmenet, közművek (áram, víz), adózási alapok és chunk-bővítés (`City`)
+> [!NOTE]
+> A **12. Fázistól** (a **Falu** szint elérésével — első áram ÉS víz közmű) párhuzamosan élesedik a **[TAX_ECONOMY_PLAN.md](TAX_ECONOMY_PLAN.md)** (Adózási és Gazdasági Modul — `src/City/Economy/`), amelynek beolvasása és bekötése innentől kötelező.
+
 #### 12.1 Elkülönített `City` modul alapjai (`godot/src/City/`)
 - **12.1.1** `CityModule.cs` és `CityState.cs` tiszta leválasztása a `Sim/` névtértől.
 - **12.1.2** Települési szintek: `Tanya` → `Falu` → `Kisváros` → `Város`.
