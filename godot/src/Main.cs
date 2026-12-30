@@ -141,7 +141,10 @@ public partial class Main : Node3D
             _audio?.Effekt("click");
             if (t is "Piac" or "Bank")
             {
-                _hud.MutatOldalPanel(t, $"Kassza: {_sim.Penz} Ft | Hitel: {_sim.Piac.Hitel} Ft | Raktár: {_sim.Piac.FoglaltRaktar:0.#}/{_sim.Piac.RaktarKapacitas}");
+                string raktarLista = _sim.Piac.Keszlet.Count == 0
+                    ? "üres"
+                    : string.Join(", ", _sim.Piac.Keszlet.Select(kv => $"{kv.Value:0.#} {kv.Key}"));
+                _hud.MutatOldalPanel(t, $"Kassza: {_sim.Penz} Ft | Hitel: {_sim.Piac.Hitel} Ft\nRaktár ({_sim.Piac.FoglaltRaktar:0.#}/{_sim.Piac.RaktarKapacitas}): {raktarLista}");
             }
             else
             {
@@ -151,9 +154,16 @@ public partial class Main : Node3D
         };
         _hud.OnSellAllRequested += () =>
         {
+            if (_sim.Piac.Keszlet.Count == 0)
+            {
+                _hud.MutatToast("Üres a raktár — nincs mit eladni.");
+                return;
+            }
+
+            string tetelek = string.Join(", ", _sim.Piac.Keszlet.Select(kv => $"{kv.Value:0.#} {kv.Key}"));
             Money bev = _sim.EladMindent();
             _hud.Frissit(_sim);
-            _hud.MutatToast($"Eladva: {bev} Ft");
+            _hud.MutatToast($"Eladva: {tetelek} (+{bev} Ft)", 4.5);
             _audio?.Effekt("coin");
             _fx?.Indit(FxTipus.Erme, new Vector3(0f, 1.2f, 0f));
         };
@@ -330,19 +340,20 @@ public partial class Main : Node3D
             if (_aktivEszkoz == "Vetés" && tabla.Noveny is null)
             {
                 AruTipus noveny = _kivalasztottMag;
+                Money magKoltseg = (GameData.Novenyek[noveny].VetomagAr * tabla.Terulet).Kerekit(0);
                 KuldTraktor(c, () =>
                 {
                     if (_sim.VetTabla(tabla, noveny))
                     {
                         _plots?.FrissitTablak(_sim.Parcellak);
                         _hud?.Frissit(_sim);
-                        _hud?.MutatToast($"Elvetve: {noveny}!");
+                        _hud?.MutatToast($"Elvetve: {noveny} (-{magKoltseg} Ft vetőmag)", 4.0);
                         _audio?.Effekt("build");
                         _fx?.Indit(FxTipus.Por, fxPoz);
                     }
                     else
                     {
-                        _hud?.MutatToast("Nem vethető (nincs elég pénz vagy tél van).");
+                        _hud?.MutatToast($"Nem vethető ({noveny}: {magKoltseg} Ft szükséges, vagy tél van).");
                     }
                 });
                 return;
