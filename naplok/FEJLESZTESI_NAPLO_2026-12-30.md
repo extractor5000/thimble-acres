@@ -99,6 +99,8 @@
   - `RenderQualityManager.cs`: Alacsony / Közepes (W5100 alapértelmezett) / Magas profil, OpenGL 3.3 fallback detektálás (`GetRenderingDevice() is null`).
   - `PlotRenderer.cs`, `TilePicker.cs`, `NightLights.cs` (max. 12 aktív fényforrás távolság-prioritizálással) és `Main.cs` bekötés.
   - Ellenőrzés: teljes `ThimbleAcres.sln` build (mind a 4 projekt, Godot 4.3 C#) **0 hiba, 0 figyelmeztetés**; `check.sh` **51/51 xUnit teszt sikeres**.
+- **13:09 CET — Godot 4.8 (.NET 10) projekt-frissítés (`Linux/Windows`):**
+  - `project.godot`, `ThimbleAcres.csproj` és Godot 4.8 `.uid` fájlok frissítve (`godot-mono` + `.NET 10 SDK` alatt megnyitva).
 
 ### Webes `PR` ág (`PR` / `makett-latvany`)
 
