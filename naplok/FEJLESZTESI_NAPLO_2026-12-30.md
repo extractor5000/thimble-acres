@@ -86,10 +86,13 @@
   - `SaveManager.cs`: atomi `.tmp` → átnevezés írás és automatikus `.bak` helyreállítás sérült fő mentésnél.
   - `ShareCodeService.cs`: GZip + URL-biztos Base64 megosztási kód, whitespace-toleráns, 1 MB zip-bomb védelemmel.
   - `SaveTests.cs`: **49/49 xUnit teszt sikeres**, 0 hiba, 0 figyelmeztetés.
-- **08:36–08:38 CET — 4. Fázis (4.3–4.4, 4.7, 4.9–4.10) lezárva (`Linux/Windows`):**
+- **08:36–08:38 CET — 4. Fázis (4.3–4.4, 4.7, 4.9–4.10) lezárva (`Linux/Windows` `cc609a5`):**
   - `LocaleEngine.cs`: dinamikus HU/EN nyelvváltás (`OnLanguageChanged`), `TextFormatter` (pénznem `Ft`/`€`/`$`, többes szám, dátum), `[MISSING:key]` fejlesztői jelölés.
   - `I18nTests.cs`: 100%-os HU/EN kulcs- és helykitöltő-paritás teszt.
   - Ellenőrzés: `Linux-Windows/scripts/check.sh` — **51/51 xUnit teszt sikeres**, 0 hiba, 0 figyelmeztetés.
+- **08:48 CET — `PLAN.md` elválasztó mérföldkövek hozzáadva (`Docs`):**
+  - **Elválasztó mérföldkő 1** (10. Fázis után): Natívan kipróbálható játszható verzió (Playable Native Alpha).
+  - **Elválasztó mérföldkő 2** (11. Fázis után, 12. Fázis előtt): 1:1 Web–Natív Paritás Kapu (`v1.0 ClassicFarm NextGen` — Tanya → Város előtt).
 
 ### Webes `PR` ág (`PR` / `makett-latvany`)
 
