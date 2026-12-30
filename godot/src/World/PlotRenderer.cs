@@ -227,6 +227,40 @@ public partial class PlotRenderer : Node3D
             MakettCraft.HozzaadDoboz(st, new Vector3(0.09f, 0.24f, 0.08f), new Vector3(0.055f, 0.10f, 0.055f), piros);
             MakettCraft.HozzaadDoboz(st, new Vector3(-0.08f, 0.20f, -0.07f), new Vector3(0.055f, 0.10f, 0.055f), piros);
         }
+        else if (fajta == AruTipus.Krumpli)
+        {
+            // Krumpli: bakhátas földhalom + dús sötétzöld lombozat + apró fehér virágok
+            MakettCraft.HozzaadDoboz(st, new Vector3(0, 0.05f, 0), new Vector3(0.26f, 0.10f, 0.22f), new Color(0.30f, 0.20f, 0.11f));
+            MakettCraft.HozzaadDoboz(st, new Vector3(0, 0.20f, 0), new Vector3(0.24f, 0.22f, 0.24f), new Color(0.18f, 0.44f, 0.14f));
+            MakettCraft.HozzaadDoboz(st, new Vector3(0.06f, 0.32f, 0.05f), new Vector3(0.04f, 0.04f, 0.04f), new Color(0.96f, 0.96f, 0.92f));
+            MakettCraft.HozzaadDoboz(st, new Vector3(-0.06f, 0.31f, -0.04f), new Vector3(0.04f, 0.04f, 0.04f), new Color(0.96f, 0.96f, 0.92f));
+        }
+        else if (fajta == AruTipus.Tok)
+        {
+            // Tök: kúszó zöld indák + kerek narancssárga tök + kis szár
+            MakettCraft.HozzaadDoboz(st, new Vector3(0, 0.04f, 0), new Vector3(0.28f, 0.06f, 0.28f), new Color(0.20f, 0.46f, 0.14f));
+            MakettCraft.HozzaadDoboz(st, new Vector3(0.02f, 0.14f, 0.02f), new Vector3(0.18f, 0.16f, 0.18f), new Color(0.92f, 0.46f, 0.10f));
+            MakettCraft.HozzaadDoboz(st, new Vector3(0.02f, 0.24f, 0.02f), new Vector3(0.035f, 0.06f, 0.035f), new Color(0.24f, 0.38f, 0.12f));
+        }
+        else if (fajta == AruTipus.Levendula)
+        {
+            // Levendula: ezüstös-zöld bokor + magas lila virágfüzérek
+            MakettCraft.HozzaadDoboz(st, new Vector3(0, 0.14f, 0), new Vector3(0.22f, 0.22f, 0.22f), new Color(0.32f, 0.48f, 0.36f));
+            Color lila = new(0.54f, 0.34f, 0.80f);
+            ReadOnlySpan<(float X, float Z)> fuzer = [(-0.06f, -0.05f), (0.06f, -0.04f), (0f, 0.01f), (-0.05f, 0.06f), (0.06f, 0.05f)];
+            foreach ((float x, float z) in fuzer)
+            {
+                MakettCraft.HozzaadDoboz(st, new Vector3(x, 0.34f, z), new Vector3(0.035f, 0.22f, 0.035f), lila);
+            }
+        }
+        else if (fajta == AruTipus.Lucerna)
+        {
+            // Lucerna: dús haragoszöld here-csomó apró liláskék virágokkal
+            Color zold = new(0.22f, 0.56f, 0.20f);
+            MakettCraft.HozzaadDoboz(st, new Vector3(0, 0.16f, 0), new Vector3(0.26f, 0.28f, 0.26f), zold);
+            MakettCraft.HozzaadDoboz(st, new Vector3(0.07f, 0.32f, 0.04f), new Vector3(0.045f, 0.05f, 0.045f), new Color(0.62f, 0.48f, 0.86f));
+            MakettCraft.HozzaadDoboz(st, new Vector3(-0.07f, 0.31f, -0.05f), new Vector3(0.045f, 0.05f, 0.045f), new Color(0.62f, 0.48f, 0.86f));
+        }
         else
         {
             // Búza (alapértelmezett): dús, 5 szálas csomó zöldes-aranyszínű szárral és telt arany kalásszal

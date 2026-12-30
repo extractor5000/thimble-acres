@@ -90,15 +90,20 @@ public partial class HudController : CanvasLayer
 
         alsoBox.AddChild(new VSeparator());
 
-        AruTipus[] magok = [AruTipus.Buza, AruTipus.Kukorica, AruTipus.Zab, AruTipus.Napraforgo, AruTipus.Paprika];
+        AruTipus[] magok =
+        [
+            AruTipus.Buza, AruTipus.Kukorica, AruTipus.Zab, AruTipus.Napraforgo,
+            AruTipus.Krumpli, AruTipus.Tok, AruTipus.Paprika, AruTipus.Levendula, AruTipus.Lucerna
+        ];
         int magIdx = 0;
-        _magGomb = new Button { Text = "Mag: Búza" };
+        _magGomb = new Button { Text = "Mag: Búza (350 Ft)" };
         _magGomb.Pressed += () =>
         {
             magIdx = (magIdx + 1) % magok.Length;
             AruTipus kovetkezo = magok[magIdx];
             string nev = LocaleEngine.Szoveg($"crop.{kovetkezo.ToString().ToLowerInvariant()}");
-            _magGomb.Text = $"Mag: {nev}";
+            Money ar = GameData.Novenyek[kovetkezo].VetomagAr;
+            _magGomb.Text = $"Mag: {nev} ({ar} Ft)";
             OnSeedSelected?.Invoke(kovetkezo);
         };
         alsoBox.AddChild(_magGomb);
