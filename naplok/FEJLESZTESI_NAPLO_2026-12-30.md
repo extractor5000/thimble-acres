@@ -113,6 +113,10 @@
   - `TitleScreen.cs`: HU/EN nyelvváltó, Folytatás / Új játék (`ClassicFarm` / `CityStrategy`), Minimap előnézet.
   - `HudController.cs`: bal felső pénz/dátum tábla, alsó sebesség (`||`, `1x`, `2x`, `4x`) és eszköztár, toast-értesítés; `Main.cs`-ben bekötve a `SimClock` + `FarmSim` + `SkyLighting` + `DioramaWorld` ciklus.
   - Ellenőrzés: teljes `ThimbleAcres.sln` build **0 hiba, 0 figyelmeztetés**; `check.sh` **51/51 xUnit teszt sikeres**.
+- **13:16–13:17 CET — 7. Fázis (7.1–7.10) shaderek és FX lezárva (`Linux/Windows`):**
+  - `water.gdshader`, `foliage.gdshader`, `dither_lod.gdshader`: 100% Mobile Vulkan + OpenGL 3.3 + Android kompatibilis shaderek (hullámzás/jég, szél/hó, 4×4 Bayer dither LOD).
+  - `WeatherFx.cs` (kamera-követő eső/hó doboz profil-skálázott költségvetéssel) és `FxSystem.cs` (előre allokált `por`/`erme`/`sziv`/`korom`/`pelyva` pool).
+  - Ellenőrzés: teljes `ThimbleAcres.sln` build **0 hiba, 0 figyelmeztetés**; `check.sh` **51/51 xUnit teszt sikeres**.
 
 ### Webes `PR` ág (`PR` / `makett-latvany`)
 
