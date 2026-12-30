@@ -7,7 +7,7 @@ namespace ThimbleAcres.World.Makett;
 /// i3-4170 CPU-kíméléshez (PLAN 6.8).
 /// Határok: Közeli &lt; 14 m, Közepes 14–28 m, Távoli &gt; 28 m, ±2.0 m holtsáv.
 /// </summary>
-public partial class LodController : Node
+public sealed class LodController
 {
     /// <summary>Közeli → Közepes alapküszöb (méter).</summary>
     public const float KozeliHatar = 14.0f;

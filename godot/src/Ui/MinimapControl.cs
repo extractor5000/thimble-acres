@@ -43,4 +43,12 @@ public partial class MinimapControl : TextureRect
         _textura = ImageTexture.CreateFromImage(img);
         Texture = _textura;
     }
+
+    /// <inheritdoc />
+    public override void _ExitTree()
+    {
+        Texture = null;
+        _textura?.Dispose();
+        _textura = null;
+    }
 }
