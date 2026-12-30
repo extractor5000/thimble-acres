@@ -125,6 +125,12 @@
   - `SynthEngine.cs`: 44 100 Hz, 0.1 s buffer, előre allokált 16 hangcsatornás DSP motor (0 GC allokáció), szinusz/háromszög/négyszög/zaj oszcillátorok, ADSR, lágy `tanh` limiter, NaN védelem.
   - `AudioManager.cs`: procedurális effektek (`click`, `coin`, `build`, `goal`) és évszakos pentaton zene (háttérben is teljes hangerőn); bekötve `Main.cs`-be.
   - Ellenőrzés: teljes `ThimbleAcres.sln` build **0 hiba, 0 figyelmeztetés**; `check.sh` **51/51 xUnit teszt sikeres**.
+- **13:21–13:24 CET — 11. Fázis (11.1–11.10) lezárva — ELVÁLASZTÓ MÉRFÖLDKŐ 1 ELÉRVE (`Linux/Windows`):**
+  - `SettingsManager.cs`: `user://settings.cfg` (`ConfigFile`) perzisztencia (grafikai profil, VSync, FPS korlát, hangerő, nyelv, visszaállítás).
+  - `Main.cs`: `F5` gyorsmentés (`quicksave`) és `F9` gyorsbetöltés bekötve `SaveManager`-rel és hang/toast visszajelzéssel.
+  - `ClassicStabilityTests.cs`: 10 játékéves (480 napos) headless stabilitási teszt + 10 év utáni mentés/visszatöltés ellenőrzés.
+  - Ellenőrzés: teljes `ThimbleAcres.sln` build **0 hiba, 0 figyelmeztetés**; `check.sh` **52/52 xUnit teszt sikeres**.
+  - **KÖTELEZŐ MEGÁLLÁS:** Megérkeztünk az **ELVÁLASZTÓ MÉRFÖLDKŐ 1 (`v1.0 ClassicFarm NextGen`)** kapuhoz. Tovább (12. Fázis + `TAX_ECONOMY_PLAN.md` 2 párhuzamos alügynökkel) csak kifejezett jóváhagyás után lépünk.
 
 ### Webes `PR` ág (`PR` / `makett-latvany`)
 
