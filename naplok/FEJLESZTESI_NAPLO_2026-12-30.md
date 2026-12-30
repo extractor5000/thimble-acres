@@ -1,0 +1,102 @@
+# Fejlesztési napló
+
+**Dátum:** 2026-12-30  
+**Kezdés:** 2026-12-30 08:24:27 CET  
+**Tényleges kezdés időpontja:** 2026-12-30 08:05:18 CET  
+**Napzárás dátuma:** nincs rögzítve  
+**Tényleges zárás dátuma:** nincs rögzítve  
+**Lezárás:** folyamatban  
+**Projekt:** Thimble Acres · Tenyérnyi Tanya (NextGen Godot 4 C# `Linux/Windows` + Webes `PR` ág)
+
+---
+
+## Mai végrehajtási keret
+
+- Elsődleges fázis: **1. Fázis (Környezet/CI)** → **2. Fázis (`Sim` adatmodell és térkép)** → **3. Fázis (Géppark, útvonaltervezés és napi/évszakos szimuláció)**.
+- Kiemelt alfázis: **3.1 Géppark és útvonaltervezés (`Fleet.cs`)** (az 1. és 2. Fázis ma már lezárult).
+- A munkát minden 2.1.1-től felfelé eső alfázisnál tisztázó kérdésekkel indítjuk, és minden alfázis után commitolunk és pusholunk a megfelelő branchbe (`Docs`, `Linux/Windows`, `PR`).
+- Több munkakönyvtár/branch (`Docs`, `Linux-Windows`, `PR`, `makett-latvany`) kezelhető egy munkamenetben, de minden parancs, módosítás, validáció és teszt kötelezően sorosan fut.
+- A napló hatóköre a **NextGen Godot 4 C# (`Linux-Windows`)** ág (`Sim`, `City`, `World`, `Audio`, `Ui`, `I18n`, `Tests`), valamint a **Webes `PR`** ág (`PR/` / `makett-latvany`).
+- Export-build, release és tag: tiltott.
+
+---
+
+## Kezdő állapot
+
+- A felmérés alapja a nyitáskori ágak állapota:
+  - `Docs`: `520db1f` ([PLAN.md](../godot/PLAN.md), [TAX_ECONOMY_PLAN.md](../godot/TAX_ECONOMY_PLAN.md), [PORTING.md](../godot/PORTING.md))
+  - `Linux/Windows`: `d2ca192`
+  - `PR`: `dfbb4b9`
+  - `makett-latvany`: `dfbb4b9` (100% szinkronban az `upstream/makett-latvany`-nyal)
+- **Kész és ellenőrzött (nyitáskor):** Alap Godot 4.3+ `.NET 8` projektváz (`Main.cs`, `GameState.cs`, `CityModule.cs`, `Locale.cs`), 15×10×5-ös tervdokumentumok a `Docs` ágon.
+- **Részleges és nyitott (nyitáskor):** 1. Fázis (CI, Roslyn analizátorok, xUnit tesztek, Diagnostics/Architecture, PR webes javítások) és a teljes 2–15. Fázis.
+- **Készültség (nyitáskor):** 1. Fázis: 0% (implementáció: 0%, validáció: 0%); 2. Fázis: 0% (implementáció: 0%, validáció: 0%).
+- **Webes `PR` ág külön:** `dfbb4b9` (tiszta `makett-latvany` alap); lokális `npm` nincs a `PATH`-ban (CI-ban futtatható).
+
+---
+
+## Összegzés a tegnapi napról
+
+- **Utolsó munkanap:** 2026-12-29 (korábbi fejlesztési napló nem készült; utolsó `Docs` commit: `520db1f` — 2026-12-29 18:26:11 CET).
+- **Elkészült:** `PLAN.md` és `TAX_ECONOMY_PLAN.md` kibővítése 15×10×5 részletességű tervre.
+- **Ellenőrzés és statisztika:** Korábbi napzárási statisztika nincs rögzítve (`n/a — nincs értelmezhető nevező`).
+- **Webes `PR` ág:** Nem volt változás.
+- **Áthozott tennivaló:** 1. Fázis (környezet, Git-szabályok, CI, xUnit, PR 1.5 javítások) megvalósítása.
+
+---
+
+## Munkanapló
+
+### NextGen Godot 4 C# (`Linux-Windows` és `Docs`)
+
+- **08:05–08:12 CET — 1. Fázis (1.1–1.10) teljesítve (`5f71f10`, `f0d8724`):**
+  - Git-szabályok (`pull.ff = only` a `makett-latvany`-on, `pull.rebase = true` a `PR`-en), [GIT_WORKFLOW.md](../GIT_WORKFLOW.md), [DEV_ENV.md](../godot/DEV_ENV.md), `Linux-Windows/.gitignore`.
+  - Külön pure `.NET 8` projektek (`ThimbleAcres.Sim.csproj`, `ThimbleAcres.City.csproj`) `Nullable`, `TreatWarningsAsErrors`, `AnalysisLevel=latest-recommended` és `GenerateDocumentationFile` beállításokkal; `ThimbleAcres.csproj` és `ThimbleAcres.sln` frissítve.
+  - IDE/HDD konfiguráció (`.editorconfig`, `.vscode/tasks.json`, `launch.json`, `settings.json`), `DevSandbox.tscn`, `DebugOverlay.cs` (`F3`).
+  - `Diagnostics` (`GameLogger.cs`, `LaunchOptions.cs`, `ReplayLog.cs`) és `Architecture` (`Abstractions.cs`, `CompositionRoot.cs`), bekötve `Main.cs`-be.
+  - GitHub Actions CI (`.github/workflows/ci.yml`), `scripts/check.sh` és `ThimbleAcres.Tests.csproj` (`SmokeTests.cs` — 6/6 xUnit teszt, beleértve a `Sim` Godot/City-függetlenségi reflection tesztet).
+- **08:12–08:23 CET — 2. Fázis (2.1–2.7) teljesítve (`5f71f10`):**
+  - `2.1`: `Money.cs` (`decimal`), `GameData.cs` (1:1 `reference/js/data.js` paritás, magyar C# azonosítók), `GameDataTests.cs`.
+  - `2.2`: `FarmMap.cs` (1:1 `reference/js/map.js` paritás, `CsempePoz`/`VilagPoz`, 5 tájtípus, patak, tó, híd), `FarmMapTests.cs`.
+  - `2.3`: `PlotSystem.cs` (`TablaId`, `Szantofold`, öntözés, vetésváltás, fagykár, évelők, `MakettDarab`), `PlotSystemTests.cs`.
+  - `2.4`: `EventsSim.cs` (szomszédok, vásár, róka-támadás explicit `IdoLassitasKert` jelzéssel, vihar/jégeső 75%-os biztosítási védelemmel, 7 fejezetes célok), `EventsSimTests.cs`.
+  - `2.5–2.6`: `SpatialGrid.cs` (`EpuletId`, `GepId`, O(1) index, 8-irányú szomszédság, allokációmentes `Span<CsempePoz>`, `FlushDirty`), `SpatialGridTests.cs`.
+  - `2.7`: `SimCommands.cs` (`ISimCommand`, `IVisszavonhatoParancs`, `ParancsHiba`, `UtEpitesParancs`, `ParancsVegrehajto` replay + undo), `SimCommandsTests.cs`.
+- **08:22–08:24 CET — 2. Fázis (2.8–2.10) lezárva (`11b5872`):**
+  - `DataValidator.cs`, `DataValidatorTests.cs`, `MapEdgeCasesTests.cs` (1000 véletlen seed stresszteszt).
+  - Ellenőrzés: `Linux-Windows/scripts/check.sh` — **36/36 xUnit teszt sikeres**, 0 hiba, 0 figyelmeztetés.
+- **08:22–08:23 CET — Sablonok átemelése (`Docs` `f0d8724`):**
+  - `ExtrSystemDocs/templates/` 1:1 átemelése `Docs/templates/` alá (`FEJLESZTESI_NAPLO_MINTA.md`, `NAPINDITO_NAPZARO_PROMPT_MINTA.md`, `GOAL_PROMPT_MINTA.md`).
+
+### Webes `PR` ág (`PR` / `makett-latvany`)
+
+- **08:08–08:23 CET — PLAN 1.5 webes javítások (`e23b67d`):**
+  - `PR/js/ui.js`: globális `pointerup`/`pointercancel` listener szivárgás javítása (`dispose()`).
+  - `PR/js/main.js`: `webglcontextlost`/`webglcontextrestored` kezelés, `build()` VRAM `dispose()` takarítás, modern `TextEncoder`/`TextDecoder` alapú `saveCode()`/`loadCode()`.
+  - `makett-latvany`: `upstream/makett-latvany`-nyal ellenőrizve (`dfbb4b9`, naprakész).
+  - Korlát: lokális `npm` nincs a `PATH`-ban, így a `npm test` CI-ra marad.
+
+---
+
+## Napi összefoglaló
+
+### Mai eredmények területenként és áganként
+
+### Webes `PR` ág és Upstream tükör (`PR` / `makett-latvany`)
+
+### Validációs, teszt- és kódminőségi összesítő
+
+### Napi teljesítmény és készültségi változás
+
+### Munkafolyamatok és végleges lezárások
+
+### Commit-, push- és sorszintű statisztika
+
+### Fagyásvédelmi, erőforrás- és munkamenet-megjegyzések
+
+### Nyitott pontok, platformkapuk és következő végrehajtható lépés
+
+---
+
+**Napzárás dátuma:** nincs rögzítve  
+**Tényleges zárás dátuma:** nincs rögzítve
