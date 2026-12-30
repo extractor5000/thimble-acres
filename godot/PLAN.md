@@ -747,7 +747,7 @@ flowchart TD
 
 ### 12. Fázis — Tanya → Falu átmenet, közművek (áram, víz), adózási alapok és chunk-bővítés (`City`)
 > [!NOTE]
-> A **12. Fázistól** (a **Falu** szint elérésével — első áram ÉS víz közmű) párhuzamosan élesedik a **[TAX_ECONOMY_PLAN.md](TAX_ECONOMY_PLAN.md)** (Adózási és Gazdasági Modul — `src/City/Economy/`), amelynek beolvasása és bekötése innentől kötelező. Innentől **2 párhuzamos alügynök** dolgozik együtt: az egyik alügynök a **`PLAN.md`** (12–15. Fázis), a másik alügynök a **`TAX_ECONOMY_PLAN.md`** (1–15. Fázis) feladatait hajtja végre.
+> A **12. Fázistól** (a **Falu** szint elérésével — első áram ÉS víz közmű) párhuzamosan élesedik a **[TAX_ECONOMY_PLAN.md](TAX_ECONOMY_PLAN.md)** (Adózási és Gazdasági Modul — `src/City/Economy/`), amelynek beolvasása és bekötése innentől kötelező. Innentől **2 párhuzamos alügynök** dolgozik együtt: az egyik alügynök a **`PLAN.md`** (12–15. Fázis), a másik alügynök a **`TAX_ECONOMY_PLAN.md`** (1–15. Fázis) feladatait hajtja végre. Mindkét alügynök tisztázó kérdéseit a **fő ablakban** (a koordinátoron keresztül) tesszük fel a felhasználónak, majd a válaszokat továbbítjuk az alügynököknek.
 
 #### 12.1 Elkülönített `City` modul alapjai (`godot/src/City/`)
 - **12.1.1** `CityModule.cs` és `CityState.cs` tiszta leválasztása a `Sim/` névtértől.
