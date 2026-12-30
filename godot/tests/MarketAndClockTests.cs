@@ -29,15 +29,15 @@ public sealed class MarketAndClockTests
     {
         var piac = new MarketSim(arSzorzo: 1.0, raktarKapacitas: 1000);
         Money alap = piac.AktualisAr(AruTipus.Buza);
-        Assert.Equal(new Money(420), alap);
+        Assert.Equal(new Money(370), alap);
 
         // 480 egység (= depth) eladása után az ár feleződik
         Assert.Equal(480.0, piac.Betarol(AruTipus.Buza, 480.0));
         Money bevetel = piac.Elad(AruTipus.Buza, 480.0);
-        Assert.Equal(new Money(420 * 480), bevetel);
+        Assert.Equal(new Money(370 * 480), bevetel);
 
         Money telitettAr = piac.AktualisAr(AruTipus.Buza);
-        Assert.Equal(new Money(210), telitettAr);
+        Assert.Equal(new Money(185), telitettAr);
 
         // Napi zárás után regenerálódik
         piac.NapiZaras();

@@ -291,18 +291,18 @@ public static class GameData
     /// <summary>Szomszéd barátság-szintje, ahonnan segít.</summary>
     public const int BaratSzint = 3;
 
-    /// <summary>Növények adattáblája (2.1.1).</summary>
+    /// <summary>Növények adattáblája — 2026-os magyar AKI PÁIR és nagybani piaci árarányokra hangolva (2.1.1).</summary>
     public static readonly IReadOnlyDictionary<AruTipus, NovenyAdat> Novenyek = new Dictionary<AruTipus, NovenyAdat>
     {
-        [AruTipus.Buza] = new(AruTipus.Buza, 350, 12, 4, 420, 0.75, [Evszak.Tavasz, Evszak.Osz], [1, 1, 0.8, 0.2], "gabona", 9, 480, "#e0b13c", Fagyturo: true),
-        [AruTipus.Kukorica] = new(AruTipus.Kukorica, 480, 13, 5, 430, 1.05, [Evszak.Tavasz, Evszak.Nyar], [1, 1.05, 0.7, 0], "gabona", 14, 560, "#f2c22e"),
-        [AruTipus.Napraforgo] = new(AruTipus.Napraforgo, 420, 12, 3, 760, 0.85, [Evszak.Tavasz, Evszak.Nyar], [1, 1.1, 0.6, 0], "olaj", 13, 300, "#f6a81c", MehBeporzas: true),
-        [AruTipus.Krumpli] = new(AruTipus.Krumpli, 520, 9, 6, 340, 1.0, [Evszak.Tavasz, Evszak.Nyar, Evszak.Osz], [1, 0.9, 0.95, 0], "gumo", 10, 560, "#b98a55"),
-        [AruTipus.Tok] = new(AruTipus.Tok, 450, 13, 4, 540, 1.0, [Evszak.Tavasz, Evszak.Nyar], [0.9, 1, 1, 0], "kabak", 11, 380, "#ee7a22", MehBeporzas: true),
-        [AruTipus.Paprika] = new(AruTipus.Paprika, 900, 12, 5, 690, 1.5, [Evszak.Tavasz, Evszak.Nyar], [0.85, 1.15, 0.5, 0], "zoldseg", 14, 260, "#d8281e", MehBeporzas: true),
-        [AruTipus.Levendula] = new(AruTipus.Levendula, 1600, 13, 2, 1080, 0.5, [Evszak.Tavasz, Evszak.Osz], [1, 1, 0.5, 0], "evelo", 7, 170, "#8a63c9", Fagyturo: true, MehBeporzas: true, Ujrasarjas: 0.12, VagasokSzama: 5),
-        [AruTipus.Lucerna] = new(AruTipus.Lucerna, 300, 9, 3, 270, 0.7, [Evszak.Tavasz, Evszak.Nyar, Evszak.Osz], [1, 1, 0.8, 0.1], "here", -16, 420, "#5aa05a", Fagyturo: true, MehBeporzas: true, Ujrasarjas: 0.2, VagasokSzama: 4),
-        [AruTipus.Zab] = new(AruTipus.Zab, 320, 10, 4, 380, 0.7, [Evszak.Tavasz, Evszak.Nyar, Evszak.Osz], [1, 1, 0.85, 0.1], "gabona", 8, 450, "#d8c47a", Fagyturo: true),
+        [AruTipus.Buza] = new(AruTipus.Buza, 260, 12, 4, 370, 0.75, [Evszak.Tavasz, Evszak.Osz], [1, 1, 0.8, 0.2], "gabona", 9, 480, "#e0b13c", Fagyturo: true),
+        [AruTipus.Kukorica] = new(AruTipus.Kukorica, 320, 13, 5, 400, 1.05, [Evszak.Tavasz, Evszak.Nyar], [1, 1.05, 0.7, 0], "gabona", 14, 560, "#f2c22e"),
+        [AruTipus.Napraforgo] = new(AruTipus.Napraforgo, 520, 12, 3, 1020, 0.85, [Evszak.Tavasz, Evszak.Nyar], [1, 1.1, 0.6, 0], "olaj", 13, 300, "#f6a81c", MehBeporzas: true),
+        [AruTipus.Krumpli] = new(AruTipus.Krumpli, 480, 9, 6, 460, 1.0, [Evszak.Tavasz, Evszak.Nyar, Evszak.Osz], [1, 0.9, 0.95, 0], "gumo", 10, 560, "#b98a55"),
+        [AruTipus.Tok] = new(AruTipus.Tok, 380, 13, 4, 550, 1.0, [Evszak.Tavasz, Evszak.Nyar], [0.9, 1, 1, 0], "kabak", 11, 380, "#ee7a22", MehBeporzas: true),
+        [AruTipus.Paprika] = new(AruTipus.Paprika, 850, 12, 5, 750, 1.5, [Evszak.Tavasz, Evszak.Nyar], [0.85, 1.15, 0.5, 0], "zoldseg", 14, 260, "#d8281e", MehBeporzas: true),
+        [AruTipus.Levendula] = new(AruTipus.Levendula, 1500, 13, 2, 1450, 0.5, [Evszak.Tavasz, Evszak.Osz], [1, 1, 0.5, 0], "evelo", 7, 170, "#8a63c9", Fagyturo: true, MehBeporzas: true, Ujrasarjas: 0.12, VagasokSzama: 5),
+        [AruTipus.Lucerna] = new(AruTipus.Lucerna, 290, 9, 3, 280, 0.7, [Evszak.Tavasz, Evszak.Nyar, Evszak.Osz], [1, 1, 0.8, 0.1], "here", -16, 420, "#5aa05a", Fagyturo: true, MehBeporzas: true, Ujrasarjas: 0.2, VagasokSzama: 4),
+        [AruTipus.Zab] = new(AruTipus.Zab, 240, 10, 4, 350, 0.7, [Evszak.Tavasz, Evszak.Nyar, Evszak.Osz], [1, 1, 0.85, 0.1], "gabona", 8, 450, "#d8c47a", Fagyturo: true),
     };
 
     /// <summary>Állati termékek adattáblája (2.1.2).</summary>

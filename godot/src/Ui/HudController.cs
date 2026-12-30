@@ -96,7 +96,7 @@ public partial class HudController : CanvasLayer
             AruTipus.Krumpli, AruTipus.Tok, AruTipus.Paprika, AruTipus.Levendula, AruTipus.Lucerna
         ];
         int magIdx = 0;
-        _magGomb = new Button { Text = "Mag: Búza (350 Ft)" };
+        _magGomb = new Button { Text = "Mag: Búza (260 Ft)" };
         _magGomb.Pressed += () =>
         {
             magIdx = (magIdx + 1) % magok.Length;

@@ -22,10 +22,10 @@ public sealed class GameDataTests
         Assert.Equal(9, GameData.Novenyek.Count);
 
         NovenyAdat buza = GameData.Novenyek[AruTipus.Buza];
-        Assert.Equal(new Money(350), buza.VetomagAr);
+        Assert.Equal(new Money(260), buza.VetomagAr);
         Assert.Equal(12, buza.Napok);
         Assert.Equal(4, buza.Hozam);
-        Assert.Equal(new Money(420), buza.AlapAr);
+        Assert.Equal(new Money(370), buza.AlapAr);
         Assert.True(buza.Fagyturo);
 
         NovenyAdat lucerna = GameData.Novenyek[AruTipus.Lucerna];
