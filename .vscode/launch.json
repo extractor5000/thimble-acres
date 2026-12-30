@@ -2,10 +2,24 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Godot 4 C# (Linux OpenGL3)",
+      "name": "Godot 4 C# (Arch Linux — Mobile Vulkan)",
       "type": "coreclr",
       "request": "launch",
-      "preLaunchTask": "godot-build",
+      "preLaunchTask": "dotnet-build",
+      "program": "godot-mono",
+      "args": [
+        "--path",
+        "${workspaceFolder}/godot"
+      ],
+      "cwd": "${workspaceFolder}/godot",
+      "console": "internalConsole",
+      "stopAtEntry": false
+    },
+    {
+      "name": "Godot 4 C# (Arch Linux — OpenGL 3.3 Fallback)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "dotnet-build",
       "program": "godot-mono",
       "args": [
         "--rendering-driver",
@@ -21,11 +35,9 @@
       "name": "Godot 4 C# (Windows)",
       "type": "coreclr",
       "request": "launch",
-      "preLaunchTask": "godot-build",
+      "preLaunchTask": "dotnet-build",
       "program": "Godot_v4_mono_win64.exe",
       "args": [
-        "--rendering-driver",
-        "opengl3",
         "--path",
         "${workspaceFolder}/godot"
       ],

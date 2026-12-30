@@ -6,5 +6,17 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <LangVersion>latest</LangVersion>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="src/Sim/**/*.cs" />
+    <Compile Remove="src/City/**/*.cs" />
+    <Compile Remove="tests/**/*.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="src/Sim/ThimbleAcres.Sim.csproj" />
+    <ProjectReference Include="src/City/ThimbleAcres.City.csproj" />
+  </ItemGroup>
 </Project>

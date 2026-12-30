@@ -1,0 +1,15 @@
+{
+  "files.watcherExclude": {
+    "**/.godot/**": true,
+    "**/bin/**": true,
+    "**/obj/**": true,
+    "**/reference/node_modules/**": true
+  },
+  "search.exclude": {
+    "**/.godot": true,
+    "**/bin": true,
+    "**/obj": true
+  },
+  "dotnet.backgroundAnalysis.analyzerDiagnosticsScope": "openFiles",
+  "omnisharp.enableRoslynAnalyzers": true
+}

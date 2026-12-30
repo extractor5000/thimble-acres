@@ -1,25 +1,29 @@
-# Godot 4+
+# Godot 4+ specific ignores
 .godot/
-godot/.godot/
-*.translation
-export_presets.cfg
+.mono/
+data_*/
+mono_crash.*.json
 
-# .NET / C#
+# .NET / C# build outputs
 bin/
 obj/
 *.user
 *.suo
 *.cache
-.vs/
+TestResults/
+coverage/
 
-# Builds / exports
+# Exported builds
+export/
 builds/
 dist/
 
-# OS files
+# Node (reference/)
+reference/node_modules/
+
+# OS / Editor
 .DS_Store
 Thumbs.db
-Desktop.ini
-
-# Node / reference
-node_modules/
+*.swp
+*.swo
+*~

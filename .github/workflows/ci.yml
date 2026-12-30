@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [ "Linux/Windows", "main", "PR", "pr/*" ]
+  pull_request:
+
+jobs:
+  dotnet-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - name: Build & Test Sim/City
+        run: |
+          dotnet test godot/tests/ThimbleAcres.Tests.csproj -c Release --collect:"XPlat Code Coverage" --nologo
+      - name: License & Trademark Check
+        run: |
+          grep -q "hariel1985" LICENSE
+          ! grep -rni "simcity" godot/src/
+
+  reference-web-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run Reference Node Tests
+        run: |
+          if [ -d reference ]; then
+            npm --prefix reference test
+          else
+            npm test
+          fi

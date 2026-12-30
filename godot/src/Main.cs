@@ -1,6 +1,9 @@
+using System.Runtime.InteropServices;
 using Godot;
 using ThimbleAcres.I18n;
-using ThimbleAcres.Sim;
+using ThimbleAcres.Sim.Architecture;
+using ThimbleAcres.Sim.Diagnostics;
+using ThimbleAcres.Ui;
 
 namespace ThimbleAcres;
 
@@ -10,19 +13,59 @@ namespace ThimbleAcres;
 /// </summary>
 public partial class Main : Node3D
 {
-    private readonly GameState _state = new();
+    private CompositionRoot? _root;
     private Label? _statusLabel;
 
+    /// <inheritdoc />
     public override void _Ready()
     {
+        LaunchOptions options = LaunchOptions.Parse(OS.GetCmdlineUserArgs());
+        string logPath = ProjectSettings.GlobalizePath("user://logs/thimble_acres.log");
+        var logger = new GameLogger(options.LogLevel, logPath);
+
+        AppDomain.CurrentDomain.UnhandledException += (_, e) =>
+        {
+            string msg = e.ExceptionObject?.ToString() ?? "Unknown unhandled exception";
+            ((IGameLogger)logger).LogError("Crash", msg);
+            try
+            {
+                string crashPath = ProjectSettings.GlobalizePath($"user://logs/crash_{DateTime.UtcNow:yyyyMMdd_HHmmss}.txt");
+                File.WriteAllText(crashPath, msg);
+            }
+            catch
+            {
+                // Best-effort crash dump.
+            }
+        };
+
+        _root = new CompositionRoot(
+            mode: options.Mode,
+            seed: options.Seed ?? 1337,
+            logger: logger);
+        _root.Initialize();
+
+        ((IGameLogger)logger).LogInfo(
+            "System",
+            $"OS={OS.GetName()} | GPU={RenderingServer.GetVideoAdapterName()} | " +
+            $"Driver={OS.GetVideoAdapterDriverInfo()} | .NET={RuntimeInformation.FrameworkDescription}");
+
         _statusLabel = GetNodeOrNull<Label>("Hud/StatusLabel");
+        AddChild(new DebugOverlay { Name = "DebugOverlay" });
+
         BuildPlaceholderPlinth();
         UpdateHud();
     }
 
+    /// <inheritdoc />
     public override void _Process(double delta)
     {
-        _state.Step(delta);
+        _root?.Tick(delta);
+    }
+
+    /// <inheritdoc />
+    public override void _ExitTree()
+    {
+        _root?.Dispose();
     }
 
     private void BuildPlaceholderPlinth()
@@ -59,7 +102,11 @@ public partial class Main : Node3D
 
     private void UpdateHud()
     {
-        if (_statusLabel is null) return;
+        if (_statusLabel is null)
+        {
+            return;
+        }
+
         _statusLabel.Text = $"{Locale.Title} · {OS.GetName()} ({RenderingServer.GetVideoAdapterName()})";
     }
 }

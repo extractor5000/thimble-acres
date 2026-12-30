@@ -2,14 +2,15 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "godot-build",
+      "label": "dotnet-build",
       "type": "shell",
       "command": "dotnet",
       "args": [
         "build",
         "${workspaceFolder}/godot/ThimbleAcres.sln",
         "-c",
-        "Debug"
+        "Debug",
+        "--nologo"
       ],
       "group": {
         "kind": "build",
@@ -20,6 +21,57 @@
         "reveal": "silent",
         "panel": "shared"
       }
+    },
+    {
+      "label": "dotnet-test",
+      "type": "shell",
+      "command": "dotnet",
+      "args": [
+        "test",
+        "${workspaceFolder}/godot/tests/ThimbleAcres.Tests.csproj",
+        "-c",
+        "Debug",
+        "--nologo"
+      ],
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "dotnet-format-check",
+      "type": "shell",
+      "command": "dotnet",
+      "args": [
+        "format",
+        "${workspaceFolder}/godot/ThimbleAcres.sln",
+        "--verify-no-changes"
+      ],
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "godot-run-vulkan",
+      "type": "shell",
+      "command": "godot-mono",
+      "args": [
+        "--path",
+        "${workspaceFolder}/godot"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "godot-run-opengl3",
+      "type": "shell",
+      "command": "godot-mono",
+      "args": [
+        "--rendering-driver",
+        "opengl3",
+        "--path",
+        "${workspaceFolder}/godot"
+      ],
+      "problemMatcher": []
     },
     {
       "label": "reference-test",
