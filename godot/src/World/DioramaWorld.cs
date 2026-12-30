@@ -56,14 +56,25 @@ public partial class DioramaWorld : Node3D
         };
         AddChild(_talapzatMesh);
 
-        // Vízfelület (5.1.3)
-        StandardMaterial3D vizMat = _pool.KeresVagyLetrehozAnyag($"viz_{evszak}", () => new StandardMaterial3D
+        // Vízfelület egyedi water.gdshader-rel (5.1.3, 7.1)
+        Material vizMat;
+        Shader? vizShader = ResourceLoader.Load<Shader>("res://shaders/water.gdshader");
+        if (vizShader is not null)
         {
-            AlbedoColor = ArtDirection.VizSzin(evszak),
-            Transparency = BaseMaterial3D.TransparencyEnum.Alpha,
-            Roughness = evszak == Evszak.Tel ? 0.25f : 0.12f,
-            Metallic = 0.08f
-        });
+            var sm = new ShaderMaterial { Shader = vizShader };
+            sm.SetShaderParameter("u_ice", evszak == Evszak.Tel ? 1.0f : 0.0f);
+            vizMat = sm;
+        }
+        else
+        {
+            vizMat = _pool.KeresVagyLetrehozAnyag($"viz_{evszak}", () => new StandardMaterial3D
+            {
+                AlbedoColor = ArtDirection.VizSzin(evszak),
+                Transparency = BaseMaterial3D.TransparencyEnum.Alpha,
+                Roughness = evszak == Evszak.Tel ? 0.25f : 0.12f,
+                Metallic = 0.08f
+            });
+        }
 
         _vizMesh = new MeshInstance3D
         {

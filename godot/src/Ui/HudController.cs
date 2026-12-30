@@ -14,6 +14,9 @@ public partial class HudController : CanvasLayer
     private Label? _datumLabel;
     private Label? _toastLabel;
     private PanelContainer? _toastPanel;
+    private PanelContainer? _oldalPanel;
+    private Label? _oldalCim;
+    private Label? _oldalSzoveg;
     private double _toastIdo;
 
     /// <summary>Esemény, amikor a játékos sebességet vált (0, 1, 2, 4).</summary>
@@ -21,6 +24,12 @@ public partial class HudController : CanvasLayer
 
     /// <summary>Esemény, amikor a játékos eszközt választ.</summary>
     public event Action<string>? OnToolSelected;
+
+    /// <summary>Esemény, amikor a játékos a Piac panelről mindent elad.</summary>
+    public event Action? OnSellAllRequested;
+
+    /// <summary>Esemény, amikor a játékos hitelt vesz fel a Bank panelről.</summary>
+    public event Action? OnLoanRequested;
 
     /// <inheritdoc />
     public override void _Ready()
@@ -80,6 +89,64 @@ public partial class HudController : CanvasLayer
         _toastLabel = new Label();
         _toastPanel.AddChild(_toastLabel);
         root.AddChild(_toastPanel);
+
+        // Interaktív oldalsó panel (Piac / Bank / F1 súgó — 10.3, 11.8.4)
+        _oldalPanel = new PanelContainer { Visible = false };
+        _oldalPanel.SetAnchorsPreset(Control.LayoutPreset.TopRight);
+        _oldalPanel.OffsetLeft = -290;
+        _oldalPanel.OffsetRight = -12;
+        _oldalPanel.OffsetTop = 12;
+        _oldalPanel.OffsetBottom = 260;
+        root.AddChild(_oldalPanel);
+
+        var oldalBox = new VBoxContainer();
+        oldalBox.AddThemeConstantOverride("separation", 8);
+        _oldalPanel.AddChild(oldalBox);
+
+        _oldalCim = new Label();
+        _oldalCim.AddThemeFontSizeOverride("font_size", 16);
+        _oldalSzoveg = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart };
+        oldalBox.AddChild(_oldalCim);
+        oldalBox.AddChild(_oldalSzoveg);
+
+        var eladGomb = new Button { Text = "Mindent elad (Piac)" };
+        eladGomb.Pressed += () => OnSellAllRequested?.Invoke();
+        oldalBox.AddChild(eladGomb);
+
+        var hitelGomb = new Button { Text = "Hitel felvétele (+50 000 Ft)" };
+        hitelGomb.Pressed += () => OnLoanRequested?.Invoke();
+        oldalBox.AddChild(hitelGomb);
+
+        var bezarGomb = new Button { Text = "Bezárás (Esc)" };
+        bezarGomb.Pressed += () => _oldalPanel.Visible = false;
+        oldalBox.AddChild(bezarGomb);
+    }
+
+    /// <summary>Megnyitja az oldalsó panelt adott címmel és szöveggel.</summary>
+    public void MutatOldalPanel(string cim, string szoveg)
+    {
+        if (_oldalPanel is null || _oldalCim is null || _oldalSzoveg is null) return;
+        _oldalCim.Text = cim;
+        _oldalSzoveg.Text = szoveg;
+        _oldalPanel.Visible = true;
+    }
+
+    /// <summary>Bezárja az oldalsó panelt (Esc).</summary>
+    public void BezarOldalPanel()
+    {
+        if (_oldalPanel is not null) _oldalPanel.Visible = false;
+    }
+
+    /// <inheritdoc />
+    public override void _UnhandledKeyInput(InputEvent @event)
+    {
+        if (@event is not InputEventKey { Pressed: true, Echo: false } key) return;
+        if (key.Keycode == Key.Escape) BezarOldalPanel();
+        else if (key.Keycode == Key.H) Visible = !Visible;
+        else if (key.Keycode == Key.F1)
+        {
+            MutatOldalPanel("Gyorsbillentyűk (F1)", "1–4: Kameramód | WASD: Mozgás | Jobb gomb: Forgatás | Görgő: Zoom | P/Space: Fotó | F3: FPS | F5/F9: Mentés/Betöltés | H: HUD");
+        }
     }
 
     /// <summary>Frissíti a HUD pénz és dátum kijelzőjét.</summary>

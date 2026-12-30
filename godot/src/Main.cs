@@ -8,6 +8,7 @@ using ThimbleAcres.Sim.Diagnostics;
 using ThimbleAcres.Sim.Save;
 using ThimbleAcres.Ui;
 using ThimbleAcres.World;
+using ThimbleAcres.World.Fx;
 
 namespace ThimbleAcres;
 
@@ -29,6 +30,8 @@ public partial class Main : Node3D
     private CameraRig? _cameraRig;
     private PhotoMode? _photoMode;
     private AmbientLife? _ambientLife;
+    private WeatherFx? _weatherFx;
+    private FxSystem? _fx;
     private AudioManager? _audio;
     private TitleScreen? _titleScreen;
     private HudController? _hud;
@@ -97,6 +100,12 @@ public partial class Main : Node3D
         _ambientLife = new AmbientLife { Name = "AmbientLife" };
         dioramaRoot.AddChild(_ambientLife);
 
+        _weatherFx = new WeatherFx { Name = "WeatherFx" };
+        dioramaRoot.AddChild(_weatherFx);
+
+        _fx = new FxSystem { Name = "FxSystem" };
+        dioramaRoot.AddChild(_fx);
+
         _photoMode = new PhotoMode { Name = "PhotoMode" };
         _photoMode.OnPhotoModeChanged += aktiv =>
         {
@@ -113,7 +122,35 @@ public partial class Main : Node3D
 
         _hud = new HudController { Name = "HudController", Visible = false };
         _hud.OnSpeedSelected += s => { _clock.BeallitSebesseg(s); _audio?.Effekt("click"); };
-        _hud.OnToolSelected += t => { _hud.MutatToast($"Eszköz: {t}"); _audio?.Effekt("click"); };
+        _hud.OnToolSelected += t =>
+        {
+            _audio?.Effekt("click");
+            if (t is "Piac" or "Bank")
+            {
+                _hud.MutatOldalPanel(t, $"Kassza: {_sim.Penz} Ft | Hitel: {_sim.Piac.Hitel} Ft | Raktár: {_sim.Piac.FoglaltRaktar:0.#}/{_sim.Piac.RaktarKapacitas}");
+            }
+            else
+            {
+                _hud.MutatToast($"Eszköz: {t}");
+            }
+        };
+        _hud.OnSellAllRequested += () =>
+        {
+            Money bev = _sim.EladMindent();
+            _hud.Frissit(_sim);
+            _hud.MutatToast($"Eladva: {bev} Ft");
+            _audio?.Effekt("coin");
+            _fx?.Indit(FxTipus.Erme, new Vector3(0f, 1.2f, 0f));
+        };
+        _hud.OnLoanRequested += () =>
+        {
+            Money hitel = _sim.Piac.HitelFelvetel();
+            if (hitel > Money.Nulla)
+            {
+                _hud.MutatToast($"Hitel felvéve: +{hitel} Ft (összesen: {_sim.Piac.Hitel} Ft)");
+                _audio?.Effekt("coin");
+            }
+        };
         AddChild(_hud);
 
         _titleScreen = new TitleScreen { Name = "TitleScreen" };
@@ -148,6 +185,7 @@ public partial class Main : Node3D
                     _sim.NapLepes();
                     _plots?.FrissitTablak(_sim.Parcellak);
                     _hud?.Frissit(_sim);
+                    if (_audio is not null) _audio.AktualisEvszak = _sim.Evszak;
                 }
 
                 _sky?.Frissit((float)(_napAkkumulator / GameData.NapMasodperc), _sim.Evszak);
@@ -158,6 +196,7 @@ public partial class Main : Node3D
         if (cam is not null)
         {
             _diorama?.FrissitLod(cam.GlobalPosition);
+            if (_sim is not null) _weatherFx?.Frissit(_sim.Idojaras, cam.GlobalPosition);
             if (_sky is not null && _nightLights is not null)
             {
                 _nightLights.Frissit(_sky.EjszakaE, cam.GlobalPosition);
