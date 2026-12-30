@@ -121,6 +121,10 @@
   - `CameraRig.cs`: 4 kameramód (`Szabad`, `GepKoveto`, `Filmes`, `Seta`), jobb-gomb forgatás, görgő zoom, WASD/középső gomb pásztázás, `1`–`4` váltás, terep-clipping védelem, `CsokkentettMozgas`-barát rázkódás.
   - `PhotoMode.cs` (`P` belépés, `Space` PNG mentés `user://photos/`-ba), `AmbientLife.cs` (köröző madarak eső/vihar elrejtőzéssel), bekötve `Main.cs`-be.
   - Ellenőrzés: teljes `ThimbleAcres.sln` build **0 hiba, 0 figyelmeztetés**; `check.sh` **51/51 xUnit teszt sikeres**.
+- **13:19–13:21 CET — 9. Fázis (9.1–9.10) procedurális C# DSP hang és zene lezárva (`Linux/Windows`):**
+  - `SynthEngine.cs`: 44 100 Hz, 0.1 s buffer, előre allokált 16 hangcsatornás DSP motor (0 GC allokáció), szinusz/háromszög/négyszög/zaj oszcillátorok, ADSR, lágy `tanh` limiter, NaN védelem.
+  - `AudioManager.cs`: procedurális effektek (`click`, `coin`, `build`, `goal`) és évszakos pentaton zene (háttérben is teljes hangerőn); bekötve `Main.cs`-be.
+  - Ellenőrzés: teljes `ThimbleAcres.sln` build **0 hiba, 0 figyelmeztetés**; `check.sh` **51/51 xUnit teszt sikeres**.
 
 ### Webes `PR` ág (`PR` / `makett-latvany`)
 
