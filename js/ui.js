@@ -41,10 +41,15 @@ export class UI {
     $('cel').onclick = () => this.open(this.panel?.k === 'naplo' ? null : 'naplo');
     $('ptest').onclick = e => { const b = e.target.closest('[data-a]:not(select, input)'); if (b && !b.disabled) { game.sound.play('click'); this.act(b.dataset.a, b.dataset.v); } };
     // lenyomott gombnál nem rajzoljuk újra a panelt, különben elveszne a kattintás
-    $('ptest').onpointerdown = () => { this.press = true; }; for (const k of ['pointerup', 'pointercancel']) addEventListener(k, () => { if (this.press) setTimeout(() => { this.press = false; }, 0); });
+    $('ptest').onpointerdown = () => { this.press = true; };
+    this._onUp = () => { if (this.press) setTimeout(() => { this.press = false; }, 0); };
+    for (const k of ['pointerup', 'pointercancel']) addEventListener(k, this._onUp);
     $('ptest').onchange = e => { const t = e.target; if (t.dataset.a) this.act(t.dataset.a, t.value); };
     this.show = new Set(); this.sim.on('toast', t => this.toast(t)).on('orders', () => this.badge()).on('money', () => this.moneyDirty = true);
     this.labels();
+  }
+  dispose() {
+    for (const k of ['pointerup', 'pointercancel']) removeEventListener(k, this._onUp);
   }
   // minden állandó felirat; nyelvváltáskor újra lefut
   labels() {

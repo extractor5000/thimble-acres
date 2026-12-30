@@ -54,6 +54,8 @@ class Game {
     onLang(() => { this.ui?.relabel(); this.world?.nameplate(); this.title(); if (this.photo?.on) this.photo.draw(); this.guide?.show(); });
     const r = this.r = new THREE.WebGLRenderer({ canvas: $('c'), antialias: false, powerPreference: 'high-performance' });
     r.localClippingEnabled = true; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.shadowMap.autoUpdate = false; r.toneMapping = THREE.AgXToneMapping; r.toneMappingExposure = 1.0; r.info.autoReset = true;
+    $('c').addEventListener('webglcontextlost', e => { e.preventDefault(); this.contextLost = true; });
+    $('c').addEventListener('webglcontextrestored', () => { this.contextLost = false; this.env = null; if (this.sim) this.build(this.sim.save()); });
     progress(0.1); await breathe();
     this.thumbs = await makeThumbs(r, p => progress(0.1 + p * 0.4));
     try { await Promise.race([document.fonts.load('74px "Paytone One"', 'Tenyérnyi Thimble'), new Promise(f => setTimeout(f, 1500))]); } catch {}
@@ -88,13 +90,23 @@ class Game {
   build(save, opt) {
     try { this.sim = new Sim(save || undefined, opt); } catch (e) { console.warn('A mentés nem olvasható, új játék indul.', e); this.sim = new Sim(); }
     const s = this.sim; this.fleet = new Fleet(s); this.tool = null; this.sel = null;
-    this.scene?.traverse(o => { if (o.isInstancedMesh) o.dispose(); }); this.scene = new THREE.Scene();
+    this.scene?.traverse(o => {
+      if (o.isInstancedMesh) o.dispose();
+      if (o.geometry) o.geometry.dispose();
+      if (o.material) {
+        const mats = Array.isArray(o.material) ? o.material : [o.material];
+        for (const m of mats) {
+          if (m.map?.isCanvasTexture) m.map.dispose();
+        }
+      }
+    });
+    this.scene = new THREE.Scene();
     this.env ||= studio(this.r); this.scene.environment = this.env;
     this.cam ||= new THREE.PerspectiveCamera(26, innerWidth / innerHeight, 1, 400); this.fx = new Fx(this.scene); this.world = new World(this.scene, s, this.q); this.world.todMode = this.opt.napszak;
     this.life = new Life(this.scene, s, this.fx, this.q); this.life.trees = () => this.world.treeAt; this.cursor(); this.life.folk.onBite = () => this.sound.play('csobban'); this.life.folk.onMiss = () => this.ui.toast({ text: L.ui.missed, kind: 'hir' });
     this.post ||= new Post(this.r, this.q);
     if (!this.rig) this.rig = new Rig(this.cam, $('c'), this.hooks()); this.rig.intro = { t: 0, yaw: 0.35 }; this.rig.mode = 'szabad';
-    $('jelek').innerHTML = ''; this.ui = new UI(this); this.resize(); this.rig.update(0.001, {}); this.rig.snap();
+    $('jelek').innerHTML = ''; this.ui?.dispose(); this.ui = new UI(this); this.resize(); this.rig.update(0.001, {}); this.rig.snap();
 
     s.on('sale', ({ total }) => { this.sound.play('coin'); this.ui.moneyPop(total); this.fx.burst('erme', 0.4, 0.4, 1.5, 12, 1.1); })
       .on('ripe', () => this.sound.play('ripe'))
@@ -135,8 +147,20 @@ class Game {
 
   // --- mentés, beállítások ------------------------------------------------
   save() { if (!this.playing || this.sim.over || this.visit) return; if (this.sim.daily) store.set(KEY_DAY, { ...store.get(KEY_DAY), run: this.sim.save() }); else store.set(KEY, this.sim.save()); }
-  saveCode() { return btoa(unescape(encodeURIComponent(JSON.stringify(this.sim.save())))); }
-  loadCode(c) { try { const o = clean(JSON.parse(decodeURIComponent(escape(atob(c.trim()))))); new Sim(o); store.set(KEY, o); this.build(o); this.start(); this.ui.toast({ text: L.ui.loaded, kind: 'jo' }); } catch { this.ui.toast({ text: L.ui.badCode, kind: 'baj' }); } }
+  saveCode() {
+    const bytes = new TextEncoder().encode(JSON.stringify(this.sim.save()));
+    let bin = '';
+    for (const b of bytes) bin += String.fromCharCode(b);
+    return btoa(bin);
+  }
+  loadCode(c) {
+    try {
+      const bin = atob(c.trim());
+      const bytes = Uint8Array.from(bin, ch => ch.charCodeAt(0));
+      const o = clean(JSON.parse(new TextDecoder().decode(bytes)));
+      new Sim(o); store.set(KEY, o); this.build(o); this.start(); this.ui.toast({ text: L.ui.loaded, kind: 'jo' });
+    } catch { this.ui.toast({ text: L.ui.badCode, kind: 'baj' }); }
+  }
   async shareLink() { return `${location.origin}${location.pathname}#t=${await pack(this.sim.save())}`; }
   setOpt(k, v) {
     this.opt[k] = v; store.set(OPT, this.opt);
@@ -274,7 +298,7 @@ class Game {
   resize(top) { const w = innerWidth, h = innerHeight; const pr = Math.min(top || devicePixelRatio || 1, this.q.pr, Math.sqrt(this.q.mp * 1e6 / (w * h))); this.r.setPixelRatio(pr); this.r.setSize(w, h, false); this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); this.post.size(w, h, pr); }
   // 60 kép/mp a felső határ; ha máshol gépelsz vagy szünetel a játék, sokkal ritkábban rajzol
   loop(t) {
-    requestAnimationFrame(q => this.loop(q)); if (document.hidden) { this.raf = 0; return; }
+    requestAnimationFrame(q => this.loop(q)); if (document.hidden || this.contextLost) { this.raf = 0; return; }
     this.adapt(t); if (this.opt.fps) this.meter(t);
     const seen = document.hasFocus() || t - (this.seen || 0) < 2500 || t < 12000, cap = !seen ? 8 : !this.playing || (!this.speed && this.rig.idle > 3) ? 30 : this.q.cap;
     if (this.last && t - this.last < 1000 / cap - 3) return; this.frame(t);
