@@ -77,10 +77,15 @@
   - `MarketSim.cs`: 1:1 piaci telítődés (`depth`), `SAT = 0.1` napi regeneráció, raktárkapacitás, banki hitel és napi kamat.
   - `FarmLedger.cs`: napi/kategóriás főkönyv, gördülő előzmény, alacsony likviditás figyelmeztetés.
   - `MarketAndClockTests.cs`: **41/41 xUnit teszt sikeres**, 0 hiba, 0 figyelmeztetés.
-- **08:32–08:34 CET — 3. Fázis (3.2, 3.9, 3.10) lezárva (`Linux/Windows`):**
+- **08:32–08:34 CET — 3. Fázis (3.2, 3.9, 3.10) lezárva (`Linux/Windows` `60864d7`):**
   - `FarmSim.cs`: teljes napi és évszakos farmszimuláció (időjárás-sorsolás, parcellák, fix költségek, földadó, hitelkamat, csőd-ellenőrzés, évszakváltás).
   - `SimBalanceTests.cs`: 5-stratégiás szimulációs egyensúly-teszt (Semmittevő → csőd, Búzás → nyereséges, Paprikás öntözés nélkül → túlél, Napraforgós → nyereséges, Bővítő → nyereséges).
   - Ellenőrzés: `Linux-Windows/scripts/check.sh` — **46/46 xUnit teszt sikeres**, 0 hiba, 0 figyelmeztetés.
+- **08:34–08:36 CET — 4. Fázis (4.1–4.2, 4.5–4.6, 4.8) teljesítve (`Linux/Windows`):**
+  - `SaveCodec.cs`: JSON DTO, `SchemaVersion`, SHA-256 integritás-ellenőrzés és adat-szanálás.
+  - `SaveManager.cs`: atomi `.tmp` → átnevezés írás és automatikus `.bak` helyreállítás sérült fő mentésnél.
+  - `ShareCodeService.cs`: GZip + URL-biztos Base64 megosztási kód, whitespace-toleráns, 1 MB zip-bomb védelemmel.
+  - `SaveTests.cs`: **49/49 xUnit teszt sikeres**, 0 hiba, 0 figyelmeztetés.
 
 ### Webes `PR` ág (`PR` / `makett-latvany`)
 
