@@ -71,12 +71,16 @@
   - `Pathfinder.cs`: 8-irányú súlyozott A* (átlós `√2`, földút `1.0`, fű/szántó `3.5`, víz/domb/épület tiltott), útvonal-cache, újrafelhasznált `PriorityQueue`.
   - `Fleet.cs`: `Gep`, `Fleet`, prioritásos munkakiosztás (kézi > aratás > vetés, legközelebbi szabad gép), üzemanyag/kopás/fejlesztés/tankolás/javítás.
   - `FleetTests.cs`: **38/38 xUnit teszt sikeres**, 0 hiba, 0 figyelmeztetés.
-- **08:30–08:32 CET — 3. Fázis (3.3, 3.4, 3.6, 3.7) teljesítve (`Linux/Windows`):**
+- **08:30–08:32 CET — 3. Fázis (3.3, 3.4, 3.6, 3.7) teljesítve (`Linux/Windows` `cc2346f`):**
   - `SimClock.cs`: 60 Hz fix időlépés (`1/60 s`), `0x/1x/2x/4x`, spiral-of-death védelem, `Alpha` interpoláció, esemény-lassítás.
   - `SimEvents.cs`: erősen típusos C# eseménybusz (`Eladas`, `Erett`, `Aratas`, `Termek`, `EpuletKesz`, `Lerobbanas`, `Idojaras`, `Evszak`, `Toast`, `LebegoSzoveg`, `NapVege`).
   - `MarketSim.cs`: 1:1 piaci telítődés (`depth`), `SAT = 0.1` napi regeneráció, raktárkapacitás, banki hitel és napi kamat.
   - `FarmLedger.cs`: napi/kategóriás főkönyv, gördülő előzmény, alacsony likviditás figyelmeztetés.
   - `MarketAndClockTests.cs`: **41/41 xUnit teszt sikeres**, 0 hiba, 0 figyelmeztetés.
+- **08:32–08:34 CET — 3. Fázis (3.2, 3.9, 3.10) lezárva (`Linux/Windows`):**
+  - `FarmSim.cs`: teljes napi és évszakos farmszimuláció (időjárás-sorsolás, parcellák, fix költségek, földadó, hitelkamat, csőd-ellenőrzés, évszakváltás).
+  - `SimBalanceTests.cs`: 5-stratégiás szimulációs egyensúly-teszt (Semmittevő → csőd, Búzás → nyereséges, Paprikás öntözés nélkül → túlél, Napraforgós → nyereséges, Bővítő → nyereséges).
+  - Ellenőrzés: `Linux-Windows/scripts/check.sh` — **46/46 xUnit teszt sikeres**, 0 hiba, 0 figyelmeztetés.
 
 ### Webes `PR` ág (`PR` / `makett-latvany`)
 
