@@ -9,37 +9,37 @@ namespace ThimbleAcres.World.Makett;
 /// </summary>
 public static class MakettFlora
 {
-    /// <summary>Létrehoz egy évszakos lombkoronás fát.</summary>
-    public static MeshInstance3D EpitsFa(MakettCraft craft, Vector3 poz, Evszak evszak, float skála = 1.0f)
+    /// <summary>Létrehoz egy organikus, lekerekített makett-fát (hengeres törzs + több gömb lombkorona).</summary>
+    public static Node3D EpitsFa(MakettCraft craft, Vector3 poz, Evszak evszak, float skála = 1.0f)
     {
         ArgumentNullException.ThrowIfNull(craft);
         Color lomb = evszak switch
         {
-            Evszak.Tavasz => new Color(0.32f, 0.58f, 0.24f),
-            Evszak.Nyar => new Color(0.24f, 0.48f, 0.20f),
-            Evszak.Osz => new Color(0.76f, 0.46f, 0.18f),
+            Evszak.Tavasz => new Color(0.24f, 0.48f, 0.18f),
+            Evszak.Nyar => new Color(0.18f, 0.40f, 0.14f),
+            Evszak.Osz => new Color(0.72f, 0.40f, 0.14f),
             Evszak.Tel => new Color(0.78f, 0.84f, 0.88f),
-            _ => new Color(0.32f, 0.58f, 0.24f)
+            _ => new Color(0.24f, 0.48f, 0.18f)
         };
 
-        ArrayMesh mesh = craft.KeresVagyEpits($"fa_{evszak}", () =>
-        {
-            var st = new SurfaceTool();
-            st.Begin(Mesh.PrimitiveType.Triangles);
-            MakettCraft.HozzaadDoboz(st, new Vector3(0, 0.45f, 0), new Vector3(0.20f, 0.90f, 0.20f), new Color(0.38f, 0.25f, 0.15f));
-            MakettCraft.HozzaadDoboz(st, new Vector3(0, 1.25f, 0), new Vector3(0.95f, 0.85f, 0.95f), lomb);
-            MakettCraft.HozzaadDoboz(st, new Vector3(0, 1.75f, 0), new Vector3(0.62f, 0.50f, 0.62f), lomb.Lightened(0.08f));
-            st.GenerateNormals();
-            return st.Commit();
-        });
+        var root = new Node3D { Position = poz, Scale = Vector3.One * skála };
 
-        return new MeshInstance3D
+        var torzs = new MeshInstance3D
         {
-            Mesh = mesh,
-            Position = poz,
-            Scale = Vector3.One * skála,
-            MaterialOverride = craft.Anyag("vertex_pbr", Colors.White, roughness: 0.92f)
+            Mesh = new CylinderMesh { TopRadius = 0.07f, BottomRadius = 0.13f, Height = 0.95f, RadialSegments = 8 },
+            Position = new Vector3(0, 0.47f, 0),
+            MaterialOverride = craft.Anyag("fa_torzs", new Color(0.36f, 0.23f, 0.13f), roughness: 0.94f)
         };
+        root.AddChild(torzs);
+
+        StandardMaterial3D lombMat = craft.Anyag($"fa_lomb_{evszak}", lomb, roughness: 0.90f);
+        StandardMaterial3D lombVilagos = craft.Anyag($"fa_lomb_v_{evszak}", lomb.Lightened(0.10f), roughness: 0.90f);
+
+        root.AddChild(new MeshInstance3D { Mesh = new SphereMesh { Radius = 0.56f, Height = 0.95f, RadialSegments = 10, Rings = 6 }, Position = new Vector3(0f, 1.25f, 0f), MaterialOverride = lombMat });
+        root.AddChild(new MeshInstance3D { Mesh = new SphereMesh { Radius = 0.42f, Height = 0.76f, RadialSegments = 10, Rings = 6 }, Position = new Vector3(0.28f, 1.08f, 0.16f), MaterialOverride = lombVilagos });
+        root.AddChild(new MeshInstance3D { Mesh = new SphereMesh { Radius = 0.38f, Height = 0.72f, RadialSegments = 10, Rings = 6 }, Position = new Vector3(-0.26f, 1.12f, -0.14f), MaterialOverride = lombMat });
+
+        return root;
     }
 
     /// <summary>

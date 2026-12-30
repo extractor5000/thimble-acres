@@ -133,7 +133,7 @@ public partial class DioramaWorld : Node3D
             float fz = cj - FarmMap.Fel + 0.5f;
             float fy = (float)map.Magassag(fx, fz);
             float sk = 0.85f + (FarmMap.Mix(idx, 107) % 45u) / 100f;
-            MeshInstance3D fa = MakettFlora.EpitsFa(_craft, new Vector3(fx, fy, fz), evszak, sk);
+            Node3D fa = MakettFlora.EpitsFa(_craft, new Vector3(fx, fy, fz), evszak, sk);
             AddChild(fa);
             _lod.Regisztral(fa);
             fak++;

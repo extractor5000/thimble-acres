@@ -37,7 +37,7 @@ public partial class Main : Node3D
     private HudController? _hud;
     private Label? _statusLabel;
     private bool _playing;
-    private double _napAkkumulator;
+    private double _napAkkumulator = GameData.NapMasodperc * 0.42;
 
     /// <inheritdoc />
     public override void _Ready()

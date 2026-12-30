@@ -74,11 +74,12 @@ public sealed class MakettCraft : IDisposable
         Quad(st, p000, p001, p011, p010, szin); // -X
     }
 
-    /// <summary>Hozzáad egy nyeregtetőt a SurfaceTool-hoz.</summary>
-    public static void HozzaadNyeregTeto(SurfaceTool st, Vector3 alapKozep, float szelesseg, float melyseg, float magassag, Color szin)
+    /// <summary>Hozzáad egy nyeregtetőt a SurfaceTool-hoz kifelé néző tetősíkokkal és oromfalakkal.</summary>
+    public static void HozzaadNyeregTeto(SurfaceTool st, Vector3 alapKozep, float szelesseg, float melyseg, float magassag, Color tetoSzin, Color? falSzin = null)
     {
         float hx = szelesseg * 0.5f;
         float hz = melyseg * 0.5f;
+        Color orom = falSzin ?? tetoSzin.Darkened(0.15f);
 
         Vector3 a = alapKozep + new Vector3(-hx, 0, -hz);
         Vector3 b = alapKozep + new Vector3(hx, 0, -hz);
@@ -87,10 +88,11 @@ public sealed class MakettCraft : IDisposable
         Vector3 g1 = alapKozep + new Vector3(-hx, magassag, 0);
         Vector3 g2 = alapKozep + new Vector3(hx, magassag, 0);
 
-        Quad(st, a, b, g2, g1, szin); // Északi tetősík
-        Quad(st, c, d, g1, g2, szin); // Déli tetősík
-        Tri(st, d, a, g1, szin.Darkened(0.12f)); // Nyugati oromfal
-        Tri(st, b, c, g2, szin.Darkened(0.12f)); // Keleti oromfal
+        // Mindkét oldalról látható tetősíkok (kifelé néző normálok)
+        Quad(st, b, a, g1, g2, tetoSzin); // Északi (-Z) tetősík
+        Quad(st, d, c, g2, g1, tetoSzin.Darkened(0.06f)); // Déli (+Z) tetősík
+        Tri(st, a, d, g1, orom); // Nyugati (-X) oromfal
+        Tri(st, c, b, g2, orom); // Keleti (+X) oromfal
     }
 
     private static void Quad(SurfaceTool st, Vector3 a, Vector3 b, Vector3 c, Vector3 d, Color szin)
