@@ -5,6 +5,7 @@ using ThimbleAcres.I18n;
 using ThimbleAcres.Sim;
 using ThimbleAcres.Sim.Architecture;
 using ThimbleAcres.Sim.Diagnostics;
+using ThimbleAcres.Sim.Save;
 using ThimbleAcres.Ui;
 using ThimbleAcres.World;
 
@@ -18,6 +19,8 @@ public partial class Main : Node3D
 {
     private CompositionRoot? _root;
     private FarmSim? _sim;
+    private readonly SettingsManager _settings = new();
+    private SaveManager? _saveManager;
     private SimClock _clock = new();
     private DioramaWorld? _diorama;
     private SkyLighting? _sky;
@@ -61,7 +64,9 @@ public partial class Main : Node3D
             logger: logger);
         _root.Initialize();
 
-        RenderQualityManager.Alkalmaz(GetViewport(), GrafikaiProfil.Kozepes);
+        _settings.Betolt();
+        _settings.Alkalmaz(GetViewport());
+        _saveManager = new SaveManager(ProjectSettings.GlobalizePath("user://saves"));
 
         ((IGameLogger)logger).LogInfo(
             "System",
@@ -156,6 +161,29 @@ public partial class Main : Node3D
             if (_sky is not null && _nightLights is not null)
             {
                 _nightLights.Frissit(_sky.EjszakaE, cam.GlobalPosition);
+            }
+        }
+    }
+
+    /// <inheritdoc />
+    public override void _UnhandledKeyInput(InputEvent @event)
+    {
+        if (!_playing || _sim is null || _saveManager is null) return;
+        if (@event is not InputEventKey { Pressed: true, Echo: false } key) return;
+
+        if (key.Keycode == Key.F5)
+        {
+            _saveManager.Ment("quicksave", SaveCodec.Pillanatkep(_sim, _root?.Mode ?? GameMode.ClassicFarm));
+            _hud?.MutatToast("Gyorsmentés kész (F5)");
+            _audio?.Effekt("goal");
+        }
+        else if (key.Keycode == Key.F9)
+        {
+            MentesAdat? adat = _saveManager.Betolt("quicksave");
+            if (adat is not null)
+            {
+                _hud?.MutatToast($"Gyorsbetöltés: {adat.Ev}. év ({adat.Penz:0} Ft)");
+                _audio?.Effekt("click");
             }
         }
     }
