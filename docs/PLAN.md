@@ -1,26 +1,28 @@
-# Thimble Acres · Tenyérnyi Tanya — Godot 4 C# Átemelési és Bővítési Terv (NextGen)
+# Thimble Acres · Tenyérnyi Tanya — Unity 6 (URP) C# Fejlesztési és Bővítési Terv (NextGen)
+
+> **Előfeltétel:** Ez a terv a [UNITY_MIGRATION_PLAN.md](UNITY_MIGRATION_PLAN.md) (Godot 4 → Unity 6 URP migrációs terv) **utáni** egységes Unity 6 fejlesztési útiterv. A 0. és 1. fázis tartalmazza a Unity-specifikus átállási és környezeti alapokat; a 2–15. fázisok a közös, motorfüggetlen `core/` magra és a `unity/` prezentációs rétegre épülnek.
 
 ## Cél
 
-A [reference/](../reference) mappában lévő teljes webes Three.js + makett-látvány játék fokozatos, tesztelhető átemelése a natív, multiplatform (**Windows / Linux / macOS + később Android**) [godot/](../godot) C# (.NET 8) **NextGen** projektbe, valamint egy bővíthető alaprendszer kialakítása az **új, natív funkciók** és a **Tanya → Falu → Város** fejlődési ív számára — 100%-ban szabad, díj- és korlátmentes **MIT licenc** alatt.
+A `z_legacy/reference/` (webes Three.js) és `z_legacy/godot/` (Godot 4.8 C#) előzményekre építve a teljes **Thimble Acres (Tenyérnyi Tanya)** játék és a **Tanya → Falu → Város** fejlődési ív kiépítése **Unity 6 (`6000.7.1f1`) + URP** alatt — **100%-ban külső bináris assetek nélkül, kizárólag C# és HLSL kódból** (procedurális 3D mesh, URP shaderek, UI Toolkit, DSP audió), multiplatform célzással (**Windows / Linux / macOS / Android**, opcionálisan **iOS / WebGL**).
 
 ---
 
 ## Rögzített döntések
 
 > [!IMPORTANT]
-> - **Kétvágányú fejlesztés (Web PR vs. NextGen):**
->   - **`makett-latvany` branch:** Tiszta upstream tükör (`hariel1985/thimble-acres:makett-latvany`), GitHub *Sync fork*-kal folyamatosan, fast-forwarddal frissítve.
->   - **1. vágány — Web (`pr/*` branchek):** **Kizárólag az eredeti alapkoncepció mentén** fejlesztjük és tesszük jobbá az eredeti webes farmjátékot (vanilla JS + Three.js, magyar azonosítók, városépítő/adórendszer nélkül). Frissítéskor **`git rebase origin/makett-latvany`**-nyal tartjuk naprakészen, hogy tiszta PR-ként visszaadhatók legyenek.
->   - **2. vágány — NextGen (`Linux/Windows` branch):** A natív **Godot 4 (.NET / C#)** NextGen kiadás (Windows / Linux / macOS, később **Android**) és a **Tanya → Falu → Város** stratégiai / városépítő játék (adózással, közművekkel, gazdasági modullal). A `reference/` mappát `git merge origin/makett-latvany`-nyal szinkronizáljuk.
-> - **Renderelő és hardver-kompatibilitás (NextGen):**
->   - **Godot 4 `Mobile` (Vulkan) renderer + automatikus `OpenGL 3.3` fallback** (`rendering_device/fallback_to_opengl3=true`).
->   - **Fejlesztői gépre hangolva (Arch Linux, i3-4170, 12 GB DDR3, HDD, AMD FirePro W5100 4 GB + Antigravity IDE):** gyors shader-fordítás és stabil 60 FPS (`Mobile` Vulkan `amdgpu`+RADV driverrel, vagy OpenGL 3.3 fallbackkel).
->   - **Széles GPU-támogatás:** Régi és modern **NVIDIA / Intel / AMD** diszkrét GPU-k és **iGPU**-k, valamint **Android** mobilok (`S3TC/BPTC` + `ETC2/ASTC` textúra-tömörítés, 2x MSAA, 2048-as lágy PSSM 2-Splits árnyékok, ACES tonemapping, finom Glow és légköri köd).
-> - **Könnyű elválaszthatóság:** A városépítő és adózási kód külön `godot/src/City/` névtérbe kerül (`godot/src/Sim/` nem függhet tőle). A `GameMode` (`ClassicFarm` vs `CityStrategy`) kapcsolóval az alap farmjáték önállóan is játszható marad.
-> - **Felület (UI) átemelése:** Egyelőre **az eredeti webes projekt felülete** (`reference/index.html`, `css/style.css`, `js/ui.js`) kerül átemelésre 1:1 elrendezéssel, stílusvilággal és kezelési logikával; minden későbbi bővítés (pl. városépítő, adópanel) is ehhez a vizuális nyelvhez illeszkedik.
-> - **Licenc, Copyright és védjegy:** 100% szabad **MIT licenc** (Godot 4 MIT + eredeti `Copyright (c) 2026 hariel1985` megőrzése; saját bővítésekre saját Copyright sor). Más védjegye (pl. *„SimCity”*) nem használható.
-> - **Hang és zene:** 100%-ban **procedurális, valós idejű C# DSP szintézis** (`AudioStreamGenerator`).
+> - **Branch- és mappastruktúra (`Unity` ág):**
+>   - `core/` — Motorfüggetlen C# mag (`ThimbleAcres.Sim`, `ThimbleAcres.City`, `ThimbleAcres.Tests`), multi-target: `netstandard2.1;net8.0`.
+>   - `unity/` — Unity 6 (`6000.7.1f1`) URP projekt (`Assets/Scripts/`, `Assets/Shaders/`, `Assets/Scenes/`, `Assets/Plugins/ThimbleAcres/`).
+>   - `z_legacy/` — Archivált `godot/`, `reference/` és `scripts/` mappák (referenciaként megőrizve).
+>   - `Godot` branch — Külön, érintetlen Godot 4.8 ág.
+> - **100% kód-alapú, asset-mentes Unity megközelítés:**
+>   - Nincs külső `.fbx`, `.png` vagy `.wav`: a 3D világ `UnityEngine.Mesh` + `Graphics.RenderMeshInstanced` alapon, a 3 shader URP HLSL-ben, a UI kódból épített **UI Toolkit**-tel, a hang pedig `AudioSource` + `OnAudioFilterRead` DSP-vel készül.
+> - **Renderelő és hardver-kompatibilitás:**
+>   - **Unity 6 Universal Render Pipeline (URP)** több minőségi profillal (`URP-DesktopHigh`, `URP-Balanced`, `URP-MobileLow`), ACES Filmic Tonemapping, SSAO, lágy kaszkádolt árnyékok (2048px), finom Bloom.
+>   - Széles GPU-támogatás: Windows (DX11/DX12/Vulkan), Linux (Vulkan + OpenGLCore fallback), macOS (Metal), Android (Vulkan + OpenGLES3).
+> - **Könnyű elválaszthatóság:** A városépítő és adózási kód külön `core/ThimbleAcres.City/` névtérben él (`ThimbleAcres.Sim` nem függhet tőle). A `GameMode` (`ClassicFarm` vs `CityStrategy`) kapcsolóval az alap farmjáték önállóan is játszható marad.
+> - **Licenc, Copyright és védjegy:** Saját kód MIT licenc alatt (`Copyright (c) 2026 hariel1985` megőrzése); Unity 6 Personal feltételek figyelembevételével. Más védjegye (pl. *„SimCity”*) nem használható.
 
 ---
 
@@ -28,91 +30,159 @@ A [reference/](../reference) mappában lévő teljes webes Three.js + makett-lá
 
 ```mermaid
 flowchart TD
-    Ref["reference/js/* (Webes referencia + Node tesztek)"] -.->|Fokozatos átemelés| Sim
-    subgraph GodotProj["godot/ (Godot 4.3+ .NET / C#)"]
-        Sim["src/Sim/ (Tiszta C#, Godot-független)"]
-        City["src/City/ (Városépítő + Adózás/Gazdaság)"]
-        I18n["src/I18n/ (HU / EN szövegek)"]
-        World["src/World/ + shaders/ (3D dioráma, makett, LOD, FX)"]
-        Audio["src/Audio/ (DSP Hang + évszakos zene)"]
-        Ui["src/Ui/ + scenes/ (HUD, panelek, minimap, fotó)"]
-        Main["src/Main.cs (Játékciklus, állapot-összekötés)"]
+    Legacy["z_legacy/ (Godot 4.8 + Webes Three.js referencia)"] -.->|Migráció & paritás| Core
+    subgraph Core["core/ (Tiszta C#, netstandard2.1;net8.0)"]
+        Sim["ThimbleAcres.Sim (FarmSim, FarmMap, PlotSystem, Save, I18n)"]
+        City["ThimbleAcres.City (Városépítő + Economy/Adózás)"]
+        Tests["ThimbleAcres.Tests (16+ xUnit tesztosztály — dotnet test)"]
     end
-    Tests["godot/tests/ (xUnit — dotnet test)"] --> Sim
+    subgraph UnityProj["unity/ (Unity 6000.7.1f1 + URP)"]
+        Plugins["Assets/Plugins/ThimbleAcres/ (Core DLL / UPM)"]
+        Bootstrap["Scripts/Bootstrap/ (GameBootstrap, SettingsManager, Locale)"]
+        World["Scripts/World/ + Shaders/ (MeshBuilder, Diorama, Makett, URP HLSL)"]
+        Audio["Scripts/Audio/ (SynthEngine OnAudioFilterRead, AudioManager)"]
+        Ui["Scripts/Ui/ (UI Toolkit HUD, TitleScreen, Minimap, DebugOverlay)"]
+        Scenes["Scenes/ (Main.unity, DevSandbox.unity)"]
+    end
+    Tests --> Sim
     Tests --> City
-    Main --> Sim
-    Main --> City
-    Main --> I18n
-    Main --> World
-    Main --> Audio
-    Main --> Ui
+    Sim --> Plugins
+    City --> Plugins
+    Bootstrap --> Plugins
+    Bootstrap --> World
+    Bootstrap --> Audio
+    Bootstrap --> Ui
 ```
 
 ---
 
-## Részletes 15 Fázisú Fejlesztési Terv (15 × 10 × 5)
+## Részletes 16 Fázisú Fejlesztési Terv (0–15. Fázis, 10 × 5 bontásban)
 
-### 1. Fázis — Fejlesztői környezet, kétvágányú Git és CI/Teszt alapok
-#### 1.1 Kétvágányú Git és branch-munkafolyamat
-- **1.1.1** `makett-latvany` upstream tükör karbantartása fast-forward szinkronnal.
-- **1.1.2** `pr/*` webes branchek szabályainak rögzítése (csak alapkoncepció, rebase workflow).
-- **1.1.3** `Linux/Windows` NextGen branch `reference/` szinkronizálási folyamatának rögzítése.
-- **1.1.4** `.gitignore` finomhangolása (.NET `bin/`, `obj/`, `.godot/`, export mappák).
-- **1.1.5** Commit-üzenet és verziózási konvenciók kialakítása.
-#### 1.2 Antigravity IDE és .NET 8 munkakörnyezet
-- **1.2.1** `ThimbleAcres.sln` és `ThimbleAcres.csproj` (`net8.0`, `Godot.NET.Sdk`) ellenőrzése.
-- **1.2.2** `.vscode/tasks.json` frissítése (`dotnet build`, `dotnet test`, Godot indítás).
-- **1.2.3** `.vscode/launch.json` konfigurálása Arch Linux + Windows debug profilokkal.
-- **1.2.4** EditorConfig és C# kódformázási szabályok bevezetése.
-- **1.2.5** Gyors build-ellenőrzés i3-4170 + HDD erőforrás-korlátok mellett.
-#### 1.3 Statikus kódelemzés és fordítási szigor
-- **1.3.1** `<Nullable>enable</Nullable>` és `<TreatWarningsAsErrors>` bekapcsolása a `Sim` és `City` projektekben.
-- **1.3.2** `.NET` Roslyn analizátorok (`AnalysisLevel=latest-recommended`) konfigurálása.
-- **1.3.3** `Sim` → `City` és `Sim` → `Godot` tiltott függőségek fordítási idejű ellenőrzése.
-- **1.3.4** `dotnet format --verify-no-changes` ellenőrző parancs felvétele a lokális fejlesztői ciklusba.
-- **1.3.5** XML dokumentációs megjegyzések elvárása a publikus `Sim` és `City` API-kon.
-#### 1.4 Arch Linux GPU és Vulkan / OpenGL3 tesztkörnyezet
-- **1.4.1** `project.godot` `mobile` (Vulkan) + `fallback_to_opengl3=true` véglegesítése.
-- **1.4.2** FirePro W5100 `amdgpu` + Mesa RADV Vulkan profil dokumentálása.
-- **1.4.3** OpenGL 3.3 fallback parancssori indítási profil (`--rendering-driver opengl3`) tesztelése.
-- **1.4.4** Desktop (`S3TC/BPTC`) és Android (`ETC2/ASTC`) textúra-beállítások ellenőrzése.
-- **1.4.5** Alap FPS és memória-mérő debug overlay előkészítése.
-#### 1.5 Webes PR vágány alap-javításai (referencia karbantartás)
-- **1.5.1** `PR` branch `UI` globális `pointerup`/`pointercancel` listener szivárgásának javítása.
-- **1.5.2** `PR` branch `webglcontextlost` / `webglcontextrestored` kezelő hozzáadása.
-- **1.5.3** `PR` branch `build()` VRAM geometria/textúra `dispose()` takarításának javítása.
-- **1.5.4** `PR` branch `loadCode()` modern `TextDecoder` alapú Base64 dekódolásra cserélése.
-- **1.5.5** Webes `npm test` 100%-os zöld állapotának visszaigazolása minden PR előtt.
+### 0. Fázis — Unity 6 URP Migrációs Alapozás és Motor-illesztés (a `UNITY_MIGRATION_PLAN.md` alapján)
+#### 0.1 Közös `core/` C# mag kiemelése és `netstandard2.1` kompatibilitás
+- **0.1.1** `ThimbleAcres.Sim`, `ThimbleAcres.City` és `ThimbleAcres.Tests` átemelése `z_legacy/godot/` alól a `core/` mappába.
+- **0.1.2** `<TargetFrameworks>netstandard2.1;net8.0</TargetFrameworks>` beállítása a `Sim` és `City` `.csproj` fájlokban.
+- **0.1.3** `Pathfinder.cs` (`PriorityQueue`) kiváltása saját ~30 soros `netstandard2.1`-kompatibilis bináris min-heap (`SimplePriorityQueue`) osztállyal.
+- **0.1.4** `ArgumentNullException.ThrowIfNull` (26 hely) egységesítése belső `Guard.NotNull` / `#if !NET6_0_OR_GREATER` shim-mel.
+- **0.1.5** `System.Text.Json` (4 fájl: `ModLoader`, `SaveCodec`, stb.) `netstandard2.1` kompatibilis NuGet vagy `Newtonsoft.Json` bekötése és `dotnet test` 100% zöld igazolása.
+#### 0.2 Unity 6 (`6000.7.1f1`) URP projekt inicializálása és csomagok
+- **0.2.1** Unity 6 URP 3D projekt inicializálása a `unity/` mappában (`unity-cli` / Unity Hub `6000.7.1f1`).
+- **0.2.2** Alap UPM csomagok bekötése: `com.unity.render-pipelines.universal`, `com.unity.inputsystem`, `com.unity.pipeline`.
+- **0.2.3** `core/` DLL-ek (`dotnet build -f netstandard2.1`) automatikus másolása `unity/Assets/Plugins/ThimbleAcres/` alá (vagy lokális UPM csomag + `.asmdef`).
+- **0.2.4** `Main.unity` és `DevSandbox.unity` alap jelenetek létrehozása és `EditorBuildSettings` beállítása.
+- **0.2.5** `unity command console status` 0-hibás ellenőrzés és alap restore-point commit.
+#### 0.3 Belépési pont (`GameBootstrap`) és mentési/beállítási adapterek
+- **0.3.1** `GameBootstrap : MonoBehaviour` (`Awake`/`Start`/`Update`/`OnDestroy`) megírása a `Main.cs` helyett.
+- **0.3.2** `CompositionRoot`, `FarmSim`, `SimClock`, `SaveManager`, `GameLogger` bekötése a Unity életciklusba.
+- **0.3.3** `Application.persistentDataPath` alapú `IStorage` implementáció (100% mentés- és megosztókód-paritás a Godot verzióval).
+- **0.3.4** `SettingsManager` átírása Unity `Screen`, `QualitySettings` és URP Asset váltásra.
+- **0.3.5** `Locale` (12 sor, 0 motorfüggőség) bekötése élő HU/EN nyelvváltással.
+#### 0.4 Procedurális `MeshBuilder` és balkezes koordináta-adapter
+- **0.4.1** Központi `ProceduralMeshBuilder` megírása (`UnityEngine.Mesh`, `Vector3`, `Color32`, `Vector2`, `int[]`).
+- **0.4.2** Godot jobbkezes → Unity balkezes koordináta- és háromszög winding-order konverzió központosítása (kifordult normálok megelőzése).
+- **0.4.3** `WorldResourcePool` átírása Unity `Mesh` és `Material` cache-re (`Destroy` takarítással).
+- **0.4.4** `TerrainMeshBuilder` és `DioramaWorld` alap domborzat + vízfelület + utak generálása.
+- **0.4.5** `LodController` átültetése Unity `LODGroup` + távolság-alapú dither átmenetre.
+#### 0.5 Makett-generátorok és növény-renderelés (`Makett/*`, `PlotRenderer`)
+- **0.5.1** `MakettHouses` (tanyaház, pajta, siló, kerítés) átültetése `ProceduralMeshBuilder`-re.
+- **0.5.2** `MakettFlora` (fák, bokrok, sövények, téli hó-maszk vertex normálok) átültetése.
+- **0.5.3** `MakettEntities` és `MakettCraft` (állatok, gépek, műhelyek) átültetése.
+- **0.5.4** `PlotRenderer` (9 növényfajta növekedési fázisai) GPU instancinggel (`Graphics.RenderMeshInstanced`).
+- **0.5.5** Dinamikus évszakos színezés és növekedési frissítés allokációmentes `Matrix4x4[]` pufferekkel.
+#### 0.6 A 3 egyedi URP HLSL shader átírása
+- **0.6.1** `Water.shader` (URP Transparent, `wave_speed=1.4`, `wave_scale=2.6`, `u_ice`, Fresnel, ripple, `Metallic=0.06`).
+- **0.6.2** `Foliage.shader` (URP Lit `Cull Off`, vertex X-lengés `u_wind_strength`, vertex color + hó-maszk `u_snow`, `NORMAL.y * 0.85`).
+- **0.6.3** `DitherLod.shader` (URP Lit + 4×4 Bayer screen-space dither `clip()`, `u_fade`, vertex color albedo).
+- **0.6.4** SRP Batcher kompatibilitás (`CBUFFER_START(UnityPerMaterial)`) és GPU Instancing (`#pragma multi_compile_instancing`) mindhárom shaderben.
+- **0.6.5** Vizuális és shader-fordítási ellenőrzés 0 rózsaszín anyaggal és 0 konzolhibával.
+#### 0.7 Fények, URP Volume Post-Processing és Kamera
+- **0.7.1** `SkyLighting` + `NightLights` átírása napszak- és évszakfüggő `Directional Light` + `RenderSettings.ambientLight` vezérlésre.
+- **0.7.2** Kódból épített URP `VolumeProfile`: ACES Filmic Tonemapping, meleg Color Grading, SSAO, finom Bloom.
+- **0.7.3** `RenderQualityManager` (High / Medium / Low URP Asset váltás; 2048px lágy kaszkádolt árnyékok).
+- **0.7.4** `CameraRig` (orbit, zoom, pan, smooth damping) + `TilePicker` (`Physics.Raycast` / matematikai sík-metszés) + New Input System.
+- **0.7.5** `PhotoMode` átírása (`ScreenCapture` + opcionális Depth of Field tilt-shift hatás).
+#### 0.8 Gépek, Környezeti Élet, Particle FX és DSP Audió
+- **0.8.1** `MachineActor` (traktor/kombájn mozgás és aratási animáció) átírása.
+- **0.8.2** `AmbientLife` (madarak, pillangók, környezeti mozgás) átírása.
+- **0.8.3** `WeatherFx` (eső, hó, szél) és `FxSystem` (vetés, pelyva, pénz effektek) kódból konfigurált `ParticleSystem`-mel.
+- **0.8.4** `SynthEngine` átkötése `AudioSource` + `OnAudioFilterRead(float[] data, int channels)`-re (`AudioSettings.outputSampleRate`).
+- **0.8.5** `AudioManager` évszakos zene és SFX triggerelés + WebGL `AudioClip.Create` fallback terv.
+#### 0.9 Kód-alapú UI Toolkit HUD és panelek
+- **0.9.1** `UiThemeBuilder` átírása UI Toolkit (`VisualElement`, inline stílus / kódból generált USS) alapra.
+- **0.9.2** `TitleScreen` (új játék, folytatás, mentés/megosztókód, nyelv, beállítások) megvalósítása.
+- **0.9.3** `HudController` (felső sáv, eszközválasztó, 9 magválasztó, raktár, piac) 1:1 paritással.
+- **0.9.4** `MinimapControl` (`Texture2D` vagy ortografikus `RenderTexture`) + `DebugOverlay` (FPS, memória, tick idő).
+- **0.9.5** Esemény-alapú UI frissítés (0 `OnGUI`, 0 felesleges per-frame allokáció).
+#### 0.10 Multiplatform Build, Mentés-paritás és Fázis 0 Zárás
+- **0.10.1** Windows x64 build és indítási smoke teszt.
+- **0.10.2** Linux x64 (Vulkan + `-force-glcore`) és macOS / Android build profilok előkészítése.
+- **0.10.3** Godot-ban mentett játékállás és megosztókód betöltésének paritás-tesztje Unityben.
+- **0.10.4** Teljes `dotnet test` + Unity konzol 0-hiba ellenőrzés.
+- **0.10.5** Fázis 0 mérföldkő commit és tag a `Unity` ágon.
+
+---
+
+### 1. Fázis — Unity 6 Fejlesztői Környezet, Git Munkafolyamat és CI/Teszt Alapok
+#### 1.1 Branch-stratégia és `Unity` / `Godot` szétválasztás
+- **1.1.1** `Unity` branch (elsődleges Unity 6 URP ág) és `Godot` branch (megőrzött Godot 4.8 ág) szabályainak rögzítése.
+- **1.1.2** `z_legacy/` (`godot/`, `reference/`, `scripts/`) csak olvasható referenciaként való kezelése.
+- **1.1.3** `.gitignore` karbantartása (`unity/`-ra szűkített Unity ignore-ok, hogy `core/` `.csproj`/`.sln` fájlok verziókezeltek maradjanak).
+- **1.1.4** `makett-latvany` és `Docs` ágakkal való szinkronizálási szabályok dokumentálása.
+- **1.1.5** Commit-üzenet és szemantikus verziózási konvenciók rögzítése.
+#### 1.2 Visual Studio, .NET 10 SDK és Unity CLI munkakörnyezet
+- **1.2.1** Visual Studio + Unity Game Development workload összekötése a Unity `6000.7.1f1` External Tools beállításaival.
+- **1.2.2** `.NET 10 SDK` (`10.0.405`) és `core/ThimbleAcres.sln` gyors build/test munkafolyamatának rögzítése.
+- **1.2.3** `unity-cli` (`1.4.0`) + `com.unity.pipeline` parancssori vezérlés (`unity status`, `unity command console status`, `script eval`).
+- **1.2.4** `.editorconfig` és egységes C# kódformázási szabályok alkalmazása `core/` és `unity/Assets/Scripts/` alatt.
+- **1.2.5** Inkrementális domain-reload és Enter Play Mode Options beállítása a gyors Unity iterációhoz.
+#### 1.3 Statikus kódelemzés és architektúra-szigor
+- **1.3.1** `<Nullable>enable</Nullable>` és `<TreatWarningsAsErrors>` a `core/ThimbleAcres.Sim` és `core/ThimbleAcres.City` projektekben.
+- **1.3.2** Roslyn analizátorok (`AnalysisLevel=latest-recommended`) és `netstandard2.1` API-kompatibilitás fordítási ellenőrzése.
+- **1.3.3** Tiltott függőségek ellenőrzése: `Sim` nem hivatkozhat `City`-re és `UnityEngine`-re; `City` nem hivatkozhat `UnityEngine`-re.
+- **1.3.4** Unity `.asmdef` (Assembly Definition) határok kialakítása (`ThimbleAcres.Bootstrap`, `ThimbleAcres.World`, `ThimbleAcres.Audio`, `ThimbleAcres.Ui`).
+- **1.3.5** XML dokumentációs megjegyzések a publikus `core/` API-kon.
+#### 1.4 URP Grafikai Profilok és GPU Kompatibilitás
+- **1.4.1** Három URP Asset létrehozása kódból/beállítással: `URP-DesktopHigh`, `URP-Balanced`, `URP-MobileLow`.
+- **1.4.2** Linear Color Space, HDR, 2x MSAA és 2048px kaszkádolt árnyékok konfigurálása.
+- **1.4.3** SRP Batcher és GPU Instancing profilozása Unity Profilerrel.
+- **1.4.4** Platform-specifikus grafikai API sorrend (Windows DX11/Vulkan, Linux Vulkan/OpenGLCore, Android Vulkan/GLES3).
+- **1.4.5** Alap FPS, draw call és memória `DebugOverlay` bekötése.
+#### 1.5 Referencia és paritás karbantartás
+- **1.5.1** `z_legacy/reference/` és `z_legacy/godot/` mentési formátumok regressziós teszt-készletének rögzítése.
+- **1.5.2** `SaveCodec` és `ShareCodeService` bitpontos kompatibilitásának biztosítása Unity és Godot között.
+- **1.5.3** `GameData` (növények, állatok, kézműves termékek) 1:1 paritás-ellenőrzése.
+- **1.5.4** Webes referencia (`npm test`) futtatásának dokumentálása összehasonlító mérésekhez.
+- **1.5.5** Paritás-checklist karbantartása minden lezárt alrendszernél.
 #### 1.6 Naplózás, diagnosztika és összeomlás-kezelés (`Diagnostics`)
-- **1.6.1** Strukturált, szintezett naplózó (`Trace`, `Info`, `Warn`, `Error`) létrehozása `user://logs/` forgatással.
-- **1.6.2** Nem kezelt C# kivételek (`AppDomain.UnhandledException`) elkapása és crash-dump mentése.
-- **1.6.3** Rendszerinformációk (OS, GPU, Vulkan/GL3 driver, .NET verzió) kiírása indításkor.
-- **1.6.4** Fejlesztői parancssori kapcsolók (`--seed`, `--mode`, `--benchmark`, `--log-level`) feldolgozása.
-- **1.6.5** Determinisztikus reprodukciós napló (seed + parancs-sorozat) hibajelentésekhez.
+- **1.6.1** `GameLogger` bekötése Unity `Application.persistentDataPath/logs/` forgatott fájlokba és `Debug.Log*` csatornára.
+- **1.6.2** `Application.logMessageReceived` és `AppDomain.UnhandledException` crash-dump kezelő.
+- **1.6.3** Rendszerinformációk (`SystemInfo.operatingSystem`, `graphicsDeviceName`, `graphicsDeviceType`, Unity verzió) naplózása indításkor.
+- **1.6.4** Parancssori argumentumok (`Environment.GetCommandLineArgs()`: `--seed`, `--mode`, `--benchmark`, `--log-level`) feldolgozása.
+- **1.6.5** Determinisztikus `ReplayLog` (seed + parancs-sorozat) hibajelentésekhez.
 #### 1.7 Függőség-injektálás és modul-határok (`Architecture`)
-- **1.7.1** Központi `CompositionRoot` / `GameBootstrap` megtervezése globális singletonok kiváltására.
-- **1.7.2** Interfész-alapú időforrás (`IClock`), fájlrendszer (`IStorage`) és véletlenszám (`IRng`) absztrakció.
-- **1.7.3** `GameMode` (`ClassicFarm` vs `CityStrategy`) feature-flag réteg kialakítása.
-- **1.7.4** Modul-függőségi szabályok rögzítése (`Sim` tiszta C#, `City` csak `Sim`-re támaszkodhat).
-- **1.7.5** Életciklus-kezelés (`Initialize`, `Tick`, `Reset`, `Dispose`) egységesítése minden alrendszerben.
+- **1.7.1** `CompositionRoot` és `GameBootstrap` tiszta DI bekötése globális singletonok nélkül.
+- **1.7.2** `IClock`, `IStorage`, `IRng` Unity-specifikus adaptereinek tesztelhető elkülönítése.
+- **1.7.3** `GameMode` (`ClassicFarm` vs `CityStrategy`) feature-flag réteg működtetése.
+- **1.7.4** Modul-határok betartása (`.asmdef` + `core/` DLL).
+- **1.7.5** Egységes `Initialize`, `Tick`, `Reset`, `Dispose` életciklus minden Unity és `core/` alrendszerben.
 #### 1.8 CI folyamatok és automatizált minőségkapuk
-- **1.8.1** GitHub Actions workflow létrehozása `dotnet build` és `dotnet test` futtatására.
-- **1.8.2** Webes `reference/` Node tesztek (`npm test`) párhuzamos futtatása a CI-ban.
+- **1.8.1** GitHub Actions workflow frissítése `core/` (`dotnet build` + `dotnet test`) futtatására.
+- **1.8.2** `netstandard2.1` target fordítási ellenőrzése minden push és PR esetén.
 - **1.8.3** Kódlefedettségi (code coverage) riport generálása a `Sim` és `City` névterekre.
-- **1.8.4** Automatikus licenc- és védjegy-ellenőrző script (tiltott márkanevek szűrése).
-- **1.8.5** Gyors lokális pre-push ellenőrző script (`scripts/check.sh`) HDD-barát futási idővel.
-#### 1.9 Erőforrás-kezelés és HDD-optimalizált build-folyamat
-- **1.9.1** `.godot/imported` és NuGet cache útvonalak optimalizálása lassú HDD I/O csökkentésére.
-- **1.9.2** Inkrementális C# fordítás és felesleges fájlfigyelők kikapcsolása az IDE-ben.
-- **1.9.3** Memória- és CPU-limit profil dokumentálása 12 GB DDR3 + i3-4170 gépre.
-- **1.9.4** Fejlesztői gyorsindítási jelenet (`DevSandbox.tscn`) egyedi alrendszerek izolált teszteléséhez.
-- **1.9.5** Build-idő mérése és 10 másodperc alatti inkrementális célkitűzés rögzítése.
-#### 1.10 Automatizált C# teszt-infrastruktúra (`xUnit`) és fázis-ellenőrzés
-- **1.10.1** `godot/tests/ThimbleAcres.Tests.csproj` létrehozása és solutionhöz adása.
-- **1.10.2** Godot-független `Sim` projekt-hivatkozás beállítása.
-- **1.10.3** Determinisztikus RNG (`SeededRandom`) teszt-segédosztály megírása.
-- **1.10.4** Webes `reference/test/*.mjs` és C# `dotnet test` párhuzamos futtató script.
-- **1.10.5** Alap smoke-tesztek írása a `GameState`, `GameMode` és `CompositionRoot` osztályokra.
+- **1.8.4** Automatikus licenc- és védjegy-ellenőrző ellenőrzés.
+- **1.8.5** Opcionális Unity headless build / EditMode teszt lépés előkészítése (`game-ci/unity-builder` vagy lokális `unity test`).
+#### 1.9 Gyors iteráció és fejlesztői sandbox (`DevSandbox.unity`)
+- **1.9.1** `DevSandbox.unity` jelenet egyedi makettek, shaderek és FX-ek izolált teszteléséhez.
+- **1.9.2** `core/` DLL újrafordító és másoló parancs (`dotnet build -f netstandard2.1`) 5 másodperc alatti iterációval.
+- **1.9.3** Unity Profiler markerek (`ProfilerMarker`) elhelyezése a szimulációs tick és mesh-építés köré.
+- **1.9.4** Memória- és GC-allokáció ellenőrzés (`0 B/frame` cél az `Update` és `OnAudioFilterRead` ciklusban).
+- **1.9.5** `unity-cli` gyors ellenőrző parancsok dokumentálása.
+#### 1.10 Automatizált teszt-infrastruktúra (`xUnit` + Unity Test Framework)
+- **1.10.1** `core/ThimbleAcres.Tests/ThimbleAcres.Tests.csproj` (16+ xUnit tesztosztály) zöld futtatása.
+- **1.10.2** Unity Test Framework (EditMode + PlayMode) alap teszt-assembly beállítása `unity/Assets/Tests/` alatt.
+- **1.10.3** `SeededRandom` determinisztikus teszt-segédosztály használata Unity PlayMode smoke tesztekhez is.
+- **1.10.4** Egységes lokális teszt-futtató parancs (`dotnet test core/ThimbleAcres.Tests` + `unity test`).
+- **1.10.5** Alap smoke-tesztek a `GameBootstrap`, `ProceduralMeshBuilder`, `GameState` és `CompositionRoot` osztályokra.
 
 ### 2. Fázis — Tiszta C# szimulációs adatmodell és térképgenerátor (`Sim`)
 #### 2.1 Játékadatok és konstansok (`GameData.cs`)

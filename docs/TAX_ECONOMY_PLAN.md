@@ -1,8 +1,10 @@
-# Adózási és Gazdasági Modul Terv (HU / EU / USA + Többkulcsos Adózás)
+# Adózási és Gazdasági Modul Terv — Unity 6 (URP) Kiadás (HU / EU / USA + Többkulcsos Adózás)
+
+> **Előfeltétel:** Ez a terv a [UNITY_MIGRATION_PLAN.md](UNITY_MIGRATION_PLAN.md) (Godot 4 → Unity 6 URP migrációs terv) **utánra** igazított, Unity 6-ra szabott gazdasági és adózási terv. A 0. fázis a Unity-specifikus integrációs alapokat, az 1. fázis pedig a `core/ThimbleAcres.City/Economy/` (`netstandard2.1;net8.0`) architektúrát rögzíti.
 
 ## Cél
 
-Az alapjáték (Fázis 1–10) átemelése után, a **Tanya → Falu → Város** fejlődési ívhez illeszkedve egy tiszta, Godot-független C# **Adózási és Gazdasági modul** (`godot/src/City/Economy/`) kialakítása.
+A Unity 6 alapjáték átemelése után, a **Tanya → Falu → Város** fejlődési ívhez illeszkedve egy tiszta, motorfüggetlen C# (`netstandard2.1;net8.0`) **Adózási és Gazdasági modul** (`core/ThimbleAcres.City/Economy/`) és a hozzá tartozó, 100%-ban kódból épített Unity UI Toolkit felület (`unity/Assets/Scripts/Ui/EconomyPanel.cs`) kialakítása.
 
 A játékos:
 - Választhat **Magyarország (HU)**, **EU (Progresszív)** vagy **USA (Szövetségi + Helyi)** adórendszer-sablon közül (vagy teljesen egyedit építhet).
@@ -19,8 +21,8 @@ A játékos:
 > - **Fokozatos feloldás (Tanya → Falu):** A Tanya korszakban egyszerűsített őstermelői adómentesség van érvényben; a teljes önkormányzati adó- és költségvetési panel a **Falu** szint elérésével (első áram ÉS víz közmű) nyílik meg.
 > - **Pénznem:** Az adósablonnal együtt vált a pénznem is (**HU → Ft**, **EU → €**, **USA → \$**).
 > - **Adóváltoztatási sokk:** A túl gyakori napi adóugráltatás csökkenti a **Befektetői bizalom** indexet, ami fékezi az új vállalkozások és lakosok érkezését.
-> - **Elkülönítés:** A teljes modul a `godot/src/City/Economy/` névtérben él, így a `ClassicFarm` mód és a `godot/src/Sim/` teljesen független marad tőle.
-> - **Felület (UI) egységessége:** A játék alapfelülete egyelőre **az eredeti webes projekt felületének** (`reference/index.html`, `css/style.css`, `js/ui.js`) hű átemelése; a gazdasági és adópanel (`EconomyPanel`) is pontosan ennek az elrendezéséhez, színpalettájához és vizuális stílusához igazodik.
+> - **Elkülönítés (`core/` vs `unity/`):** A teljes üzleti logika a `core/ThimbleAcres.City/Economy/` névtérben él (`using UnityEngine;` tilos), a `ClassicFarm` mód és a `core/ThimbleAcres.Sim/` teljesen független marad tőle.
+> - **Felület (UI) egységessége:** A Unity **UI Toolkit** alapú `EconomyPanel` 100%-ban kódból készül (külső grafikai assetek nélkül), illeszkedve az alap HUD vizuális nyelvéhez.
 
 ---
 
@@ -29,11 +31,11 @@ A játékos:
 ```mermaid
 flowchart LR
     Preset["TaxPresets (HU / EU / USA / Custom)"] --> Policy["TaxPolicy (Sávok, ÁFA, TAO, Helyi adók)"]
-    UI["Ui/EconomyPanel (Napi csúszkák, sáv-szerkesztő, grafikonok)"] -->|Napi módosítás| Policy
-    Policy --> Engine["TaxEngine (Progresszív számítás, napi beszedés)"]
-    Sim["FarmSim / CitySim (Lakosság, vállalkozások, piac)"] --> Engine
-    Engine --> Budget["BudgetManager (Bevételek, kiadások, hitelek/kötvények)"]
-    Engine --> Macro["EconomySim (Elégedettség, Laffer-hatás, bizalom, infláció)"]
+    UI["unity/Assets/Scripts/Ui/EconomyPanel (UI Toolkit)"] -->|Napi módosítás| Policy
+    Policy --> Engine["core/City/Economy/TaxEngine (netstandard2.1)"]
+    Sim["core/Sim/FarmSim + CitySim"] --> Engine
+    Engine --> Budget["BudgetManager (Bevételek, kiadások, kötvények)"]
+    Engine --> Macro["EconomySim (Elégedettség, Laffer, bizalom, infláció)"]
     Macro --> Sim
 ```
 
@@ -51,12 +53,76 @@ flowchart LR
 
 ---
 
-## Részletes 15 Fázisú Fejlesztési Terv (15 × 10 × 5)
+## Részletes 16 Fázisú Fejlesztési Terv (0–15. Fázis, 10 × 5 bontásban)
 
-### 1. Fázis — Adómodell alapok, adattípusok és elkülönített `City/Economy` architektúra
+### 0. Fázis — Unity 6 (`6000.7.1f1`) Integrációs Alapok az Adó- és Gazdasági Modulhoz
+#### 0.1 `core/ThimbleAcres.City` multi-target és IL2CPP/AOT felkészítés
+- **0.1.1** `core/ThimbleAcres.City/ThimbleAcres.City.csproj` átállítása `<TargetFrameworks>netstandard2.1;net8.0</TargetFrameworks>` módra.
+- **0.1.2** `decimal`, `readonly record struct` (`TaxBracket`, `Money`) IL2CPP / AOT kompatibilitásának ellenőrzése (nincs dinamikus `Reflection.Emit`).
+- **0.1.3** JSON szerializáció (`TaxPolicy`, `MonthlyTaxReport`) egységesítése a `Sim` magban választott `netstandard2.1`-kompatibilis JSON réteggel.
+- **0.1.4** `ThimbleAcres.City.dll` automatikus beemelése `unity/Assets/Plugins/ThimbleAcres/` alá.
+- **0.1.5** `link.xml` előkészítése IL2CPP code-stripping ellen a szerializált adó-DTO osztályokra.
+#### 0.2 Unity `GameBootstrap` és életciklus-bekötés
+- **0.2.1** `EconomyController` (vékony Unity adapter) bekötése a `GameBootstrap` inicializálási láncába.
+- **0.2.2** `GameMode.ClassicFarm` vs `GameMode.CityStrategy` futásidejű kapcsoló bekötése (`NullEconomyService` esetén 0 overhead).
+- **0.2.3** Napi (`OnDayChanged`) és havi (`OnMonthClosed`) szimulációs tick események bekötése a Unity főszálára.
+- **0.2.4** `Application.persistentDataPath` alapú mentés és auditnapló-tárolás összekötése a `SaveManager`-rel.
+- **0.2.5** Jelenetváltás és `OnDestroy` tiszta esemény-leiratkozás (memóriaszivárgás kizárása).
+#### 0.3 Kód-alapú Unity UI Toolkit (`EconomyPanel`) váz
+- **0.3.1** `unity/Assets/Scripts/Ui/EconomyPanel.cs` létrehozása külső grafikai assetek nélkül, tiszta C# `VisualElement` fával.
+- **0.3.2** Közös `UiThemeBuilder` paletta és tipográfia újrahasznosítása (1:1 illeszkedés a fő HUD-hoz).
+- **0.3.3** Adócsúszkák (`Slider`), sáv-szerkesztő sorok és sablon-választó gombok (`HU` / `EU` / `USA` / `Custom`) alap komponensei.
+- **0.3.4** Kódból rajzolt grafikon-konténer (`VisualElement.generateVisualContent` / `Painter2D` Vector API) havi trendekhez és Laffer-görbéhez.
+- **0.3.5** Reszponzív elrendezés Desktop (16:9 / 16:10) és mobil/tablet képarányokra.
+#### 0.4 Adatkötés (Binding) és főszál-biztonság
+- **0.4.1** Read-only `EconomyViewModel` pillanatkép a `core/` és a Unity UI réteg közé.
+- **0.4.2** Debounce / piszkozat-kezelés csúszka-húzás közben (csak jóváhagyáskor vagy elengedéskor fut `ApplyPolicy`).
+- **0.4.3** Allokációmentes string-formázás és csak változáskor történő UI-frissítés (dirty flag).
+- **0.4.4** `MacroAlert` és `BudgetWarning` események bekötése Unity toast/értesítési sávra.
+- **0.4.5** UI-hiba izoláció: hibás UI callback nem állíthatja le a `FarmSim` / `EconomySim` ciklust.
+#### 0.5 Pénznem, lokalizáció és `CultureInfo` platform-biztonság
+- **0.5.1** `HU (Ft)`, `EU (€)`, `USA ($)` pénznem-formázás tesztelése Windows, Linux, macOS, Android és WebGL `CultureInfo` eltérésekre.
+- **0.5.2** `InvariantCulture`-alapú determinisztikus mentés + külön megjelenítési formázó (`ToDisplayString`).
+- **0.5.3** `Locale` (HU / EN) adózási szótárkulcsok előkészítése élő nyelvváltással.
+- **0.5.4** Rövidített nagy számok (`1,2M Ft`, `450k €`) egységes megjelenítése UI Toolkit labeleken.
+- **0.5.5** Jobbra igazított táblázatos számformátum (monospace / tabular numerals) a költségvetési sorokhoz.
+#### 0.6 Unity Profiler és teljesítmény-keretek
+- **0.6.1** `ProfilerMarker` bekötése a napi adóbeszedésre (`Economy.DailyTick`) és havi zárásra (`Economy.MonthlyClose`).
+- **0.6.2** Teljesítménycél rögzítése: napi gazdasági tick < 0,2 ms, 0 B GC allokáció normál napokon.
+- **0.6.3** `DebugOverlay` bővítése gazdasági diagnosztikai sorral (napi bevétel, infláció, bizalom, tick idő).
+- **0.6.4** 10 éves (3 600 napos) gyorsított stressz-teszt futtatása `DevSandbox.unity` alatt.
+- **0.6.5** Memória-profilozás gyűrűs pufferekkel (`PolicyAuditLog`, havi előzmények).
+#### 0.7 Hang- és vizuális visszacsatolás Unityben
+- **0.7.1** Adóbeszedés, havi zárás és riasztások (`MacroAlert`) bekötése a procedurális `AudioManager` / `SynthEngine` SFX-ekhez.
+- **0.7.2** Vizuális visszacsatolás a 3D diorámán (pl. növekedési/elvándorlási jelzők, ünnepi vagy figyelmeztető FX).
+- **0.7.3** Színkódolt egyenleg-jelzők (zöld többlet, sárga figyelmeztetés, piros hiány) a HUD felső sávján.
+- **0.7.4** Billentyűparancs (New Input System) az `EconomyPanel` gyors megnyitásához/bezárásához.
+- **0.7.5** Fotó mód (`PhotoMode`) esetén az `EconomyPanel` automatikus elrejtése.
+#### 0.8 Mentés, megosztókód és visszafelé kompatibilitás
+- **0.8.1** `TaxPolicy` és `BudgetState` opcionális szekcióként való beágyazása a közös `SaveCodec` JSON-ba.
+- **0.8.2** Régi (adómodul nélküli) Godot/Web mentések hibamentes betöltése alapértelmezett őstermelői állapottal.
+- **0.8.3** Adó-sablon export/import (megosztókód) támogatása a vágólapra (`GUIUtility.systemCopyBuffer`).
+- **0.8.4** Sérült gazdasági mentési blokk esetén biztonságos visszaállás alapértelmezett `HU` sablonra.
+- **0.8.5** Mentés-verziószám és migrációs teszt hozzáadása a `SaveTests.cs`-hez.
+#### 0.9 Fejlesztői sandbox és gyors tesztelhetőség
+- **0.9.1** `DevSandbox.unity` gazdasági teszt-előbeállítás (azonnali Falu/Város szint, 100× sebesség).
+- **0.9.2** `unity command script eval` diagnosztikai parancsok az adókulcsok és makromutatók élő kiolvasásához.
+- **0.9.3** Determinisztikus seed-alapú 100 napos szimulációs snapshot összehasonlítás.
+- **0.9.4** Lokális `dotnet test` futtatása Unity Editor megnyitása nélkül (< 3 mp).
+- **0.9.5** Unity PlayMode füstteszt az `EconomyPanel` megnyitására és csúszka-módosításra.
+#### 0.10 Fázis 0 minőségkapu és dokumentáció
+- **0.10.1** `core/ThimbleAcres.City` 0 warning + 0 error `netstandard2.1` és `net8.0` targeten is.
+- **0.10.2** Unity konzol 0 hiba (`unity command console status`) az integrált DLL-lel.
+- **0.10.3** `ClassicFarm` regressziós ellenőrzés (semmilyen adó-UI vagy adólevonás nem jelenik meg).
+- **0.10.4** Architektúra-teszt: `core/ThimbleAcres.City` nulla referenciát tartalmaz `UnityEngine`-re.
+- **0.10.5** Fázis 0 lezáró commit a `Unity` ágon.
+
+---
+
+### 1. Fázis — Adómodell alapok, adattípusok és elkülönített `core/City/Economy` architektúra
 #### 1.1 Névtér és modulhatárok
-- **1.1.1** `godot/src/City/Economy/` könyvtár és `ThimbleAcres.City.Economy` névtér létrehozása.
-- **1.1.2** Godot-függetlenség rögzítése (`using Godot;` tilos, tiszta .NET 8 C#).
+- **1.1.1** `core/ThimbleAcres.City/Economy/` könyvtár és `ThimbleAcres.City.Economy` névtér létrehozása.
+- **1.1.2** Motorfüggetlenség rögzítése (`using UnityEngine;` és `using Godot;` tilos, tiszta `netstandard2.1;net8.0` C#).
 - **1.1.3** Interfészek definiálása (`IEconomyDataProvider`, `ITaxSink`) a `CityModule` és `FarmSim` közötti tiszta kommunikációhoz.
 - **1.1.4** `GameMode.ClassicFarm` esetén a gazdasági modul teljes kikapcsolhatóságának (Null Object pattern) biztosítása.
 - **1.1.5** Összes pénzügyi számítás `decimal` (vagy determinisztikus fixpontos) pontosságának és kerekítési szabályának (`MidpointRounding.ToEven`) rögzítése.
@@ -101,7 +167,7 @@ flowchart LR
 - **1.8.2** Determinisztikus véletlenszám-forrás (`IEconomyRng`) injektálása a külső konjunktúra-hullámokhoz.
 - **1.8.3** Súlyösszeg-ellenőrző segédfüggvény (pl. elégedettségi súlyok összege pontosan 1.0).
 - **1.8.4** `EconomyClock` absztrakció a játékidő és a gazdasági ciklusok szinkronizálásához.
-- **1.8.5** Architektúra-ellenőrző szabály: a `City/Economy` nem hivatkozhat sem a `Godot`, sem a `Ui` névtérre.
+- **1.8.5** Architektúra-ellenőrző szabály: a `core/City/Economy` nem hivatkozhat sem a `UnityEngine`, sem a `Ui` névtérre.
 #### 1.9 Hibakezelés és védőkorlátok (`EconomyGuard.cs`)
 - **1.9.1** Túlcsordulás elleni védelem (`checked` blokkok vagy `Clamp` korlátok) extrém hosszú futásoknál.
 - **1.9.2** Hibás külső bemenet esetén automatikus szanálás és `MacroAlert` naplózás kivétel-összeomlás helyett.
@@ -109,11 +175,11 @@ flowchart LR
 - **1.9.4** Eseménykezelők (subscribers) hibáinak elszigetelése, hogy UI-hiba ne állítsa meg a szimulációt.
 - **1.9.5** Diagnosztikai önellenőrzés (`RunSelfCheck()`) debug buildekben.
 #### 1.10 Alap xUnit tesztcsomag és architektúra-tesztek
-- **1.10.1** `TaxModelsTests.cs` és `MoneyTests.cs` létrehozása a `godot/tests/` projektben.
+- **1.10.1** `TaxModelsTests.cs` és `MoneyTests.cs` létrehozása a `core/ThimbleAcres.Tests/` projektben.
 - **1.10.2** `TaxValidator` szélsőérték-tesztek (átfedő sávok, 0%, 100%, negatív, `NaN`, üres lista).
 - **1.10.3** `TaxPolicy` mély másolás (deep clone), egyenlőség és audit-diff tesztje.
 - **1.10.4** Esemény-elsütés sorrendjének és hibaelnyelésének ellenőrzése.
-- **1.10.5** `ClassicFarm` függetlenségi és névtér-határ (reflection) teszt (nulla referencia `Sim/` és `Godot` irányból).
+- **1.10.5** `ClassicFarm` függetlenségi és névtér-határ (reflection) teszt (nulla referencia `Sim/` és `UnityEngine` irányból).
 
 ### 2. Fázis — Ország-sablonok (HU / EU / USA) és pénznem-kezelés
 #### 2.1 Magyarország (`HU`) sablon (`TaxPresets.cs`)
