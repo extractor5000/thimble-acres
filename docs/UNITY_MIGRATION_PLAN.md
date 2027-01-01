@@ -1,9 +1,10 @@
 # Thimble Acres — Godot 4 (C#) → Unity 6 (URP) Migrációs Terv
 
-> **Állapot:** Tervezet / Opcionális átállási terv  
+> **Állapot:** Aktív átállási terv (`Unity` ág — a `Godot` ágból leágaztatva)  
 > **Forrás projekt:** `godot/` (Godot 4.8 .NET / C#, `net8.0` mag + `net10.0` host)  
-> **Cél motor:** Unity 6 LTS (6000.x) + Universal Render Pipeline (URP)  
-> **Célplatformok:** Windows, Linux, macOS, Android (+ opcionálisan iOS / WebGL)
+> **Cél motor:** Unity 6 (**`6000.7.1f1`**, telepítve) + Universal Render Pipeline (URP)  
+> **Célplatformok:** Windows, Linux, macOS, Android (+ opcionálisan iOS / WebGL)  
+> **Asset-helyzet:** `godot/assets/` üres (100%-ban procedurális 3D geometria és DSP audió — nincs külső FBX/textúra migrációs teher)
 
 ---
 
@@ -23,23 +24,23 @@ Ez a dokumentum azt rögzíti, hogyan lehet a **Thimble Acres (Tenyérnyi Tanya)
 
 ---
 
-## 2. Kódbázis-leltár: Mi vihető át és mi írandó újra?
+## 2. Kódbázis-leltár (pontosított, `Unity` ág elemzése alapján)
 
-A projekt legnagyobb előnye, hogy a szimuláció és a tesztek már most le vannak választva a Godot motorról (`ThimbleAcres.Sim.csproj`, `ThimbleAcres.City.csproj`, `ThimbleAcres.Tests.csproj`).
+A kódbázis összesen **74 `.cs` fájlból** áll (~8 750 sor; tesztek nélkül 58 fájl, ~7 810 sor). Ebből **29 fájl (~4 357 sor, a nem-teszt kód ~56%-a) 100%-ban Godot-mentes**, a motorhoz kötött prezentációs réteg pedig mindössze **29 fájl (~3 453 sor)**.
 
-| Réteg / Mappa | Jelenlegi hely | Újrahasznosíthatóság | Megjegyzés Unityhez |
-| :--- | :--- | :--- | :--- |
-| **Szimulációs mag** (`FarmSim`, `FarmMap`, `PlotSystem`, `MarketSim`, `Fleet`, `Pathfinder`, `SpatialGrid`, `EventsSim`, `SimClock`, `SimCommands`, `FarmLedger`, `Money`, `GameData`, `GameState`, `DataValidator`, `ModLoader`, `Save/*`, `I18n/LocaleEngine`, `Diagnostics/*`, `Architecture/*`) | `godot/src/Sim/` | **~95–100%** | Motorfüggetlen C#. **`netstandard2.1` + C# 9 kompatibilitási igazítás szükséges!** |
-| **Város modul** (`CityModule`) | `godot/src/City/` | **~100%** | Motorfüggetlen C#, ugyanaz a `netstandard2.1` igazítás kell. |
-| **Unit tesztek** (14 tesztosztály) | `godot/tests/` | **~100%** | Továbbra is futtatható sima `dotnet test`-tel Unity Editor nélkül. |
-| **DSP Audió mag** (`SynthEngine`, `AudioManager`) | `godot/src/Audio/` | **~75%** | A 16-csatornás, allokációmentes DSP logika marad; `AudioStreamGeneratorPlayback` helyett Unity `OnAudioFilterRead` (WebGL-nél külön figyelem!). |
-| **Beállítások & I18n wrapper** (`SettingsManager`, `Locale`) | `godot/src/SettingsManager.cs`, `godot/src/I18n/` | **~60%** | JSON/mentés marad; `Viewport`/`DisplayServer` → `Screen`/`QualitySettings`/URP. |
-| **Shaderek** (`water`, `foliage`, `dither_lod`) | `godot/shaders/` | **~50% (logika 1:1)** | Mindössze 3 rövid (19–30 soros) `.gdshader` fájl; könnyen átírható URP HLSL-re vagy Shader Graph-ra. |
-| **Belépési pont** (`Main.cs`) | `godot/src/Main.cs` | **Újraírandó** | Unity `GameBootstrap : MonoBehaviour` (`Awake`/`Start`/`Update`). |
-| **3D Dioráma & Makett generátorok** (`DioramaWorld`, `TerrainMeshBuilder`, `PlotRenderer`, `Makett/*`, `WorldResourcePool`, `LodController`) | `godot/src/World/` | **Újraírandó (algoritmusok maradnak)** | `SurfaceTool`/`ArrayMesh`/`MultiMeshInstance3D` → Unity `Mesh` API, `LODGroup`, `Graphics.RenderMeshInstanced`. |
-| **Fények, Kamera, FX** (`SkyLighting`, `NightLights`, `ArtDirection`, `RenderQualityManager`, `CameraRig`, `TilePicker`, `PhotoMode`, `MachineActor`, `AmbientLife`, `WeatherFx`, `FxSystem`) | `godot/src/World/` | **Újraírandó** | URP `Volume` (ACES, Bloom, SSAO, DoF), `Light`, `ParticleSystem`, Raycast, New Input System. |
-| **UI / HUD** (`HudController`, `TitleScreen`, `MinimapControl`, `UiThemeBuilder`, `DebugOverlay`) | `godot/src/Ui/` | **Újraírandó** | **UI Toolkit (UXML + USS)** ajánlott (legközelebb áll a Godot Control + kódos theme szemlélethez), alternatíva: uGUI + TextMeshPro. |
-| **Jelenetek** (`Main.tscn`, `DevSandbox.tscn`) | `godot/scenes/` | **Újraírandó** | Unity `.unity` scene-ek. |
+| Réteg / Mappa | Jelenlegi hely | Fájl / Sor | Újrahasznosíthatóság | Megjegyzés Unityhez |
+| :--- | :--- | :---: | :--- | :--- |
+| **Szimulációs mag** (`FarmSim`, `FarmMap`, `PlotSystem`, `MarketSim`, `Fleet`, `Pathfinder`, `SpatialGrid`, `EventsSim`, `SimClock`, `SimCommands`, `FarmLedger`, `Money`, `GameData`, `GameState`, `DataValidator`, `ModLoader`, `Save/*`, `I18n/LocaleEngine`, `Diagnostics/*`, `Architecture/*`) | `godot/src/Sim/` | 27 fájl / ~4 321 sor | **~98–100%** | 0 `using Godot;`. Pontos `netstandard2.1` eltérések lentebb! |
+| **Város modul** (`CityModule`) | `godot/src/City/` | 1 fájl / 24 sor | **100%** | 0 `using Godot;`. |
+| **I18n wrapper** (`Locale`) | `godot/src/I18n/Locale.cs` | 1 fájl / 12 sor | **100%** | 0 `using Godot;` — közvetlenül átvihető. |
+| **Unit tesztek** (**16** tesztosztály, xUnit 2.9.2) | `godot/tests/` | 16 fájl / ~938 sor | **100%** | 0 `using Godot;`, `dotnet test`-tel Unity Editor nélkül fut. |
+| **DSP Audió mag** (`SynthEngine` 177, `AudioManager` 83) | `godot/src/Audio/` | 2 fájl / 260 sor | **~75%** | A DSP logika marad; `AudioStreamGeneratorPlayback` → Unity `OnAudioFilterRead` (WebGL-nél külön figyelem!). |
+| **Beállítások** (`SettingsManager`) | `godot/src/SettingsManager.cs` | 1 fájl / 76 sor | **~60%** | JSON/mentés marad; `Viewport`/`DisplayServer` → `Screen`/`QualitySettings`/URP. |
+| **Shaderek** (`water` 29, `foliage` 19, `dither_lod` 19) | `godot/shaders/` | 3 fájl / 67 sor | **Logika 1:1** | 3 rövid `.gdshader` → URP HLSL / Shader Graph (pontos uniformok lentebb). |
+| **Belépési pont** (`Main.cs`) | `godot/src/Main.cs` | 1 fájl / 459 sor | **Újraírandó** | Unity `GameBootstrap : MonoBehaviour` (`Awake`/`Start`/`Update`). |
+| **3D Dioráma, Makett, Fények, Kamera, FX** (`PlotRenderer` 306, `CameraRig` 188, `DioramaWorld` 181, `Makett/*` 504, `SkyLighting` 108, `TerrainMeshBuilder` 91, `Fx/*` 171, stb.) | `godot/src/World/` | 20 fájl / ~2 163 sor | **Újraírandó (algoritmusok maradnak)** | `SurfaceTool`/`ArrayMesh`/`MultiMeshInstance3D` → Unity `Mesh` API, `LODGroup`, `Graphics.RenderMeshInstanced`, URP `Volume`, `ParticleSystem`, New Input System. |
+| **UI / HUD** (`HudController` 218, `TitleScreen` 94, `UiThemeBuilder` 77, `DebugOverlay` 60, `MinimapControl` 54) | `godot/src/Ui/` | 5 fájl / 503 sor | **Újraírandó** | **UI Toolkit (UXML + USS)** ajánlott (legközelebb áll a Godot Control + kódos theme szemlélethez), alternatíva: uGUI + TextMeshPro. |
+| **Jelenetek** (`Main.tscn`, `DevSandbox.tscn`) | `godot/scenes/` | 2 fájl | **Újraírandó** | Unity `.unity` scene-ek. |
 
 ---
 
@@ -71,10 +72,15 @@ thimble-acres/
 └── docs/                         # Tervek és dokumentáció
 ```
 
-### Kritikus technikai eltérések (Godot vs. Unity)
-1. **`.NET` és C# verzió:**  
-   A `ThimbleAcres.Sim.csproj` jelenleg `net8.0` + `<LangVersion>latest</LangVersion>`. Unity 6-ban a Mono/IL2CPP scripting backend **`netstandard2.1`** API-t és alapértelmezetten **C# 9.0** nyelvi szintet támogat.
-   - *Megoldás:* A `Sim` és `City` projekteket `<TargetFrameworks>netstandard2.1;net8.0</TargetFrameworks>` módba kell állítani, és ki kell gyomlálni az esetleges C# 10–13 szintaxist (pl. collection expressions `[...]`, primary constructors, `required`, `ArgumentNullException.ThrowIfNull`, `System.Text.Json` hiányzó részei — szükség esetén `Newtonsoft.Json` vagy forrás-kompatibilis `System.Text.Json` csomag).
+### Kritikus technikai eltérések (Godot vs. Unity — pontosított lista)
+1. **`.NET` és C# verzió (konkrét találatok `Sim` + `City`-ben):**  
+   A `ThimbleAcres.Sim.csproj` és `ThimbleAcres.City.csproj` jelenleg `net8.0` + `<LangVersion>latest</LangVersion>` + `<ImplicitUsings>enable</ImplicitUsings>`. Unity 6-ban a Mono/IL2CPP **`netstandard2.1`** BCL API-t támogat.
+   - **Előfordordított `netstandard2.1` DLL stratégia (ajánlott):** A `.NET 10 SDK`-val (`dotnet build -f netstandard2.1`) fordított DLL-ekben a **file-scoped namespace-ek (28 fájl)** és a **`record struct`-ok (19 db)** módosítás nélkül maradhatnak! (Csak akkor kell őket átírni C# 9-re, ha nyers `.cs` forrásként, `.asmdef`-fel emeljük be a Unitybe.)
+   - **Tényleges `netstandard2.1` API-hiányok, amiket Fázis 0-ban javítani kell:**
+     - `PriorityQueue<TElement, TPriority>` (`Pathfinder.cs:12`, 1 hely) → nincs `netstandard2.1`-ben; egy ~30 soros belső bináris min-heap (`SimplePriorityQueue`) megoldja.
+     - `ArgumentNullException.ThrowIfNull(...)` (26 hely) → egy belső `Guard.NotNull` vagy `#if !NET6_0_OR_GREATER` shim megoldja.
+     - `System.Text.Json` (4 fájl, pl. `ModLoader.cs`, `SaveCodec.cs`) → `netstandard2.1`-hez NuGet csomagként beemelendő, vagy átállás `Newtonsoft.Json`-ra (`com.unity.nuget.newtonsoft-json`).
+     - *(Megjegyzés: a 13 db `Math.Clamp` hívás része a `netstandard2.1`-nek, nem igényel módosítást.)*
 2. **Koordináta-rendszer (Jobbkezes vs. Balkezes):**  
    - Godot: jobbkezes (`+X` jobbra, `+Y` fel, `-Z` előre).
    - Unity: balkezes (`+X` jobbra, `+Y` fel, `+Z` előre).
@@ -106,10 +112,10 @@ thimble-acres/
 - [ ] `Makett/*` modulok (`MakettHouses`, `MakettFlora`, `MakettEntities`, `MakettCraft`) átültetése.
 - [ ] `PlotRenderer` (9 növényfajta növekedési fázisai, GPU instancing `Graphics.RenderMeshInstanced`-del vagy `MeshCombine`-nal).
 - [ ] `LodController` és `WorldResourcePool` (anyag/mesh cache + `LODGroup`).
-- [ ] A 3 egyedi shader átírása URP-re:
-  - `water.gdshader` → URP Transparent Lit/Unlit HLSL vagy Shader Graph (hullámzás, Fresnel, `u_ice` jég-átmenet).
-  - `foliage.gdshader` → URP Lit + vertex sway (`u_wind_strength`), vertex color + hó-maszk (`u_snow`, `NORMAL.y`).
-  - `dither_lod.gdshader` → URP Lit + 4×4 Bayer screen-space dither `clip()` (`u_fade`).
+- [ ] A 3 egyedi shader átírása URP-re (a meglévő `.gdshader`-ek pontos paramétereivel):
+  - `water.gdshader` (29 sor) → URP Transparent (`blend_mix`, `depth_draw_opaque`), világkoordinátás sin/cos vertex hullámzás (`wave_speed=1.4`, `wave_scale=2.6`, `u_ice` csillapítással), Fresnel + ripple + `water_color`/`ice_color` keverés, `Smoothness` (`1 - Roughness`: 0.88→0.70), `Metallic = 0.06`.
+  - `foliage.gdshader` (19 sor) → URP Lit `Cull Off`, vertex X-irányú szél-lengés (`u_wind_strength=0.4`, `max(0, y)` súlyozással), vertex color (`COLOR.rgb`) + hó-maszk felfelé néző normálokon (`u_snow`, `snow_color`, `NORMAL.y * 0.85`), `Roughness = 0.9`.
+  - `dither_lod.gdshader` (19 sor) → URP Lit + 4×4 Bayer screen-space dither `clip()` (`u_fade`), vertex color albedo, `Roughness = 0.88`.
 
 ### Fázis 3 — Fények, Post-processing, Kamera és Interakció (2–4 nap)
 - [ ] `SkyLighting` + `NightLights` (napszak- és évszakfüggő `Directional Light`, égbolt/ambient színátmenetek, esti lámpák).

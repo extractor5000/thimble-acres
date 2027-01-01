@@ -1,4 +1,39 @@
-# Godot 4+ specific ignores
+# Unity 6 specific ignores (scoped to unity/ so core/ .csproj/.sln remain tracked)
+unity/[Ll]ibrary/
+unity/[Tt]emp/
+unity/[Oo]bj/
+unity/[Bb]uild/
+unity/[Bb]uilds/
+unity/[Ll]ogs/
+unity/[Uu]ser[Ss]ettings/
+unity/[Mm]emoryCaptures/
+unity/[Rr]ecordings/
+unity/Assets/AssetStoreTools*
+unity/*.csproj
+unity/*.unityproj
+unity/*.sln
+unity/*.suo
+unity/*.tmp
+unity/*.user
+unity/*.userprefs
+unity/*.pidb
+unity/*.booproj
+unity/*.svd
+unity/*.pdb
+unity/*.mdb
+unity/*.opendb
+unity/*.VC.db
+unity/*.pidb.meta
+unity/*.pdb.meta
+unity/*.mdb.meta
+unity/sysinfo.txt
+unity/*.apk
+unity/*.aab
+unity/*.unitypackage
+unity/*.app
+unity/crashlytics-build.properties
+
+# Godot 4+ specific ignores (z_legacy/godot/)
 .godot/
 .mono/
 data_*/
@@ -18,8 +53,9 @@ export/
 builds/
 dist/
 
-# Node (reference/)
+# Node (z_legacy/reference/)
 reference/node_modules/
+z_legacy/reference/node_modules/
 
 # OS / Editor
 .DS_Store
