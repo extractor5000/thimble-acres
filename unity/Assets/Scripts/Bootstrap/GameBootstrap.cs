@@ -31,9 +31,9 @@ namespace ThimbleAcres.Unity.Bootstrap
 
             LaunchOptions options = LaunchOptions.Parse(Environment.GetCommandLineArgs());
             int seed = options.Seed ?? defaultSeed;
-            GameMode mode = options.Mode ?? (cityStrategyMode ? GameMode.CityStrategy : GameMode.ClassicFarm);
+            GameMode mode = cityStrategyMode ? GameMode.CityStrategy : options.Mode;
 
-            GameLogger logger = new GameLogger(Path.Combine(logsDir, "thimble-acres.log"), options.LogLevel);
+            IGameLogger logger = new GameLogger(options.LogLevel, Path.Combine(logsDir, "thimble-acres.log"));
             UnityClock unityClock = new UnityClock();
             UnityStorage unityStorage = new UnityStorage(Application.persistentDataPath);
 

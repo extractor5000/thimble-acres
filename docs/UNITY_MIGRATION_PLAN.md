@@ -136,8 +136,8 @@ thimble-acres/
 - [x] **1.1.1** Unity 6 URP 3D projekt inicializálása a `unity/` mappában (`ProjectSettings/`, `Packages/manifest.json`).
 - [x] **1.1.2** Alap UPM csomagok telepítése (`com.unity.render-pipelines.universal`, `com.unity.inputsystem`, `com.unity.pipeline 1.2.0`, `com.unity.cinemachine 3.1.8`).
 - [x] **1.1.3** `Linear` color space, New Input System és alap URP sablon-beállítások (`Assets/Settings/`).
-- [ ] **1.1.4** `Main.unity` és `DevSandbox.unity` jelenetek létrehozása és felvétele `EditorBuildSettings`-be.
-- [ ] **1.1.5** `unity command console status` 0-hibás ellenőrzés és tiszta restore-point commit.
+- [x] **1.1.4** `Main.unity` és `DevSandbox.unity` jelenetek létrehozása és felvétele `EditorBuildSettings`-be.
+- [x] **1.1.5** `unity command console status` 0-hibás ellenőrzés és tiszta restore-point commit.
 #### 1.2 Assembly Definition (`.asmdef`) határok
 - [x] **1.2.1** `ThimbleAcres.Bootstrap.asmdef` létrehozása (`Assets/Scripts/Bootstrap/`).
 - [x] **1.2.2** `ThimbleAcres.World.asmdef` létrehozása (`Assets/Scripts/World/`).
@@ -149,13 +149,13 @@ thimble-acres/
 - [x] **1.3.2** `CompositionRoot`, `FarmSim`, `SimClock`, `SaveManager`, `GameLogger` bekötése.
 - [x] **1.3.3** `UnityStorage : IStorage` implementálása `Application.persistentDataPath` alapon.
 - [x] **1.3.4** `UnityClock : IClock` és parancssori argumentumok (`--seed`, `--mode`, `--log-level`) bekötése.
-- [ ] **1.3.5** Headless / PlayMode smoke teszt: szimuláció tickel, napváltás és mentés/betöltés hibátlanul fut.
+- [x] **1.3.5** Headless / PlayMode smoke teszt: szimuláció tickel, napváltás és mentés/betöltés hibátlanul fut (`SMOKE_OK`).
 #### 1.4 `SettingsManager` és `Locale` adapterek
 - [x] **1.4.1** `SettingsManager` átírása Unity `Screen`, `QualitySettings` és URP minőségi szintre.
 - [x] **1.4.2** Beállítások JSON mentése/betöltése `Application.persistentDataPath/settings.json` útvonalra.
 - [x] **1.4.3** `Locale` bekötése élő HU/EN nyelvváltási eseménnyel (`OnNyelvValtozott`).
 - [x] **1.4.4** `Application.logMessageReceived` és crash-log forgatás bekötése.
-- [ ] **1.4.5** Fázis 1 lezáró ellenőrzés (0 konzolhiba) és commit.
+- [x] **1.4.5** Fázis 1 lezáró ellenőrzés (0 konzolhiba, 0 figyelmeztetés) és commit.
 
 ---
 

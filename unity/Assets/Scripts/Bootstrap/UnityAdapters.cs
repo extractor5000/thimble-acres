@@ -8,7 +8,7 @@ namespace ThimbleAcres.Unity.Bootstrap
     /// <summary>Unity-alapú időforrás az IClock szerződéshez.</summary>
     public sealed class UnityClock : IClock
     {
-        public DateTimeOffset UtcNow => DateTimeOffset.UtcNow;
+        public DateTime UtcNow => DateTime.UtcNow;
 
         public double ElapsedSeconds => Time.realtimeSinceStartupAsDouble;
     }
