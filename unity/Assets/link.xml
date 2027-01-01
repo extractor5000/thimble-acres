@@ -1,0 +1,5 @@
+<linker>
+  <assembly fullname="ThimbleAcres.Sim" preserve="all" />
+  <assembly fullname="ThimbleAcres.City" preserve="all" />
+  <assembly fullname="System.Text.Json" preserve="all" />
+</linker>

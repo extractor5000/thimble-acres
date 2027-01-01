@@ -111,23 +111,23 @@ thimble-acres/
 - [x] **0.2.4** `.gitignore` frissítése Unity 6 szabályokkal (`unity/`-ra szűkítve, hogy `core/` `.csproj`/`.sln` fájlok verziókezeltek maradjanak).
 - [x] **0.2.5** `PLAN.md` és `TAX_ECONOMY_PLAN.md` átemelése `Docs`-ból és Unity 6 (0. és 1. fázis) hozzáadása.
 #### 0.3 `core/` projektek kiemelése (`Sim`, `City`, `Tests`)
-- [ ] **0.3.1** `ThimbleAcres.Sim` (27 fájl) átemelése `z_legacy/godot/src/Sim/` alól `core/ThimbleAcres.Sim/` alá.
-- [ ] **0.3.2** `ThimbleAcres.City` (1 fájl) és `Locale.cs` (1 fájl) átemelése `core/ThimbleAcres.City/` és `core/ThimbleAcres.Sim/I18n/` alá.
-- [ ] **0.3.3** `ThimbleAcres.Tests` (16 xUnit tesztosztály) átemelése `core/ThimbleAcres.Tests/` alá.
-- [ ] **0.3.4** Közös `core/ThimbleAcres.Core.sln` létrehozása.
-- [ ] **0.3.5** `dotnet test core/ThimbleAcres.Core.sln` 100%-os zöld állapotának visszaigazolása.
+- [x] **0.3.1** `ThimbleAcres.Sim` (27 fájl) átemelése `z_legacy/godot/src/Sim/` alól `core/ThimbleAcres.Sim/` alá.
+- [x] **0.3.2** `ThimbleAcres.City` (1 fájl) és `Locale.cs` (1 fájl) átemelése `core/ThimbleAcres.City/` és `core/ThimbleAcres.Sim/I18n/` alá.
+- [x] **0.3.3** `ThimbleAcres.Tests` (16 xUnit tesztosztály) átemelése `core/ThimbleAcres.Tests/` alá.
+- [x] **0.3.4** Közös `core/ThimbleAcres.Core.sln` létrehozása.
+- [x] **0.3.5** `dotnet test core/ThimbleAcres.Core.sln` 100%-os zöld állapotának visszaigazolása (`53/53 passed`).
 #### 0.4 `netstandard2.1;net8.0` multi-target és API-kompatibilitás
-- [ ] **0.4.1** `<TargetFrameworks>netstandard2.1;net8.0</TargetFrameworks>` beállítása `ThimbleAcres.Sim.csproj` és `ThimbleAcres.City.csproj` fájlokban.
-- [ ] **0.4.2** `Pathfinder.cs:12` (`PriorityQueue`) kiváltása belső ~30 soros `SimplePriorityQueue` bináris min-heap osztállyal.
-- [ ] **0.4.3** `ArgumentNullException.ThrowIfNull` (26 hely) egységesítése belső `Guard.NotNull` / `#if !NET6_0_OR_GREATER` shim-mel.
-- [ ] **0.4.4** `System.Text.Json` (4 fájl: `ModLoader`, `SaveCodec`, stb.) `netstandard2.1` kompatibilitás megoldása (NuGet vagy `Newtonsoft.Json`).
-- [ ] **0.4.5** `dotnet build core/ThimbleAcres.Core.sln -f netstandard2.1` és `dotnet test` 0 warning + 0 error igazolása.
+- [x] **0.4.1** `<TargetFrameworks>netstandard2.1;net8.0</TargetFrameworks>` beállítása `ThimbleAcres.Sim.csproj` és `ThimbleAcres.City.csproj` fájlokban.
+- [x] **0.4.2** `Pathfinder.cs:12` (`PriorityQueue`) kiváltása belső ~30 soros `SimplePriorityQueue` bináris min-heap osztállyal.
+- [x] **0.4.3** `ArgumentNullException.ThrowIfNull` (26 hely) egységesítése belső `Guard.NotNull` / `#if !NET6_0_OR_GREATER` shim-mel.
+- [x] **0.4.4** `System.Text.Json` (4 fájl: `ModLoader`, `SaveCodec`, stb.) `netstandard2.1` kompatibilitás megoldása (`System.Text.Json` `8.0.5` NuGet csomag).
+- [x] **0.4.5** `dotnet build core/ThimbleAcres.Core.sln` (`netstandard2.1` + `net8.0`) és `dotnet test` 0 warning + 0 error igazolása.
 #### 0.5 DLL / UPM beemelési csővezeték
-- [ ] **0.5.1** Build-script (`core/sync-to-unity.ps1`) írása, amely a `netstandard2.1` DLL-eket `unity/Assets/Plugins/ThimbleAcres/` alá másolja.
-- [ ] **0.5.2** `link.xml` létrehozása IL2CPP code-stripping ellen a szerializált DTO és mentési típusokra.
-- [ ] **0.5.3** `using UnityEngine;` és `using Godot;` mentességének automatizált ellenőrzése `core/` alatt.
-- [ ] **0.5.4** Fázis 0 ellenőrzés: 16 tesztosztály zöld, `netstandard2.1` DLL-ek előállnak.
-- [ ] **0.5.5** Fázis 0 lezáró commit és push a `Unity` ágra.
+- [x] **0.5.1** Build-script (`core/sync-to-unity.ps1`) írása, amely a `netstandard2.1` DLL-eket `unity/Assets/Plugins/ThimbleAcres/` alá másolja.
+- [x] **0.5.2** `link.xml` létrehozása IL2CPP code-stripping ellen a szerializált DTO és mentési típusokra.
+- [x] **0.5.3** `using UnityEngine;` és `using Godot;` mentességének automatizált ellenőrzése `core/` alatt (`0 találat`).
+- [x] **0.5.4** Fázis 0 ellenőrzés: 16 tesztosztály (53 teszt) zöld, `netstandard2.1` DLL-ek előállnak.
+- [x] **0.5.5** Fázis 0 lezáró commit és push a `Unity` ágra.
 
 ---
 
