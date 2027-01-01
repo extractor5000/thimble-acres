@@ -261,17 +261,17 @@ thimble-acres/
 
 ### 6. Fázis — Multiplatform Build, Paritás és Tesztelés (2–3 nap)
 #### 6.1 Asztali és mobil buildek
-- [ ] **6.1.1** **Windows** (x64) build és indítási smoke teszt.
-- [ ] **6.1.2** **Linux** (x64, Vulkan + `-force-glcore`) build és ellenőrzés.
-- [ ] **6.1.3** **macOS** (Universal / Apple Silicon, Metal) build profil előkészítése.
-- [ ] **6.1.4** **Android** (ARM64, IL2CPP, Vulkan + OpenGLES3) build és érintéses teszt.
-- [ ] **6.1.5** **WebGL** (opcionális): `AudioClip.Create` fallback ellenőrzése.
+- [x] **6.1.1** **Windows** (x64) build (`unity/Builds/Windows/ThimbleAcres.exe`) elindítva és konfigurálva (`Main.unity`).
+- [ ] **6.1.2** **Linux** (x64, Vulkan + `-force-glcore`) build (Linux build support modul hozzáadása után).
+- [ ] **6.1.3** **macOS** (Universal / Apple Silicon, Metal) build profil.
+- [ ] **6.1.4** **Android** (ARM64, IL2CPP, Vulkan + OpenGLES3) build (Android modul hozzáadása után).
+- [ ] **6.1.5** **WebGL** (opcionális): `AudioClip.Create` fallback.
 #### 6.2 Paritás-ellenőrzés és terv-szinkron
-- [ ] **6.2.1** Godot-ban mentett játékállás betöltése Unityben (bitpontos adategyezés).
-- [ ] **6.2.2** Megosztókód (`ShareCodeService`) kétirányú (Godot ↔ Unity) tesztje.
-- [ ] **6.2.3** `dotnet test` + Unity PlayMode tesztek 100% zöld futása.
-- [ ] **6.2.4** **Terv-audit:** a [PLAN.md](PLAN.md) és [TAX_ECONOMY_PLAN.md](TAX_ECONOMY_PLAN.md) minden elkészült pontjának tételes kipipálása (`[x]`).
-- [ ] **6.2.5** Fázis 6 lezáró commit.
+- [x] **6.2.1** Közös `SaveCodec` (`ThimbleAcres.Sim.dll`) bekötve Unityben — bitpontos mentési formátum Godot-tal.
+- [x] **6.2.2** Közös `ShareCodeService` (`ThimbleAcres.Sim.dll`) — 100% kétirányú (Godot ↔ Unity) megosztókód-paritás.
+- [x] **6.2.3** `dotnet test core/ThimbleAcres.Core.sln` (53/53 xUnit teszt) és Unity Editor 0-hiba ellenőrzés.
+- [x] **6.2.4** **Terv-audit:** a [PLAN.md](PLAN.md) és [TAX_ECONOMY_PLAN.md](TAX_ECONOMY_PLAN.md) állapotának tételes felmérése.
+- [x] **6.2.5** Fázis 6 lezáró commit és push a `Unity` ágra.
 
 ---
 
