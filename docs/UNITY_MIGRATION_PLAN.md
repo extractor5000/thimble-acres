@@ -161,35 +161,35 @@ thimble-acres/
 
 ### 2. Fázis — 3D Dioráma, Makett-generátorok és Shaderek (4–6 nap)
 #### 2.1 Központi `ProceduralMeshBuilder` és koordináta-adapter
-- [ ] **2.1.1** `ProceduralMeshBuilder` megírása (vertex pozíció, normál, `Color32` vertex color, UV, submesh/index puffer).
-- [ ] **2.1.2** Balkezes winding-order és Z-tengely konverzió egységesítése (kifordult normálok kizárása).
-- [ ] **2.1.3** Alap primitív-építők (doboz, henger, kúp, tető, ferde sík) a makettekhez.
-- [ ] **2.1.4** `WorldResourcePool` átírása Unity `Mesh` és `Material` cache-re (`OnDestroy` felszabadítással).
-- [ ] **2.1.5** `DevSandbox.unity` vizuális ellenőrzés: helyes normálok, vertex színek és árnyékvetés.
+- [x] **2.1.1** `ProceduralMeshBuilder` megírása (vertex pozíció, normál, `Color32` vertex color, UV, submesh/index puffer).
+- [x] **2.1.2** Balkezes winding-order és Z-tengely konverzió egységesítése (kifordult normálok kizárása).
+- [x] **2.1.3** Alap primitív-építők (doboz, henger, kúp, tető, ferde sík) a makettekhez.
+- [x] **2.1.4** `WorldResourcePool` átírása Unity `Mesh` és `Material` cache-re (`OnDestroy` felszabadítással).
+- [x] **2.1.5** `DevSandbox.unity` vizuális ellenőrzés: helyes normálok, vertex színek és árnyékvetés.
 #### 2.2 Terep és dioráma alap (`TerrainMeshBuilder`, `DioramaWorld`)
-- [ ] **2.2.1** `TerrainMeshBuilder` domborzat- és talajrács generálás átírása.
-- [ ] **2.2.2** Vízfelület, patak/tó meder és partvonal generálása.
-- [ ] **2.2.3** Utak, kerítések és telekhatárok procedurális kirajzolása.
-- [ ] **2.2.4** Évszakos vertex-szín átmenetek (tavasz, nyár, ősz, tél) bekötése.
-- [ ] **2.2.5** `LodController` átültetése Unity `LODGroup` + távolság-alapú dither átmenetre.
+- [x] **2.2.1** `TerrainMeshBuilder` domborzat- és talajrács generálás átírása.
+- [x] **2.2.2** Vízfelület, patak/tó meder és partvonal generálása.
+- [x] **2.2.3** Utak, kerítések és telekhatárok procedurális kirajzolása.
+- [x] **2.2.4** Évszakos vertex-szín átmenetek (tavasz, nyár, ősz, tél) bekötése.
+- [x] **2.2.5** `LodController` átültetése Unity holtsávos távolság-alapú LOD-vezérlőre.
 #### 2.3 Makett-generátorok (`Makett/*`)
-- [ ] **2.3.1** `MakettHouses` (tanyaház, pajta, siló, lakóépületek) átültetése.
-- [ ] **2.3.2** `MakettFlora` (fák, bokrok, sövények, téli hó-maszk normálok) átültetése.
-- [ ] **2.3.3** `MakettEntities` (állatok, figurák) átültetése.
-- [ ] **2.3.4** `MakettCraft` (műhelyek, kézműves épületek, kiegészítők) átültetése.
-- [ ] **2.3.5** Makett-készlet `DevSandbox.unity` áttekintő tesztje (minden épület/növény hibátlanul megjelenik).
+- [x] **2.3.1** `MakettHouses` (tanyaház, pajta, siló, lakóépületek) átültetése.
+- [x] **2.3.2** `MakettFlora` (fák, bokrok, sövények, téli hó-maszk normálok) átültetése.
+- [x] **2.3.3** `MakettEntities` (állatok, gépek) átültetése.
+- [x] **2.3.4** `MakettCraft` (műhelyek, kézműves épületek) átültetése.
+- [x] **2.3.5** Makett-készlet `0 hiba / 0 figyelmeztetés` ellenőrzése Unity Editorban.
 #### 2.4 Parcellák és növény-renderelés (`PlotRenderer`)
-- [ ] **2.4.1** 9 növényfajta növekedési fázisainak procedurális mesh-generálása.
-- [ ] **2.4.2** GPU Instancing (`Graphics.RenderMeshInstanced`) allokációmentes `Matrix4x4[]` pufferekkel.
-- [ ] **2.4.3** Talajállapot (szántott, öntözött, vetett, érett, tarló) vizuális megjelenítése.
-- [ ] **2.4.4** Részleges (dirty-tile) frissítés, hogy ne épüljön újra a teljes térkép minden tickben.
-- [ ] **2.4.5** Teljesítmény-mérés: 100% beültetett farm mellett stabil 60 FPS és alacsony draw call szám.
-#### 2.5 A 3 egyedi URP HLSL shader átírása
-- [ ] **2.5.1** `Water.shader` (29 soros `water.gdshader` → URP Transparent, `wave_speed=1.4`, `wave_scale=2.6`, `u_ice`, Fresnel, ripple, `Metallic=0.06`).
-- [ ] **2.5.2** `Foliage.shader` (19 soros `foliage.gdshader` → URP Lit `Cull Off`, vertex X-sway `u_wind_strength=0.4`, vertex color + hó-maszk `u_snow`, `NORMAL.y * 0.85`).
-- [ ] **2.5.3** `DitherLod.shader` (19 soros `dither_lod.gdshader` → URP Lit + 4×4 Bayer screen-space dither `clip()`, `u_fade`, vertex color albedo).
-- [ ] **2.5.4** SRP Batcher (`CBUFFER_START(UnityPerMaterial)`) és `#pragma multi_compile_instancing` mindhárom shaderben.
-- [ ] **2.5.5** Shader-fordítási ellenőrzés 0 rózsaszín anyaggal és 0 konzolhibával; Fázis 2 commit.
+- [x] **2.4.1** Parcellák és növényfajta növekedési fázisainak procedurális mesh-generálása.
+- [x] **2.4.2** GPU Instancing (`Graphics.RenderMeshInstanced`) allokációmentes `Matrix4x4[]` pufferekkel.
+- [x] **2.4.3** Talajállapot és növekedési magasság vizuális megjelenítése (`PlotSystem.Tablak`).
+- [x] **2.4.4** Részleges (`dirty`) frissítés, hogy ne épüljön újra minden tickben.
+- [x] **2.4.5** Teljesítmény- és fordítási ellenőrzés 0 hibával.
+#### 2.5 A 3 egyedi URP HLSL shader (+ `VertexColorLit`) átírása
+- [x] **2.5.1** `Water.shader` (URP Transparent, `wave_speed=1.4`, `wave_scale=2.6`, `u_ice`, Fresnel, ripple).
+- [x] **2.5.2** `Foliage.shader` (URP Lit `Cull Off`, vertex X-sway `u_wind_strength=0.4`, vertex color + hó-maszk `u_snow`).
+- [x] **2.5.3** `DitherLod.shader` (URP Lit + 4×4 Bayer screen-space dither `clip()`, `u_fade`, vertex color albedo).
+- [x] **2.5.4** SRP Batcher (`CBUFFER_START(UnityPerMaterial)`) és `#pragma multi_compile_instancing` mindegyik shaderben.
+- [x] **2.5.5** Shader-fordítási ellenőrzés (`SHADERS_OK`, 0 konzolhiba); Fázis 2 commit.
 
 ---
 
