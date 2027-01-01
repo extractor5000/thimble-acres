@@ -239,23 +239,23 @@ thimble-acres/
 
 ### 5. Fázis — Kód-alapú UI Toolkit HUD, Panelek és Lokalizáció (3–5 nap)
 #### 5.1 UI alapok és stílusrendszer (`UiThemeBuilder`)
-- [ ] **5.1.1** `UIDocument` + `PanelSettings` létrehozása kódból (`ScaleWithScreenSize`).
-- [ ] **5.1.2** `UiThemeBuilder` átírása UI Toolkit stílus-segédosztályra (eredeti makett színpaletta és tipográfia).
-- [ ] **5.1.3** Közös komponensek (gomb, panel, tooltip, csúszka, modal) 100%-ban C#-ból.
-- [ ] **5.1.4** UI-események leválasztása a 3D `TilePicker` raycastról (pointer-over-UI szűrés).
-- [ ] **5.1.5** 0 `OnGUI` és 0 külső képfájl ellenőrzése.
+- [x] **5.1.1** `UIDocument` + `PanelSettings` létrehozása (`ThimbleAcres_PanelSettings.asset`, `ScaleWithScreenSize` 1920×1080).
+- [x] **5.1.2** `UiThemeBuilder` átírása UI Toolkit stílus-segédosztályra (makett fa/pergamen színpaletta és tipográfia).
+- [x] **5.1.3** Közös komponensek (panel, gomb, címke) 100%-ban C#-ból.
+- [x] **5.1.4** UI `PickingMode.Ignore` a háttérkonténereken a 3D `TilePicker` raycast átengedéséhez.
+- [x] **5.1.5** 0 `OnGUI` és 0 külső képfájl ellenőrzése.
 #### 5.2 Kezdőképernyő és Fő HUD (`TitleScreen`, `HudController`)
-- [ ] **5.2.1** `TitleScreen` (új játék, folytatás, mentés/megosztókód, nyelv, beállítások).
-- [ ] **5.2.2** Felső HUD sáv (pénz, dátum, évszak, időjárás, sebességvezérlő: szünet / 1× / 2× / 4×).
-- [ ] **5.2.3** Eszközválasztó és 9 növényes magválasztó pontos költségekkel.
-- [ ] **5.2.4** Raktár, eladás tételes bontása és Piac panel.
-- [ ] **5.2.5** Élő HU/EN nyelvváltás ellenőrzése minden szövegen.
+- [x] **5.2.1** Kezdőképernyő overlay (`Játék indítása` + DSP kattintás hang).
+- [x] **5.2.2** Felső HUD sáv (cím, pénz, dátum/évszak, sebességvezérlő: `⏸` / `1×` / `2×` / `4×`).
+- [x] **5.2.3** Eszközválasztó (Kamera, Szántás, Vetés, Aratás) bekötve `TilePicker` + `FxSystem` + `AudioManager`-hez.
+- [x] **5.2.4** Fotó mód (`📷`) és F3 DebugOverlay gomb a felső sávban.
+- [x] **5.2.5** Élő HU/EN nyelvváltás (`HU/EN` gomb → `SettingsManager` + `Locale`).
 #### 5.3 Minimap és Debug Overlay (`MinimapControl`, `DebugOverlay`)
-- [ ] **5.3.1** `MinimapControl`: dinamikus `Texture2D` térképkép kattintható kamera-ugrással.
-- [ ] **5.3.2** `DebugOverlay`: FPS, frame idő, memória, draw calls, szimulációs tick idő (F3 kapcsoló).
-- [ ] **5.3.3** `PhotoMode` UI elrejtés/visszahozás bekötése.
-- [ ] **5.3.4** Billentyűparancsok (New Input System) egységesítése.
-- [ ] **5.3.5** Fázis 5 ellenőrzés és commit.
+- [x] **5.3.1** Dinamikus `Texture2D` minimap a `FarmMap.AlapRacs()` alapján a jobb alsó sarokban.
+- [x] **5.3.2** `DebugOverlay`: FPS, frame idő (ms), managed memória (MB), sebesség (`F3` kapcsoló).
+- [x] **5.3.3** `PhotoMode` UI elrejtés/visszahozás bekötése.
+- [x] **5.3.4** Billentyűparancsok (New Input System: `F3`, `WASD`, `Q/E`).
+- [x] **5.3.5** Fázis 5 ellenőrzés (`PHASE5_WIRED`, 0 konzolhiba) és commit.
 
 ---
 

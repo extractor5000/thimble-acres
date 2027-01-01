@@ -35,7 +35,7 @@ namespace ThimbleAcres.Unity.Bootstrap
                 : settingsPath;
         }
 
-        public GraphicsQualityProfile Grafika { get; set; } = GraphicsQualityProfile.Medium;
+        public GraphicsQualityProfile Grafika { get; set; } = GraphicsQualityProfile.High;
         public bool VSync { get; set; } = true;
         public int FpsKorlat { get; set; } = 60;
         public float FoHangero { get; set; } = 0.7f;
@@ -126,7 +126,7 @@ namespace ThimbleAcres.Unity.Bootstrap
 
         public void Alapertelmezett()
         {
-            Grafika = GraphicsQualityProfile.Medium;
+            Grafika = GraphicsQualityProfile.High;
             VSync = true;
             FpsKorlat = 60;
             FoHangero = 0.7f;

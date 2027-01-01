@@ -3,6 +3,8 @@
   "rootNamespace": "ThimbleAcres.Unity.Ui",
   "references": [
     "ThimbleAcres.Bootstrap",
+    "ThimbleAcres.World",
+    "ThimbleAcres.Audio",
     "Unity.InputSystem"
   ],
   "includePlatforms": [],
