@@ -1,0 +1,25 @@
+{
+  "name": "ThimbleAcres.PlayModeTests",
+  "rootNamespace": "ThimbleAcres.Unity.Tests",
+  "references": [
+    "UnityEngine.TestRunner",
+    "UnityEditor.TestRunner",
+    "ThimbleAcres.Bootstrap",
+    "ThimbleAcres.World",
+    "ThimbleAcres.Audio",
+    "ThimbleAcres.Ui"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "nunit.framework.dll"
+  ],
+  "autoReferenced": false,
+  "defineConstraints": [
+    "UNITY_INCLUDE_TESTS"
+  ],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

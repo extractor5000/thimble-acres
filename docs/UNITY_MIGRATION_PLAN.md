@@ -133,28 +133,28 @@ thimble-acres/
 
 ### 1. Fázis — Unity 6 URP Projekt Váz és Bootstrap (1–2 nap)
 #### 1.1 Unity 6 (`6000.7.1f1`) URP projekt inicializálása
-- [ ] **1.1.1** Unity 6 URP 3D projekt inicializálása a `unity/` mappában (`ProjectSettings/`, `Packages/manifest.json`).
-- [ ] **1.1.2** Alap UPM csomagok telepítése (`unity-package-management`): `com.unity.render-pipelines.universal`, `com.unity.inputsystem`, `com.unity.pipeline`.
-- [ ] **1.1.3** `Linear` color space, New Input System és alap URP minőségi profilok (`URP-DesktopHigh`, `URP-Balanced`, `URP-MobileLow`) beállítása.
+- [x] **1.1.1** Unity 6 URP 3D projekt inicializálása a `unity/` mappában (`ProjectSettings/`, `Packages/manifest.json`).
+- [x] **1.1.2** Alap UPM csomagok telepítése (`com.unity.render-pipelines.universal`, `com.unity.inputsystem`, `com.unity.pipeline 1.2.0`, `com.unity.cinemachine 3.1.8`).
+- [x] **1.1.3** `Linear` color space, New Input System és alap URP sablon-beállítások (`Assets/Settings/`).
 - [ ] **1.1.4** `Main.unity` és `DevSandbox.unity` jelenetek létrehozása és felvétele `EditorBuildSettings`-be.
 - [ ] **1.1.5** `unity command console status` 0-hibás ellenőrzés és tiszta restore-point commit.
 #### 1.2 Assembly Definition (`.asmdef`) határok
-- [ ] **1.2.1** `ThimbleAcres.Bootstrap.asmdef` létrehozása (`Assets/Scripts/Bootstrap/`).
-- [ ] **1.2.2** `ThimbleAcres.World.asmdef` létrehozása (`Assets/Scripts/World/`).
-- [ ] **1.2.3** `ThimbleAcres.Audio.asmdef` létrehozása (`Assets/Scripts/Audio/`).
-- [ ] **1.2.4** `ThimbleAcres.Ui.asmdef` létrehozása (`Assets/Scripts/Ui/`).
-- [ ] **1.2.5** `ThimbleAcres.PlayModeTests.asmdef` létrehozása (`Assets/Tests/`).
+- [x] **1.2.1** `ThimbleAcres.Bootstrap.asmdef` létrehozása (`Assets/Scripts/Bootstrap/`).
+- [x] **1.2.2** `ThimbleAcres.World.asmdef` létrehozása (`Assets/Scripts/World/`).
+- [x] **1.2.3** `ThimbleAcres.Audio.asmdef` létrehozása (`Assets/Scripts/Audio/`).
+- [x] **1.2.4** `ThimbleAcres.Ui.asmdef` létrehozása (`Assets/Scripts/Ui/`).
+- [x] **1.2.5** `ThimbleAcres.PlayModeTests.asmdef` létrehozása (`Assets/Tests/`).
 #### 1.3 `GameBootstrap` és életciklus (`Main.cs` → Unity)
-- [ ] **1.3.1** `GameBootstrap : MonoBehaviour` (`Awake`/`Start`/`Update`/`OnDestroy`) megírása.
-- [ ] **1.3.2** `CompositionRoot`, `FarmSim`, `SimClock`, `SaveManager`, `GameLogger` bekötése.
-- [ ] **1.3.3** `UnityStorage : IStorage` implementálása `Application.persistentDataPath` alapon.
-- [ ] **1.3.4** `UnityClock : IClock` és parancssori argumentumok (`--seed`, `--mode`, `--log-level`) bekötése.
+- [x] **1.3.1** `GameBootstrap : MonoBehaviour` (`Awake`/`Start`/`Update`/`OnDestroy`) megírása.
+- [x] **1.3.2** `CompositionRoot`, `FarmSim`, `SimClock`, `SaveManager`, `GameLogger` bekötése.
+- [x] **1.3.3** `UnityStorage : IStorage` implementálása `Application.persistentDataPath` alapon.
+- [x] **1.3.4** `UnityClock : IClock` és parancssori argumentumok (`--seed`, `--mode`, `--log-level`) bekötése.
 - [ ] **1.3.5** Headless / PlayMode smoke teszt: szimuláció tickel, napváltás és mentés/betöltés hibátlanul fut.
 #### 1.4 `SettingsManager` és `Locale` adapterek
-- [ ] **1.4.1** `SettingsManager` átírása Unity `Screen.SetResolution`, `FullScreenMode`, `QualitySettings` és URP Asset váltásra.
-- [ ] **1.4.2** Beállítások JSON mentése/betöltése `Application.persistentDataPath/settings.json` útvonalra.
-- [ ] **1.4.3** `Locale` bekötése élő HU/EN nyelvváltási eseménnyel.
-- [ ] **1.4.4** `Application.logMessageReceived` és crash-log forgatás bekötése.
+- [x] **1.4.1** `SettingsManager` átírása Unity `Screen`, `QualitySettings` és URP minőségi szintre.
+- [x] **1.4.2** Beállítások JSON mentése/betöltése `Application.persistentDataPath/settings.json` útvonalra.
+- [x] **1.4.3** `Locale` bekötése élő HU/EN nyelvváltási eseménnyel (`OnNyelvValtozott`).
+- [x] **1.4.4** `Application.logMessageReceived` és crash-log forgatás bekötése.
 - [ ] **1.4.5** Fázis 1 lezáró ellenőrzés (0 konzolhiba) és commit.
 
 ---

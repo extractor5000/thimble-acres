@@ -1,0 +1,16 @@
+{
+  "name": "ThimbleAcres.Audio",
+  "rootNamespace": "ThimbleAcres.Unity.Audio",
+  "references": [
+    "ThimbleAcres.Bootstrap"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

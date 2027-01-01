@@ -1,0 +1,17 @@
+{
+  "name": "ThimbleAcres.Ui",
+  "rootNamespace": "ThimbleAcres.Unity.Ui",
+  "references": [
+    "ThimbleAcres.Bootstrap",
+    "Unity.InputSystem"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

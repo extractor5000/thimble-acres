@@ -1,0 +1,19 @@
+{
+  "name": "ThimbleAcres.World",
+  "rootNamespace": "ThimbleAcres.Unity.World",
+  "references": [
+    "ThimbleAcres.Bootstrap",
+    "Unity.RenderPipelines.Universal.Runtime",
+    "Unity.RenderPipelines.Core.Runtime",
+    "Unity.InputSystem"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
