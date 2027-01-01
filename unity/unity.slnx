@@ -1,4 +1,5 @@
 ﻿<Solution>
   <Project Path="ThimbleAcres.Bootstrap.csproj" />
   <Project Path="ThimbleAcres.World.csproj" />
+  <Project Path="ThimbleAcres.Audio.csproj" />
 </Solution>

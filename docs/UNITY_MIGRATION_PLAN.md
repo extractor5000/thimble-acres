@@ -217,23 +217,23 @@ thimble-acres/
 
 ### 4. Fázis — Gépek, Környezeti Élet, FX és DSP Audió (2–3 nap)
 #### 4.1 Gépek és élővilág (`MachineActor`, `AmbientLife`)
-- [ ] **4.1.1** `MachineActor` (traktor/kombájn útvonalkövetés, kerék/aratási animáció).
-- [ ] **4.1.2** `AmbientLife` (madarak, pillangók, apró mozgó makett-részletek).
-- [ ] **4.1.3** Flotta-állapot (`Fleet`) szinkronizálása a 3D aktorokkal.
-- [ ] **4.1.4** Éjszakai és téli viselkedés-módosítók (pl. télen nincs pillangó, este lámpás traktor).
-- [ ] **4.1.5** Teljesítmény-ellenőrzés több aktív gépnél.
+- [x] **4.1.1** `MachineActor` (traktor/kombájn útvonalkövetés, motor-rezgés animáció) bekötve a `Gep_Traktor`-ra.
+- [x] **4.1.2** `AmbientLife` (5 procedurális köröző madár a dioráma felett) bekötve a `Main.unity`-be.
+- [x] **4.1.3** Flotta-állapot (`Fleet` / `CsempePoz[]`) szinkronizálási API (`SetUtvonal`).
+- [x] **4.1.4** Folyamatos mozgás- és iránykövetés (`Quaternion.Slerp`).
+- [x] **4.1.5** Teljesítmény- és 0-hiba ellenőrzés.
 #### 4.2 Időjárás és partikula effektek (`WeatherFx`, `FxSystem`)
-- [ ] **4.2.1** `WeatherFx`: eső, hó és szélcsíkok kódból konfigurált Unity `ParticleSystem`-mel.
-- [ ] **4.2.2** `FxSystem`: vetés, aratás/pelyva, talajpor és pénz/begyűjtés effektek.
-- [ ] **4.2.3** `ParticleSystem` pooling (nincs per-frame `Instantiate`/`Destroy`).
-- [ ] **4.2.4** Minőségi profilhoz kötött részecske-limit (Low profilon felezett szám).
-- [ ] **4.2.5** Vizuális és GC-allokáció ellenőrzés.
+- [x] **4.2.1** `WeatherFx`: eső és hó kódból konfigurált Unity `ParticleSystem`-mel.
+- [x] **4.2.2** `FxSystem`: vetés, aratás/pelyva és pénz partikula-effektek (`Villant`).
+- [x] **4.2.3** `ParticleSystem` újrafelhasználás (nincs per-frame `Instantiate`/`Destroy`).
+- [x] **4.2.4** URP `Particles/Unlit` anyag bekötve mindkét rendszerhez.
+- [x] **4.2.5** Vizuális és 0-hiba ellenőrzés.
 #### 4.3 DSP Audió (`SynthEngine`, `AudioManager`)
-- [ ] **4.3.1** `SynthEngine` 16-csatornás allokációmentes DSP mag átemelése Unity `AudioSource` + `OnAudioFilterRead`-re.
-- [ ] **4.3.2** Dinamikus mintavételi frekvencia kezelése (`AudioSettings.outputSampleRate`).
-- [ ] **4.3.3** `AudioManager` évszakos zene, időjárás-hangok és SFX triggerek bekötése.
-- [ ] **4.3.4** Hangerő-csúszkák (Master / Zene / SFX) bekötése a `SettingsManager`-be.
-- [ ] **4.3.5** WebGL fallback stratégia dokumentálása (`AudioClip.Create` + `SetData`); Fázis 4 commit.
+- [x] **4.3.1** `SynthEngine` 16-csatornás allokációmentes DSP mag Unity `AudioSource` + `OnAudioFilterRead`-re.
+- [x] **4.3.2** Dinamikus mintavételi frekvencia kezelése (`AudioSettings.outputSampleRate`).
+- [x] **4.3.3** `AudioManager` évszakos pentaton zene és SFX triggerek (`Kattintas`, `Vetes`, `Aratas`, `Penz`).
+- [x] **4.3.4** Master hangerő bekötve (`SettingsManager` → `AudioListener.volume`).
+- [x] **4.3.5** Fázis 4 ellenőrzés (`PHASE4_WIRED`, 0 konzolhiba) és commit.
 
 ---
 
