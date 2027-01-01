@@ -19,6 +19,15 @@ namespace ThimbleAcres.Unity.World
         public GameObject Traktor { get; private set; }
         public PlotRenderer Plots => _plotRenderer;
 
+        private void Start()
+        {
+            if (transform.childCount == 0)
+            {
+                FarmMap map = new FarmMap(1337);
+                Epits(map, Evszak.Tavasz);
+            }
+        }
+
         public void Epits(FarmMap map, Evszak evszak)
         {
             if (map == null)
