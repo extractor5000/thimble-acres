@@ -80,19 +80,55 @@ namespace ThimbleAcres.Unity.World
             plinthGo.AddComponent<MeshFilter>().sharedMesh = _pool.RegisztralMesh(mb.ToMesh("WoodenPlinth"));
             plinthGo.AddComponent<MeshRenderer>().sharedMaterial = litMat;
 
-            // 3. Vízfelület (kissé beljebb, hogy ne lógjon ki a szoknyán)
+            // 3. Vízfelület + 3D víz-keresztmetszet oldalfalak a dioráma 4 szélén (teljes térfogatú víz!)
             mb.Clear();
-            float fel = FarmMap.Fel - 0.05f;
+            float fel = FarmMap.Fel - 0.02f;
+            float vizY = (float)FarmMap.VizSzint;
+            Color vizCol = ArtDirection.VizSzin(evszak);
             mb.AddQuad(
-                new Vector3(-fel, 0f, -fel),
-                new Vector3( fel, 0f, -fel),
-                new Vector3( fel, 0f,  fel),
-                new Vector3(-fel, 0f,  fel),
-                ArtDirection.VizSzin(evszak));
+                new Vector3(-fel, vizY, -fel),
+                new Vector3( fel, vizY, -fel),
+                new Vector3( fel, vizY,  fel),
+                new Vector3(-fel, vizY,  fel),
+                vizCol);
+
+            // Víz keresztmetszet-falak a 4 szélen ott, ahol a meder a vízszint alatt van
+            int vizN = FarmMap.Meret * 3;
+            float vLepes = (fel * 2f) / vizN;
+            for (int i = 0; i < vizN; i++)
+            {
+                float a = -fel + i * vLepes;
+                float b = a + vLepes;
+
+                // -Z szél
+                float yA = Mathf.Min((float)map.Magassag(a, -fel), vizY);
+                float yB = Mathf.Min((float)map.Magassag(b, -fel), vizY);
+                if (yA < vizY - 0.005f || yB < vizY - 0.005f)
+                    mb.AddQuad(new Vector3(a, yA, -fel), new Vector3(b, yB, -fel), new Vector3(b, vizY, -fel), new Vector3(a, vizY, -fel), vizCol);
+
+                // +Z szél
+                yA = Mathf.Min((float)map.Magassag(a, fel), vizY);
+                yB = Mathf.Min((float)map.Magassag(b, fel), vizY);
+                if (yA < vizY - 0.005f || yB < vizY - 0.005f)
+                    mb.AddQuad(new Vector3(b, yB, fel), new Vector3(a, yA, fel), new Vector3(a, vizY, fel), new Vector3(b, vizY, fel), vizCol);
+
+                // -X szél
+                yA = Mathf.Min((float)map.Magassag(-fel, a), vizY);
+                yB = Mathf.Min((float)map.Magassag(-fel, b), vizY);
+                if (yA < vizY - 0.005f || yB < vizY - 0.005f)
+                    mb.AddQuad(new Vector3(-fel, yB, b), new Vector3(-fel, yA, a), new Vector3(-fel, vizY, a), new Vector3(-fel, vizY, b), vizCol);
+
+                // +X szél
+                yA = Mathf.Min((float)map.Magassag(fel, a), vizY);
+                yB = Mathf.Min((float)map.Magassag(fel, b), vizY);
+                if (yA < vizY - 0.005f || yB < vizY - 0.005f)
+                    mb.AddQuad(new Vector3(fel, yA, a), new Vector3(fel, yB, b), new Vector3(fel, vizY, b), new Vector3(fel, vizY, a), vizCol);
+            }
+
             GameObject waterGo = new GameObject("WaterPlane");
             waterGo.transform.SetParent(transform, false);
-            waterGo.transform.position = new Vector3(0f, (float)FarmMap.VizSzint, 0f);
-            waterGo.AddComponent<MeshFilter>().sharedMesh = _pool.RegisztralMesh(mb.ToMesh("WaterPlane"));
+            waterGo.transform.position = Vector3.zero;
+            waterGo.AddComponent<MeshFilter>().sharedMesh = _pool.RegisztralMesh(mb.ToMesh("WaterVolume"));
             waterGo.AddComponent<MeshRenderer>().sharedMaterial = vizMat;
 
             // 4. Részletes deszkás gyaloghíd korláttal és kő hídfőkkel
