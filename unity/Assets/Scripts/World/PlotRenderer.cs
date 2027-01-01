@@ -5,99 +5,112 @@ using UnityEngine;
 namespace ThimbleAcres.Unity.World
 {
     /// <summary>
-    /// Parcellák és növények GPU Instancing renderelője (Graphics.RenderMeshInstanced)
-    /// valós idejű szántás, vetés, növekedés és aratás támogatással (PLAN 2.4).
+    /// Parcellák és növények valós idejű megjelenítője (szántás, vetés, növekedés, aratás).
+    /// Közös Mesh + Material alapú, garantáltan látható és árnyékvető minden kameraszögből.
     /// </summary>
     public sealed class PlotRenderer : MonoBehaviour
     {
         private sealed class TilePlotState
         {
+            public GameObject TalajGo;
+            public GameObject NovenyGo;
             public bool Vetett;
-            public float Novekedes; // 0..1
+            public float Novekedes;
         }
 
         private readonly Dictionary<CsempePoz, TilePlotState> _aktivParcellak = new Dictionary<CsempePoz, TilePlotState>();
-        private readonly List<Matrix4x4> _talajMatrixok = new List<Matrix4x4>(256);
-        private readonly List<Matrix4x4> _novenyMatrixok = new List<Matrix4x4>(512);
-        private Matrix4x4[] _talajBuffer = new Matrix4x4[0];
-        private Matrix4x4[] _novenyBuffer = new Matrix4x4[0];
 
         private Mesh _talajMesh;
         private Mesh _novenyMesh;
         private Material _talajMat;
         private Material _novenyMat;
-        private FarmMap _map;
-        private bool _dirty = true;
 
         private void Awake()
         {
-            if (_talajMesh == null)
-            {
-                Shader litSh = Shader.Find("ThimbleAcres/URP/VertexColorLit") ?? Shader.Find("Universal Render Pipeline/Lit");
-                Shader folSh = Shader.Find("ThimbleAcres/URP/Foliage") ?? litSh;
-                Material lm = new Material(litSh) { enableInstancing = true };
-                Material fm = new Material(folSh) { enableInstancing = true };
-                Inicializal(new WorldResourcePool(), lm, fm);
-            }
+            BiztositInicializalva();
         }
 
         public void Inicializal(WorldResourcePool pool, Material litMat, Material foliageMat)
         {
             ProceduralMeshBuilder mb = new ProceduralMeshBuilder();
-            // Barázdált szántóföld csempe
+            // Barázdált, sötét szántóföld csempe (kissé vastagabb, hogy dombon se tűnjön el a fű alatt)
             Color sotetFold = new Color(0.32f, 0.20f, 0.11f);
-            Color barazda = new Color(0.24f, 0.15f, 0.08f);
-            mb.AddBox(new Vector3(0f, 0.03f, 0f), new Vector3(0.94f, 0.06f, 0.94f), sotetFold);
+            Color barazda = new Color(0.22f, 0.13f, 0.07f);
+            mb.AddBox(new Vector3(0f, 0.06f, 0f), new Vector3(0.96f, 0.12f, 0.96f), sotetFold);
             for (int r = -1; r <= 1; r++)
             {
-                mb.AddBox(new Vector3(0f, 0.065f, r * 0.26f), new Vector3(0.88f, 0.035f, 0.12f), barazda);
+                mb.AddBox(new Vector3(0f, 0.13f, r * 0.27f), new Vector3(0.90f, 0.045f, 0.14f), barazda);
             }
             _talajMesh = pool.RegisztralMesh(mb.ToMesh("PlotSoilTile"));
 
             mb.Clear();
             Color szar = new Color(0.34f, 0.58f, 0.20f);
-            Color kalasz = new Color(0.86f, 0.72f, 0.22f);
+            Color kalasz = new Color(0.88f, 0.74f, 0.22f);
             for (int dx = -1; dx <= 1; dx++)
             {
                 for (int dz = -1; dz <= 1; dz++)
                 {
                     Vector3 baseP = new Vector3(dx * 0.26f, 0f, dz * 0.26f);
-                    mb.AddCylinder(baseP, 0.035f, 0.36f, 5, szar);
-                    mb.AddCone(baseP + Vector3.up * 0.32f, 0.075f, 0.20f, 5, kalasz);
+                    mb.AddCylinder(baseP, 0.038f, 0.38f, 5, szar);
+                    mb.AddCone(baseP + Vector3.up * 0.34f, 0.08f, 0.22f, 5, kalasz);
                 }
             }
             _novenyMesh = pool.RegisztralMesh(mb.ToMesh("PlotCropCluster"));
 
             _talajMat = litMat;
             _novenyMat = foliageMat;
-            if (_talajMat != null) _talajMat.enableInstancing = true;
-            if (_novenyMat != null) _novenyMat.enableInstancing = true;
+        }
+
+        private void BiztositInicializalva()
+        {
+            if (_talajMesh != null && _talajMat != null) return;
+            Shader litSh = Shader.Find("ThimbleAcres/URP/VertexColorLit") ?? Shader.Find("Universal Render Pipeline/Lit");
+            Shader folSh = Shader.Find("ThimbleAcres/URP/Foliage") ?? litSh;
+            Material lm = new Material(litSh) { enableInstancing = true };
+            Material fm = new Material(folSh) { enableInstancing = true };
+            Inicializal(new WorldResourcePool(), lm, fm);
         }
 
         public bool Szant(CsempePoz poz, FarmMap map)
         {
-            _map = map;
-            if (!poz.BelulVan) return false;
-            if (_aktivParcellak.ContainsKey(poz)) return false;
-            _aktivParcellak[poz] = new TilePlotState();
-            _dirty = true;
+            BiztositInicializalva();
+            if (!poz.BelulVan || _aktivParcellak.ContainsKey(poz)) return false;
+
+            VilagPoz wp = poz.VilagKozepe;
+            float y = map != null ? (float)map.Magassag(wp.X, wp.Z) : 0f;
+
+            GameObject talaj = new GameObject($"Plot_{poz.I}_{poz.J}");
+            talaj.transform.SetParent(transform, false);
+            talaj.transform.position = new Vector3((float)wp.X, y + 0.02f, (float)wp.Z);
+            talaj.AddComponent<MeshFilter>().sharedMesh = _talajMesh;
+            talaj.AddComponent<MeshRenderer>().sharedMaterial = _talajMat;
+
+            _aktivParcellak[poz] = new TilePlotState { TalajGo = talaj };
             return true;
         }
 
         public bool Vet(CsempePoz poz, FarmMap map)
         {
-            _map = map;
+            BiztositInicializalva();
             if (!poz.BelulVan) return false;
             if (!_aktivParcellak.TryGetValue(poz, out TilePlotState st))
             {
-                st = new TilePlotState();
-                _aktivParcellak[poz] = st;
+                Szant(poz, map);
+                st = _aktivParcellak[poz];
             }
 
             if (st.Vetett) return false;
+
+            GameObject noveny = new GameObject($"Crop_{poz.I}_{poz.J}");
+            noveny.transform.SetParent(st.TalajGo.transform, false);
+            noveny.transform.localPosition = new Vector3(0f, 0.14f, 0f);
+            noveny.transform.localScale = new Vector3(1f, 0.25f, 1f);
+            noveny.AddComponent<MeshFilter>().sharedMesh = _novenyMesh;
+            noveny.AddComponent<MeshRenderer>().sharedMaterial = _novenyMat;
+
+            st.NovenyGo = noveny;
             st.Vetett = true;
             st.Novekedes = 0.25f;
-            _dirty = true;
             return true;
         }
 
@@ -108,69 +121,30 @@ namespace ThimbleAcres.Unity.World
                 return false;
             }
 
+            if (st.NovenyGo != null)
+            {
+                Destroy(st.NovenyGo);
+                st.NovenyGo = null;
+            }
+
             st.Vetett = false;
             st.Novekedes = 0f;
-            _dirty = true;
             return true;
         }
 
-        public void JelolPiszkos() => _dirty = true;
-
         private void Update()
         {
-            // Folyamatos növénynövekedés Play módban
             float dt = Time.deltaTime;
-            if (dt > 0f && _aktivParcellak.Count > 0)
+            if (dt <= 0f || _aktivParcellak.Count == 0) return;
+
+            foreach (TilePlotState st in _aktivParcellak.Values)
             {
-                foreach (TilePlotState st in _aktivParcellak.Values)
+                if (st.Vetett && st.Novekedes < 1.0f && st.NovenyGo != null)
                 {
-                    if (st.Vetett && st.Novekedes < 1.0f)
-                    {
-                        st.Novekedes = Mathf.Min(1.0f, st.Novekedes + dt * 0.08f);
-                        _dirty = true;
-                    }
+                    st.Novekedes = Mathf.Min(1.0f, st.Novekedes + dt * 0.08f);
+                    st.NovenyGo.transform.localScale = new Vector3(1f, st.Novekedes, 1f);
                 }
             }
-
-            if (_dirty && _map != null)
-            {
-                RebuildBuffers();
-            }
-
-            if (_talajMesh != null && _talajMat != null && _talajBuffer.Length > 0)
-            {
-                RenderParams rp = new RenderParams(_talajMat);
-                Graphics.RenderMeshInstanced(rp, _talajMesh, 0, _talajBuffer);
-            }
-
-            if (_novenyMesh != null && _novenyMat != null && _novenyBuffer.Length > 0)
-            {
-                RenderParams rp = new RenderParams(_novenyMat);
-                Graphics.RenderMeshInstanced(rp, _novenyMesh, 0, _novenyBuffer);
-            }
-        }
-
-        private void RebuildBuffers()
-        {
-            _dirty = false;
-            _talajMatrixok.Clear();
-            _novenyMatrixok.Clear();
-
-            foreach (KeyValuePair<CsempePoz, TilePlotState> kv in _aktivParcellak)
-            {
-                VilagPoz wp = kv.Key.VilagKozepe;
-                float y = (float)_map.Magassag(wp.X, wp.Z);
-                _talajMatrixok.Add(Matrix4x4.TRS(new Vector3((float)wp.X, y + 0.01f, (float)wp.Z), Quaternion.identity, Vector3.one));
-
-                if (kv.Value.Vetett && kv.Value.Novekedes > 0.02f)
-                {
-                    float h = Mathf.Clamp(kv.Value.Novekedes, 0.25f, 1.15f);
-                    _novenyMatrixok.Add(Matrix4x4.TRS(new Vector3((float)wp.X, y + 0.06f, (float)wp.Z), Quaternion.identity, new Vector3(1f, h, 1f)));
-                }
-            }
-
-            _talajBuffer = _talajMatrixok.ToArray();
-            _novenyBuffer = _novenyMatrixok.ToArray();
         }
     }
 }
