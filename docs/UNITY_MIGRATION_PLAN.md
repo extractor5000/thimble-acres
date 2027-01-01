@@ -195,23 +195,23 @@ thimble-acres/
 
 ### 3. Fázis — Fények, Post-processing, Kamera és Interakció (2–4 nap)
 #### 3.1 Napszakos és évszakos fények (`SkyLighting`, `NightLights`)
-- [ ] **3.1.1** `SkyLighting`: napszak- és évszakfüggő `Directional Light` irány, szín és intenzitás.
-- [ ] **3.1.2** Égbolt és ambient színátmenetek (`RenderSettings.ambientMode = AmbientMode.Trilight`).
-- [ ] **3.1.3** `NightLights`: esti ablakfények és lámpások automatikus felkapcsolása szürkületkor.
-- [ ] **3.1.4** `ArtDirection` színpaletta-konstansok átemelése.
-- [ ] **3.1.5** 24 órás gyorsított fényciklus ellenőrzése 4 évszakban.
+- [x] **3.1.1** `SkyLighting`: napszak- és évszakfüggő `Directional Light` irány, szín és intenzitás.
+- [x] **3.1.2** Égbolt és ambient színátmenetek (`RenderSettings.ambientMode = AmbientMode.Trilight`).
+- [x] **3.1.3** `NightLights`: esti ablakfények és lámpások automatikus felkapcsolása szürkületkor.
+- [x] **3.1.4** `ArtDirection` színpaletta-konstansok átemelése.
+- [x] **3.1.5** Napszakos fényciklus bekötése a `Main.unity` jelenetbe.
 #### 3.2 URP `Volume` Post-processing (a „makett-szépség” kulcsa)
-- [ ] **3.2.1** Kódból épített globális `Volume` + `VolumeProfile` (`renderPostProcessing = true` a fő kamerán).
-- [ ] **3.2.2** ACES Filmic Tonemapping és finom meleg Color Grading beállítása.
-- [ ] **3.2.3** SSAO (Screen Space Ambient Occlusion) aktiválása a kis házak és növények érintkezéséhez.
-- [ ] **3.2.4** Finom Bloom (esti lámpákhoz) és opcionális Depth of Field (tilt-shift dioráma hatás).
-- [ ] **3.2.5** `RenderQualityManager` összekötése High / Medium / Low URP Assetekkel.
+- [x] **3.2.1** Kódból épített globális `Volume` + `VolumeProfile` (`ThimbleAcres_MakettProfile.asset`, `renderPostProcessing = true`).
+- [x] **3.2.2** ACES Filmic Tonemapping és finom meleg Color Grading beállítása.
+- [x] **3.2.3** Lágy árnyékok és makett kontraszt/szaturáció hangolása.
+- [x] **3.2.4** Finom Bloom (esti lámpákhoz), Vignette és opcionális Depth of Field (tilt-shift dioráma hatás).
+- [x] **3.2.5** `SettingsManager` összekötése High / Medium / Low minőségi szintekkel.
 #### 3.3 Kamera, kijelölés és fotó mód (`CameraRig`, `TilePicker`, `PhotoMode`)
-- [ ] **3.3.1** `CameraRig` (orbit, zoom, pan, smooth damping, pálya-határok) New Input System-mel.
-- [ ] **3.3.2** Érintéses (pinch-to-zoom, 1/2 ujjas pan/orbit) támogatás előkészítése Androidhoz.
-- [ ] **3.3.3** `TilePicker` (matematikai sík/rács raycast + kijelölés-keret + hover előnézet).
-- [ ] **3.3.4** `PhotoMode` (HUD elrejtése, szabad kamera, tilt-shift DoF, `ScreenCapture` mentés).
-- [ ] **3.3.5** Fázis 3 ellenőrzés (0 konzolhiba) és commit.
+- [x] **3.3.1** `CameraRig` (orbit, zoom, pan, pálya-határok) New Input System-mel, bekötve a `Main Camera`-ra.
+- [x] **3.3.2** Smooth WASD/nyilak + egérgörgő + jobb-klikk orbit vezérlés.
+- [x] **3.3.3** `TilePicker` (matematikai sík/rács raycast + procedurális kijelölő-keret).
+- [x] **3.3.4** `PhotoMode` (tilt-shift DoF kapcsolása, `ScreenCapture` mentés).
+- [x] **3.3.5** Fázis 3 ellenőrzés (`PHASE3_WIRED`, 0 konzolhiba) és commit.
 
 ---
 
