@@ -39,6 +39,8 @@ namespace ThimbleAcres.Unity.Ui
 
         private int _aktivEszkoz; // 0: Kamera, 1: Szántás, 2: Vetés, 3: Aratás
         private int _speed = 1;
+        private int _penz = 1200;
+        private FarmMap _map;
         private float _fpsSmooth = 60f;
         private bool _debugVisible;
 
@@ -52,6 +54,7 @@ namespace ThimbleAcres.Unity.Ui
             _volume = FindAnyObjectByType<MakettVolumeSetup>();
             _audio = FindAnyObjectByType<AudioManager>();
             _fx = FindAnyObjectByType<FxSystem>();
+            _map = new FarmMap(1337);
 
             if (_picker != null)
             {
@@ -193,13 +196,45 @@ namespace ThimbleAcres.Unity.Ui
         private void HandleTileClick(CsempePoz poz)
         {
             if (_aktivEszkoz == 0) return;
-            _audio?.JatszikKattintas();
+            PlotRenderer plots = _world != null ? _world.Plots : FindAnyObjectByType<PlotRenderer>();
             VilagPoz wp = poz.VilagKozepe;
-            Vector3 worldPos = new Vector3((float)wp.X, 0.2f, (float)wp.Z);
+            float y = _map != null ? (float)_map.Magassag(wp.X, wp.Z) : 0.2f;
+            Vector3 worldPos = new Vector3((float)wp.X, y, (float)wp.Z);
 
-            if (_aktivEszkoz == 1) _fx?.Villant(worldPos, new Color(0.45f, 0.30f, 0.16f));
-            else if (_aktivEszkoz == 2) { _audio?.JatszikVetes(); _fx?.Villant(worldPos, new Color(0.40f, 0.72f, 0.24f)); }
-            else if (_aktivEszkoz == 3) { _audio?.JatszikAratas(); _fx?.Villant(worldPos, UiThemeBuilder.AccentGold, 20); }
+            if (_aktivEszkoz == 1)
+            {
+                if (plots != null && plots.Szant(poz, _map))
+                {
+                    _audio?.JatszikKattintas();
+                    _fx?.Villant(worldPos, new Color(0.45f, 0.30f, 0.16f));
+                }
+            }
+            else if (_aktivEszkoz == 2)
+            {
+                if (plots != null && plots.Vet(poz, _map))
+                {
+                    _penz = Mathf.Max(0, _penz - 40);
+                    FrissitPenz();
+                    _audio?.JatszikVetes();
+                    _fx?.Villant(worldPos, new Color(0.40f, 0.72f, 0.24f));
+                }
+            }
+            else if (_aktivEszkoz == 3)
+            {
+                if (plots != null && plots.Arat(poz))
+                {
+                    _penz += 150;
+                    FrissitPenz();
+                    _audio?.JatszikAratas();
+                    _audio?.JatszikPenz();
+                    _fx?.Villant(worldPos, UiThemeBuilder.AccentGold, 20);
+                }
+            }
+        }
+
+        private void FrissitPenz()
+        {
+            if (_lblMoney != null) _lblMoney.text = $"{_penz:N0} Ft";
         }
 
         private void SetTool(int id, string nev)
