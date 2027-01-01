@@ -196,7 +196,11 @@ namespace ThimbleAcres.Unity.Ui
         private void HandleTileClick(CsempePoz poz)
         {
             if (_aktivEszkoz == 0) return;
-            PlotRenderer plots = _world != null ? _world.Plots : FindAnyObjectByType<PlotRenderer>();
+            PlotRenderer plots = (_world != null && _world.Plots != null) ? _world.Plots : FindAnyObjectByType<PlotRenderer>();
+            if (plots == null)
+            {
+                plots = new GameObject("PlotRenderer").AddComponent<PlotRenderer>();
+            }
             VilagPoz wp = poz.VilagKozepe;
             float y = _map != null ? (float)_map.Magassag(wp.X, wp.Z) : 0.2f;
             Vector3 worldPos = new Vector3((float)wp.X, y, (float)wp.Z);
