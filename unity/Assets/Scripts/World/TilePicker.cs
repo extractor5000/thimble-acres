@@ -1,12 +1,11 @@
 using System;
-using System.IO;
 using ThimbleAcres.Sim;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 namespace ThimbleAcres.Unity.World
 {
-    /// <summary>Csempe-kijelölő sík-raycasttal és procedurális kijelölő-kerettel (PLAN 3.3.3).</summary>
+    /// <summary>Csempe-kijelölő sík-raycasttal és procedurális kijelölő-kerettel.</summary>
     public sealed class TilePicker : MonoBehaviour
     {
         public CsempePoz? AktualisCsempe { get; private set; }
@@ -35,10 +34,7 @@ namespace ThimbleAcres.Unity.World
         {
             Mouse mouse = Mouse.current;
             Camera cam = Camera.main;
-            if (mouse == null || cam == null)
-            {
-                return;
-            }
+            if (mouse == null || cam == null) return;
 
             Ray ray = cam.ScreenPointToRay(mouse.position.ReadValue());
             Plane ground = new Plane(Vector3.up, Vector3.zero);
@@ -69,33 +65,6 @@ namespace ThimbleAcres.Unity.World
             {
                 OnCsempeKattintas?.Invoke(poz);
             }
-        }
-    }
-
-    /// <summary>Fotó mód: tilt-shift DoF kapcsolása és képernyőkép mentése (PLAN 3.3.4).</summary>
-    public sealed class PhotoMode : MonoBehaviour
-    {
-        public bool Aktiv { get; private set; }
-        public event Action<bool> OnPhotoModeValtozott;
-
-        public void Kapcsol(MakettVolumeSetup volumeSetup)
-        {
-            Aktiv = !Aktiv;
-            if (volumeSetup?.TiltShiftDof != null)
-            {
-                volumeSetup.TiltShiftDof.active = Aktiv;
-            }
-
-            OnPhotoModeValtozott?.Invoke(Aktiv);
-        }
-
-        public string KeszitKepet()
-        {
-            string dir = Path.Combine(Application.persistentDataPath, "screenshots");
-            Directory.CreateDirectory(dir);
-            string path = Path.Combine(dir, $"thimble_{DateTime.Now:yyyyMMdd_HHmmss}.png");
-            ScreenCapture.CaptureScreenshot(path);
-            return path;
         }
     }
 }
