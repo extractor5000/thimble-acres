@@ -71,18 +71,18 @@ namespace ThimbleAcres.Unity.World
             terepGo.AddComponent<MeshFilter>().sharedMesh = _pool.RegisztralMesh(TerrainMeshBuilder.EpitsTerep(map, evszak));
             terepGo.AddComponent<MeshRenderer>().sharedMaterial = litMat;
 
-            // 2. Faragott fa talapzat
+            // 2. Faragott fa talapzat (szorosan illeszkedik a terep szoknyájához, nincs rés!)
             ProceduralMeshBuilder mb = new ProceduralMeshBuilder();
-            mb.AddBox(Vector3.zero, new Vector3(FarmMap.Meret + 1.2f, 1.4f, FarmMap.Meret + 1.2f), ArtDirection.TalapzatSzin);
+            mb.AddBox(Vector3.zero, new Vector3(FarmMap.Meret + 0.8f, 1.1f, FarmMap.Meret + 0.8f), ArtDirection.TalapzatSzin);
             GameObject plinthGo = new GameObject("WoodenPlinth");
             plinthGo.transform.SetParent(transform, false);
-            plinthGo.transform.position = new Vector3(0f, -1.42f, 0f);
+            plinthGo.transform.position = new Vector3(0f, -1.35f, 0f);
             plinthGo.AddComponent<MeshFilter>().sharedMesh = _pool.RegisztralMesh(mb.ToMesh("WoodenPlinth"));
             plinthGo.AddComponent<MeshRenderer>().sharedMaterial = litMat;
 
-            // 3. Vízfelület
+            // 3. Vízfelület (kissé beljebb, hogy ne lógjon ki a szoknyán)
             mb.Clear();
-            float fel = FarmMap.Fel;
+            float fel = FarmMap.Fel - 0.05f;
             mb.AddQuad(
                 new Vector3(-fel, 0f, -fel),
                 new Vector3( fel, 0f, -fel),
@@ -95,9 +95,39 @@ namespace ThimbleAcres.Unity.World
             waterGo.AddComponent<MeshFilter>().sharedMesh = _pool.RegisztralMesh(mb.ToMesh("WaterPlane"));
             waterGo.AddComponent<MeshRenderer>().sharedMaterial = vizMat;
 
-            // 4. Gyaloghíd
+            // 4. Részletes deszkás gyaloghíd korláttal és kő hídfőkkel
             mb.Clear();
-            mb.AddBox(Vector3.zero, new Vector3((float)map.Hid.Szelesseg, 0.14f, (float)map.Hid.Hossz), ArtDirection.TalapzatSzin);
+            float hw = (float)map.Hid.Szelesseg;
+            float hl = (float)map.Hid.Hossz;
+            Color deszka1 = new Color(0.54f, 0.36f, 0.21f);
+            Color deszka2 = new Color(0.46f, 0.30f, 0.17f);
+            Color oszlop = new Color(0.36f, 0.22f, 0.12f);
+            Color hidoKo = new Color(0.48f, 0.46f, 0.43f);
+
+            int deszkak = Mathf.Max(6, Mathf.RoundToInt(hl * 4f));
+            float lepesZ = hl / deszkak;
+            for (int d = 0; d < deszkak; d++)
+            {
+                float z = -hl * 0.5f + (d + 0.5f) * lepesZ;
+                mb.AddBox(new Vector3(0f, 0.04f, z), new Vector3(hw, 0.08f, lepesZ * 0.84f), (d % 2 == 0) ? deszka1 : deszka2);
+            }
+
+            // Oldalsó gerendák, korlátoszlopok és kétsoros korlát
+            mb.AddBox(new Vector3(-hw * 0.44f, -0.02f, 0f), new Vector3(0.08f, 0.09f, hl + 0.12f), oszlop);
+            mb.AddBox(new Vector3( hw * 0.44f, -0.02f, 0f), new Vector3(0.08f, 0.09f, hl + 0.12f), oszlop);
+            for (int p = 0; p <= 3; p++)
+            {
+                float pz = Mathf.Lerp(-hl * 0.46f, hl * 0.46f, p / 3f);
+                mb.AddBox(new Vector3(-hw * 0.46f, 0.26f, pz), new Vector3(0.07f, 0.44f, 0.07f), oszlop);
+                mb.AddBox(new Vector3( hw * 0.46f, 0.26f, pz), new Vector3(0.07f, 0.44f, 0.07f), oszlop);
+            }
+            mb.AddBox(new Vector3(-hw * 0.46f, 0.44f, 0f), new Vector3(0.06f, 0.06f, hl), deszka1);
+            mb.AddBox(new Vector3( hw * 0.46f, 0.44f, 0f), new Vector3(0.06f, 0.06f, hl), deszka1);
+            mb.AddBox(new Vector3(-hw * 0.46f, 0.26f, 0f), new Vector3(0.05f, 0.05f, hl), deszka2);
+            mb.AddBox(new Vector3( hw * 0.46f, 0.26f, 0f), new Vector3(0.05f, 0.05f, hl), deszka2);
+            mb.AddBox(new Vector3(0f, -0.10f, -hl * 0.5f), new Vector3(hw + 0.22f, 0.26f, 0.28f), hidoKo);
+            mb.AddBox(new Vector3(0f, -0.10f,  hl * 0.5f), new Vector3(hw + 0.22f, 0.26f, 0.28f), hidoKo);
+
             GameObject hidGo = new GameObject("FootBridge");
             hidGo.transform.SetParent(transform, false);
             hidGo.transform.position = new Vector3((float)map.Hid.X, 0.22f, (float)map.Hid.Z);

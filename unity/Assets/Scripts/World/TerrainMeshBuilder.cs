@@ -5,12 +5,14 @@ using UnityEngine;
 namespace ThimbleAcres.Unity.World
 {
     /// <summary>
-    /// Procedurális 28×28-as terep-mesh generátor (56×56 rács, 1 csempe = 1.0 Unity egység, -14..+14),
-    /// vertex-színekkel és völgy/vízpart AO közelítéssel (PLAN 2.2).
+    /// Procedurális 28×28-as terep-mesh generátor (84×84 rács, -14..+14),
+    /// külső föld-keresztmetszet szoknyával (nincs lebegő rés a talapzat felett)
+    /// és sima folyóparttal (PLAN 2.2).
     /// </summary>
     public static class TerrainMeshBuilder
     {
-        private const int Alosztas = 2;
+        private const int Alosztas = 3;
+        private const float SzoknyaAlja = -0.85f;
 
         public static Mesh EpitsTerep(FarmMap map, Evszak evszak)
         {
@@ -27,6 +29,8 @@ namespace ThimbleAcres.Unity.World
             Color fu = ArtDirection.FuSzin(evszak);
             Color ut = ArtDirection.UtSzin(evszak);
             Color meder = ArtDirection.MederSzin;
+            Color foldFal = new Color(0.38f, 0.28f, 0.19f);
+            Color foldAlja = new Color(0.28f, 0.20f, 0.14f);
             CsempeTipus[] racs = map.AlapRacs();
 
             for (int gz = 0; gz < n; gz++)
@@ -52,9 +56,26 @@ namespace ThimbleAcres.Unity.World
                     Color c01 = Szin(map, p01, utCsempe, fu, ut, meder);
                     Color c11 = Szin(map, p11, utCsempe, fu, ut, meder);
 
-                    // Unity balkezes CW winding (+Y felfelé néző normál): (p00, p01, p11) és (p00, p11, p10)
                     mb.AddTriangle(p00, p01, p11, c00, c01, c11);
                     mb.AddTriangle(p00, p11, p10, c00, c11, c10);
+
+                    // Külső dioráma-keresztmetszet szoknya a 4 szélen (nincs lebegő rés!)
+                    if (gz == 0)
+                    {
+                        mb.AddQuad(new Vector3(x0, SzoknyaAlja, z0), new Vector3(x1, SzoknyaAlja, z0), p10, p00, foldAlja, foldAlja, foldFal, foldFal);
+                    }
+                    if (gz == n - 1)
+                    {
+                        mb.AddQuad(new Vector3(x1, SzoknyaAlja, z1), new Vector3(x0, SzoknyaAlja, z1), p01, p11, foldAlja, foldAlja, foldFal, foldFal);
+                    }
+                    if (gx == 0)
+                    {
+                        mb.AddQuad(new Vector3(x0, SzoknyaAlja, z1), new Vector3(x0, SzoknyaAlja, z0), p00, p01, foldAlja, foldAlja, foldFal, foldFal);
+                    }
+                    if (gx == n - 1)
+                    {
+                        mb.AddQuad(new Vector3(x1, SzoknyaAlja, z0), new Vector3(x1, SzoknyaAlja, z1), p11, p10, foldAlja, foldAlja, foldFal, foldFal);
+                    }
                 }
             }
 
